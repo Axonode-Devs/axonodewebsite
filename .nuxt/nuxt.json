@@ -1,9 +1,9 @@
 {
-  "_hash": "A0LHAHfcaCCjybNiFkVVc8fYTNUC0u3XAttUWEChq2s",
+  "_hash": "tckww2UHMx",
   "project": {
     "rootDir": "F:/Business/Websites/axonode/axonodewebsite"
   },
   "versions": {
-    "nuxt": "3.21.11"
+    "nuxt": "4.6.4"
   }
 }

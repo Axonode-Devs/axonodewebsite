@@ -1,31 +1,32 @@
 
 /// <reference path="nitro-layouts.d.ts" />
-/// <reference path="app.config.d.ts" />
+/// <reference path="shared-app.config.d.ts" />
 /// <reference path="runtime-config.d.ts" />
-/// <reference path="../../node_modules/.pnpm/@nuxt+nitro-server@3.21.11__82af2adc4f108b8cb7f4b91917136780/node_modules/@nuxt/nitro-server/dist/index.d.mts" />
-/// <reference path="../module/nuxt-site-config.d.ts" />
+/// <reference path="../../node_modules/.pnpm/@nuxt+nitro-server@4.6.4_a68952c5c0fba4fb8644a188dccab138/node_modules/@nuxt/nitro-server/dist/augments.d.mts" />
+/// <reference path="nuxtseo-nitro.d.ts" />
+/// <reference path="nuxt-sitemap-augments.d.ts" />
 /// <reference path="nitro-middleware.d.ts" />
-/// <reference path="./schema.d.ts" />
+/// <reference path="../schema/nuxt.schema.d.ts" />
+/// <reference path="../module/nuxt-site-config.d.ts" />
 
-import type { RuntimeConfig } from 'nuxt/schema'
+import type { RouteRuleConfigExtensions, RuntimeConfig, RuntimeConfigApp } from 'nuxt/schema'
 import type { H3Event } from 'h3'
-import type { LogObject } from 'consola'
-import type { NuxtIslandContext, NuxtIslandResponse, NuxtRenderHTMLContext } from 'nuxt/app'
+import type { DevServerLog, NuxtIslandContext, NuxtIslandResponse, NuxtRenderChunkContext, NuxtRenderCloseContext, NuxtRenderHTMLContext, NuxtRenderRouteContext } from '#app/types'
 
 declare module 'nitropack' {
-  interface NitroRuntimeConfigApp {
-    buildAssetsDir: string
-    cdnURL: string
-  }
   interface NitroRuntimeConfig extends RuntimeConfig {}
+  interface NitroRuntimeConfigApp extends RuntimeConfigApp {}
+  interface NitroRouteConfig extends RouteRuleConfigExtensions {}
   interface NitroRouteConfig {
     ssr?: boolean
+    streaming?: boolean
     noScripts?: boolean
     /** @deprecated Use `noScripts` instead */
     experimentalNoScripts?: boolean
   }
   interface NitroRouteRules {
     ssr?: boolean
+    streaming?: boolean
     noScripts?: boolean
     /** @deprecated Use `noScripts` instead */
     experimentalNoScripts?: boolean
@@ -33,8 +34,40 @@ declare module 'nitropack' {
     appLayout?: string | false
   }
   interface NitroRuntimeHooks {
-    'dev:ssr-logs': (ctx: { logs: LogObject[], path: string }) => void | Promise<void>
-    'render:html': (htmlContext: NuxtRenderHTMLContext, context: { event: H3Event }) => void | Promise<void>
+    'dev:ssr-logs': (ctx: { logs: DevServerLog[], path: string }) => void | Promise<void>
+    'render:html': (htmlContext: NuxtRenderHTMLContext, context: { event: H3Event, streaming?: boolean }) => void | Promise<void>
+    'render:html:chunk': (chunkContext: NuxtRenderChunkContext, context: { event: H3Event }) => void | Promise<void>
+    'render:html:close': (closeContext: NuxtRenderCloseContext, context: { event: H3Event }) => void | Promise<void>
+    'render:route': (renderRouteContext: NuxtRenderRouteContext, context: { event: H3Event }) => void | Promise<void>
+    'render:island': (islandResponse: NuxtIslandResponse, context: { event: H3Event, islandContext: NuxtIslandContext }) => void | Promise<void>
+  }
+}
+declare module 'nitropack/types' {
+  interface NitroRuntimeConfig extends RuntimeConfig {}
+  interface NitroRuntimeConfigApp extends RuntimeConfigApp {}
+  interface NitroRouteConfig extends RouteRuleConfigExtensions {}
+  interface NitroRouteConfig {
+    ssr?: boolean
+    streaming?: boolean
+    noScripts?: boolean
+    /** @deprecated Use `noScripts` instead */
+    experimentalNoScripts?: boolean
+  }
+  interface NitroRouteRules {
+    ssr?: boolean
+    streaming?: boolean
+    noScripts?: boolean
+    /** @deprecated Use `noScripts` instead */
+    experimentalNoScripts?: boolean
+    appMiddleware?: Record<string, boolean>
+    appLayout?: string | false
+  }
+  interface NitroRuntimeHooks {
+    'dev:ssr-logs': (ctx: { logs: DevServerLog[], path: string }) => void | Promise<void>
+    'render:html': (htmlContext: NuxtRenderHTMLContext, context: { event: H3Event, streaming?: boolean }) => void | Promise<void>
+    'render:html:chunk': (chunkContext: NuxtRenderChunkContext, context: { event: H3Event }) => void | Promise<void>
+    'render:html:close': (closeContext: NuxtRenderCloseContext, context: { event: H3Event }) => void | Promise<void>
+    'render:route': (renderRouteContext: NuxtRenderRouteContext, context: { event: H3Event }) => void | Promise<void>
     'render:island': (islandResponse: NuxtIslandResponse, context: { event: H3Event, islandContext: NuxtIslandContext }) => void | Promise<void>
   }
 }

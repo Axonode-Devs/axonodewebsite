@@ -11,12 +11,18 @@ defineOptions({
 
 const canvasRef = ref(null)
 
-const styles = getComputedStyle(document.documentElement)
-const CSS_COLORS = [
-  styles.getPropertyValue('--main1-color').trim() || '#78dee7',
-  styles.getPropertyValue('--main2-color').trim() || '#a59ce6',
-  styles.getPropertyValue('--main3-color').trim() || '#fe78b0'
-]
+let CSS_COLORS = ['#78dee7', '#a59ce6', '#fe78b0']
+
+const initColors = () => {
+  if (typeof window !== 'undefined') {
+    const styles = getComputedStyle(document.documentElement)
+    CSS_COLORS = [
+      styles.getPropertyValue('--main1-color').trim() || '#78dee7',
+      styles.getPropertyValue('--main2-color').trim() || '#a59ce6',
+      styles.getPropertyValue('--main3-color').trim() || '#fe78b0'
+    ]
+  }
+}
 const LINE_COLOR = 'rgba(255, 255, 255, 1)'
 const MOUSE_DIST = 160
 
@@ -39,7 +45,9 @@ let mouseDistSq = mouseDist * mouseDist
 const mouse = { x: -9999, y: -9999 }
 
 const reducedMotion = () =>
-window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false
 
 const resize = () => {
   const canvas = canvasRef.value
@@ -196,6 +204,7 @@ const onVisibility = () => {
 }
 
 onMounted(() => {
+  initColors()
   resize()
   resizeObserver = new ResizeObserver(resize)
   resizeObserver.observe(canvasRef.value.parentElement)

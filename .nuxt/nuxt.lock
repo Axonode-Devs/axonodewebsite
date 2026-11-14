@@ -1,0 +1,10 @@
+{
+  "pid": 18916,
+  "startedAt": 1794662817807,
+  "interactive": true,
+  "command": "dev",
+  "cwd": "F:/Business/Websites/axonode/axonodewebsite",
+  "port": 3000,
+  "hostname": "::1",
+  "url": "http://[::1]:3000"
+}

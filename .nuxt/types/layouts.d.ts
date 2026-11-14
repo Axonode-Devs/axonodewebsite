@@ -1,15 +1,17 @@
-import type { ComputedRef, MaybeRef } from 'vue'
-
-type ComponentProps<T> = T extends new(...args: any) => { $props: infer P } ? NonNullable<P>
-  : T extends (props: infer P, ...args: any) => any ? P
-  : {}
+import type { ComputedRef, MaybeRef } from "vue";
+import type { ComponentProps } from "../../node_modules/.pnpm/vue-component-type-helpers@3.3.14/node_modules/vue-component-type-helpers/index.js";
 
 declare module 'nuxt/app' {
   interface NuxtLayouts {
-    default: ComponentProps<typeof import("F:/Business/Websites/axonode/axonodewebsite/layouts/default.vue").default>,
-}
+    default: ComponentProps<typeof import("F:/Business/Websites/axonode/axonodewebsite/layouts/default.vue").default>
+  }
   export type LayoutKey = keyof NuxtLayouts extends never ? string : keyof NuxtLayouts
   interface PageMeta {
-    layout?: MaybeRef<LayoutKey | false> | ComputedRef<LayoutKey | false>
+    layout?: MaybeRef<LayoutKey | false> | ComputedRef<LayoutKey | false> | {
+      [K in LayoutKey]: {
+        name?: MaybeRef<K | false> | ComputedRef<K | false>
+        props?: NuxtLayouts[K]
+      }
+    }[LayoutKey]
   }
 }
