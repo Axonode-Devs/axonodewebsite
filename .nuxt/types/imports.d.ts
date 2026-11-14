@@ -130,6 +130,7 @@ declare global {
   const useNitroOrigin: typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.21_@nu_bd331196d5d6cc3a03b1019bca072928/node_modules/nuxt-site-config/dist/runtime/app/composables/useNitroOrigin').useNitroOrigin
   const useNuxtApp: typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/nuxt').useNuxtApp
   const useNuxtData: typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/asyncData').useNuxtData
+  const useNuxtDevTools: typeof import('../../node_modules/.pnpm/@nuxt+devtools@3.4.4_@nuxt+_e9819bb4494f18074a7cf08c5bd48ea8/node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools').useNuxtDevTools
   const usePinia: typeof import('../../node_modules/.pnpm/@pinia+nuxt@0.9.0_magicast@_49b05b1e9c6bdc4ebfc744409b84c08d/node_modules/@pinia/nuxt/dist/runtime/composables').usePinia
   const usePreviewMode: typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/preview').usePreviewMode
   const useRequestEvent: typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/ssr').useRequestEvent
@@ -351,6 +352,7 @@ declare module 'vue' {
     readonly useNitroOrigin: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt-site-config@3.2.21_@nu_bd331196d5d6cc3a03b1019bca072928/node_modules/nuxt-site-config/dist/runtime/app/composables/useNitroOrigin')['useNitroOrigin']>
     readonly useNuxtApp: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/nuxt')['useNuxtApp']>
     readonly useNuxtData: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/asyncData')['useNuxtData']>
+    readonly useNuxtDevTools: UnwrapRef<typeof import('../../node_modules/.pnpm/@nuxt+devtools@3.4.4_@nuxt+_e9819bb4494f18074a7cf08c5bd48ea8/node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools')['useNuxtDevTools']>
     readonly usePinia: UnwrapRef<typeof import('../../node_modules/.pnpm/@pinia+nuxt@0.9.0_magicast@_49b05b1e9c6bdc4ebfc744409b84c08d/node_modules/@pinia/nuxt/dist/runtime/composables')['usePinia']>
     readonly usePreviewMode: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/preview')['usePreviewMode']>
     readonly useRequestEvent: UnwrapRef<typeof import('../../node_modules/.pnpm/nuxt@3.21.11_@oxc-project+t_c03b0e0d318f42001a3efa9cb2bdf510/node_modules/nuxt/dist/app/composables/ssr')['useRequestEvent']>

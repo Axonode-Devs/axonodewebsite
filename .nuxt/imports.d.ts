@@ -39,3 +39,4 @@ export { createSitePathResolver, withSiteTrailingSlash, withSiteUrl } from '../n
 export { useI18n } from '../node_modules/.pnpm/vue-i18n@11.4.0_vue@3.5.39_typescript@6.0.3_/node_modules/vue-i18n/dist/vue-i18n';
 export { useRouteBaseName, useLocalePath, useLocaleRoute, useSwitchLocalePath, useLocaleHead, useBrowserLocale, useCookieLocale, useSetI18nParams, defineI18nRoute, defineI18nLocale, defineI18nConfig } from '../node_modules/.pnpm/@nuxtjs+i18n@9.5.6_@vue+com_874f82598787a2e0c7ed387233046f2a/node_modules/@nuxtjs/i18n/dist/runtime/composables/index';
 export { defineStore, acceptHMRUpdate, usePinia, storeToRefs } from '../node_modules/.pnpm/@pinia+nuxt@0.9.0_magicast@_49b05b1e9c6bdc4ebfc744409b84c08d/node_modules/@pinia/nuxt/dist/runtime/composables';
+export { useNuxtDevTools } from '../node_modules/.pnpm/@nuxt+devtools@3.4.4_@nuxt+_e9819bb4494f18074a7cf08c5bd48ea8/node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools';

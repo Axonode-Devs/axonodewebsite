@@ -162,7 +162,7 @@
         "../node_modules/.pnpm/@nuxtjs+i18n@9.5.6_@vue+com_874f82598787a2e0c7ed387233046f2a/node_modules/@nuxtjs/i18n/dist/types"
       ],
       "#nuxt-i18n/logger": [
-        "./nuxt-i18n-logger.mjs"
+        "./nuxt-i18n-logger"
       ],
       "#internal/nuxt-site-config": [
         "../node_modules/.pnpm/nuxt-site-config@3.2.21_@nu_bd331196d5d6cc3a03b1019bca072928/node_modules/nuxt-site-config/dist/runtime/server/composable-barrel-deprecated"

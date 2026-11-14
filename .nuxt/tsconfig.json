@@ -167,7 +167,7 @@
         "./nuxt-i18n-logger.mjs"
       ],
       "#app-manifest": [
-        "./manifest/meta/e735a43d-f38e-4a16-85fe-f1e46cae1bdd.json"
+        "./manifest/meta/dev.json"
       ],
       "#components": [
         "./components"
@@ -251,6 +251,6 @@
     "../node_modules/.pnpm/@nuxt+telemetry@2.9.1_@nuxt+kit@3.21.11_magicast@0.5.5_/node_modules/dist/runtime/server",
     "../node_modules/.pnpm/nuxt-site-config@3.2.21_@nu_bd331196d5d6cc3a03b1019bca072928/node_modules/runtime/server",
     "../node_modules/.pnpm/nuxt-site-config@3.2.21_@nu_bd331196d5d6cc3a03b1019bca072928/node_modules/dist/runtime/server",
-    "../.output"
+    "dev"
   ]
 }
