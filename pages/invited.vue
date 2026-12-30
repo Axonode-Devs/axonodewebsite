@@ -46,7 +46,7 @@
 <script setup lang="ts">
 useHead({ title: 'Özel Davet | Axonode' });
 import { ref, onMounted, computed } from "vue";
-import { publicService } from "~/api/publicService";
+import { publicService } from "~/utils/api/publicService";
 
 const router = useRouter();
 const route = useRoute();
@@ -108,7 +108,7 @@ const goToApply = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 20px;
+  padding: var(--page-top) var(--page-x) var(--section-y);
   box-sizing: border-box;
   contain: layout style;
 }
@@ -130,33 +130,33 @@ const goToApply = () => {
 
 .header-section {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: var(--space-6);
   animation: fadeInUp 1s ease-out both;
 }
 
 .badge {
   display: inline-block;
-  padding: 8px 16px;
-  background: linear-gradient(135deg, #78dee7, #fe78b2);
-  color: #0f0f1e;
-  border-radius: 50px;
+  padding: var(--space-2) var(--space-4);
+  background: linear-gradient(135deg, var(--main1-color), var(--main3-color));
+  color: var(--bg-color);
+  border-radius: var(--round-full);
   font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-4);
   letter-spacing: 1px;
 }
 
 .main-title {
   font-size: 3.5rem;
   font-weight: 800;
-  margin: 20px 0;
+  margin: var(--space-4) 0;
   line-height: 1.2;
-  color: #e2e8f0;
+  color: var(--text-color);
   letter-spacing: -1px;
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #78dee7 0%, #fe78b2 100%);
+  background: linear-gradient(135deg, var(--main1-color) 0%, var(--main3-color) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -165,14 +165,14 @@ const goToApply = () => {
 
 .subtitle {
   font-size: 1.25rem;
-  color: #b0bec5;
-  margin-top: 15px;
+  color: var(--text-color2);
+  margin-top: var(--space-3);
   font-weight: 300;
   letter-spacing: 0.5px;
 }
 
 .subtitle :deep(strong) {
-  color: #78dee7;
+  color: var(--main1-color);
   font-weight: 600;
 }
 
@@ -181,9 +181,9 @@ const goToApply = () => {
 .description-section {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(120, 222, 231, 0.2);
-  border-radius: 15px;
-  padding: 40px;
-  margin-bottom: 50px;
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
+  margin-bottom: var(--space-5);
 }
 
 @supports (backdrop-filter: blur(10px)) {
@@ -195,8 +195,8 @@ const goToApply = () => {
 
 .description-section h2 {
   font-size: 2rem;
-  color: #e2e8f0;
-  margin-bottom: 25px;
+  color: var(--text-color);
+  margin-bottom: var(--space-4);
   text-align: center;
 }
 
@@ -206,32 +206,32 @@ const goToApply = () => {
 }
 
 .description-content p {
-  color: #cbd5e1;
+  color: var(--text-color2);
   font-size: 1.05rem;
   line-height: 1.8;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-4);
   text-align: center;
 }
 
 .description-content p:last-child { margin-bottom: 0; }
 
-.description-content :deep(strong) { color: #78dee7; }
+.description-content :deep(strong) { color: var(--main1-color); }
 
 /* â”€â”€â”€ CTA â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .cta-section {
   display: flex;
-  gap: 20px;
+  gap: var(--space-4);
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .btn {
-  padding: 15px 40px;
+  padding: var(--control-y) var(--space-5);
   font-size: 1rem;
   font-weight: 600;
   border: none;
-  border-radius: 25px;
+  border-radius: var(--round-full);
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
@@ -250,15 +250,15 @@ const goToApply = () => {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #78dee7, #fe78b2);
-  color: #0f0f1e;
+  background: linear-gradient(135deg, var(--main1-color), var(--main3-color));
+  color: var(--bg-color);
   box-shadow: 0 10px 30px rgba(120, 222, 231, 0.3);
 }
 
 .btn-secondary {
   background: transparent;
-  color: #78dee7;
-  border: 2px solid #78dee7;
+  color: var(--main1-color);
+  border: 2px solid var(--main1-color);
 }
 
 /* Hover â€” pointer devices only, no accidental hover on touch */
@@ -279,7 +279,7 @@ const goToApply = () => {
 
 .error-message {
   text-align: center;
-  margin-top: 20px;
+  margin-top: var(--space-4);
   font-size: 0.9rem;
   color: #f87171;
 }
@@ -296,19 +296,19 @@ const goToApply = () => {
 
 .decoration-1 {
   width: 400px; height: 400px;
-  background: linear-gradient(135deg, #78dee7, #fe78b2);
+  background: linear-gradient(135deg, var(--main1-color), var(--main3-color));
   top: -100px; left: -100px;
 }
 
 .decoration-2 {
   width: 300px; height: 300px;
-  background: #78dee7;
+  background: var(--main1-color);
   bottom: 50px; right: -50px;
 }
 
 .decoration-3 {
   width: 250px; height: 250px;
-  background: #fe78b2;
+  background: var(--main3-color);
   top: 50%; right: 5%;
 }
 
@@ -331,12 +331,10 @@ const goToApply = () => {
 
   .subtitle { font-size: 1.05rem; }
 
-  .description-section { padding: 25px; }
 
   .description-content p { font-size: 1rem; }
 
   .btn {
-    padding: 14px 30px;
     font-size: 0.95rem;
   }
 
@@ -346,12 +344,9 @@ const goToApply = () => {
 /* â”€â”€â”€ Mobile â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 @media (max-width: 480px) {
-  .invited-container {
-    padding: 48px 16px 64px;
-  }
 
   .header-section {
-    margin-bottom: 36px;
+    margin-bottom: var(--space-5);
   }
 
   .main-title {
@@ -366,8 +361,6 @@ const goToApply = () => {
   }
 
   .description-section {
-    padding: 20px 18px;
-    margin-bottom: 30px;
     /* Kill expensive blur on low-end mobile */
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -375,7 +368,6 @@ const goToApply = () => {
 
   .description-section h2 {
     font-size: 1.4rem;
-    margin-bottom: 18px;
   }
 
   .description-content p {
@@ -387,16 +379,14 @@ const goToApply = () => {
 
   .cta-section {
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-3);
     /* Stretch children so router-link <a> tags fill the width too */
     align-items: stretch;
   }
 
   .btn {
     width: 100%;
-    padding: 12px 20px;
     font-size: 0.95rem;
-    border-radius: 14px;
     /* <a> tags are inline by default â€” force block-level for full width */
     display: flex;
     box-sizing: border-box;

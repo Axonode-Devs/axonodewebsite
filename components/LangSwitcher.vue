@@ -22,11 +22,11 @@
         >
           <span class="lang-flag">{{ lang.flag }}</span>
           <span>{{ lang.name }}</span>
-          <font-awesome-icon 
+          <!--<font-awesome-icon 
             v-if="locale === lang.locale" 
             :icon="['fas', 'check']" 
             class="check-icon" 
-          />
+          />-->
         </li>
       </ul>
     </Transition>
@@ -37,9 +37,11 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-const { locale } = useI18n({ useScope: 'global' });
+const { locale, setLocale } = useI18n({ useScope: 'global' });
 
-const languages = [
+type LocaleCode = 'en' | 'tr';
+
+const languages: { locale: LocaleCode; code: string; name: string; flag: string }[] = [
   { locale: 'en', code: 'EN', name: 'English', flag: 'US' },
   { locale: 'tr', code: 'TR', name: 'Türkçe',  flag: 'TR' },
 ];
@@ -51,10 +53,11 @@ const currentLang = computed(
   () => languages.find(l => l.locale === locale.value) ?? languages[0]
 );
 
-const selectLang = (newLocale: string) => {
-  locale.value = newLocale;
-  localStorage.setItem('locale', newLocale);
+// Locale files are lazy-loaded: setLocale fetches the messages before switching
+// and stores the choice in a cookie. Assigning locale.value directly does neither.
+const selectLang = async (newLocale: LocaleCode) => {
   isOpen.value = false;
+  await setLocale(newLocale);
 };
 
 const onClickOutside = (e: MouseEvent) => {
@@ -64,11 +67,11 @@ const onClickOutside = (e: MouseEvent) => {
 };
 
 onMounted(() => {
-  const savedLocale = localStorage.getItem('locale');
-  if (savedLocale && languages.some(l => l.locale === savedLocale)) {
-    locale.value = savedLocale;
-  }
-  
+  // Move choices saved by the old localStorage version over to the cookie, once
+  const legacy = languages.find(l => l.locale === localStorage.getItem('locale'));
+  localStorage.removeItem('locale');
+  if (legacy) setLocale(legacy.locale);
+
   document.addEventListener('mousedown', onClickOutside);
 });
 
@@ -86,9 +89,9 @@ onUnmounted(() => {
 .lang-btn {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 8px;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--round-full);
   border: 1.8px solid var(--text-color2);
   background: transparent;
   color: var(--text-color2);
@@ -100,7 +103,7 @@ onUnmounted(() => {
 }
 
 .lang-btn:hover {
-  background: var(--text-color2);
+  background: #fff;
   color: var(--sc-color);
   border-color: var(--sc-color);
 }
@@ -120,46 +123,47 @@ onUnmounted(() => {
   top: calc(100% + 8px);
   right: 0;
   min-width: 140px;
-  background: var(--sc-color);
+  background: var(--bg-color);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgb(34, 34, 34);
-  border-radius: 12px;
+  border: 1px solid var(--line-color);
+  border-radius: var(--round-3);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   list-style: none;
   margin: 0;
-  padding: 6px;
+  padding: var(--space-1);
   z-index: 1100;
   overflow: hidden;
   font-family: 'Poppins', sans-serif;
+  font-weight: 300;
   
   display: flex;
   flex-direction: column; 
-  gap: 6px;
+  gap: var(--space-1);
 }
 
 .lang-option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 8px;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--round-2);
   font-size: 0.9rem;
-  font-weight: 500;
+  font-weight: 300;
   color: var(--text-color2);
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
 .lang-option:hover {
-  background: var(--trd-color);
-  color: var(--text-color);
+  background: var(--sc-color);
+  color: #fff;
 }
 
 .lang-option.active {
-  background: var(--trd-color);
-  color: var(--text-color);
-  font-weight: 700;
+  background: var(--sc-color);
+  color: #fff;
+  font-weight: 500;
 }
 
 .check-icon {

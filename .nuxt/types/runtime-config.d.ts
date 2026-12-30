@@ -18,6 +18,10 @@ import { RuntimeConfig as UserRuntimeConfig } from 'nuxt/schema'
       debug: boolean,
    },
 
+   icon: {
+      serverKnownCssClasses: Array<any>,
+   },
+
    "nuxt-site-config": {
       stack: Array<{
 
@@ -34,6 +38,10 @@ import { RuntimeConfig as UserRuntimeConfig } from 'nuxt/schema'
    apiBaseUrl: string,
 
    whatsappUrl: string,
+
+   colorMode: {
+      cookieAttrs: any,
+   },
 
    i18n: {
       baseUrl: string,

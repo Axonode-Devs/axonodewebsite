@@ -5,14 +5,14 @@
       <img src="/titlenavbar.svg" alt="Axonode Footer Logo">
       <span class="copyright">&copy; 2026</span>
     </div>
-    
-    <p class="slogan">For the network you deserve</p>
+
+    <p class="slogan">{{ $t('footer.slogan') }}</p>
 
     <div class="footer-right">
-      <a href="/privacy" class="footer-link">Privacy Policy</a>
-      <a href="/terms" class="footer-link">Terms of Service</a>
-      <a href="/conduct" class="footer-link">Code of Conduct</a>
-      <a href="https://instagram.com/axonode_org" target="_blank" class="footer-link instagram-link">Instagram</a>
+      <a href="/privacy" class="footer-link">{{ $t('footer.privacy') }}</a>
+      <a href="/terms" class="footer-link">{{ $t('footer.terms') }}</a>
+      <a href="/conduct" class="footer-link">{{ $t('footer.conduct') }}</a>
+      <a href="https://instagram.com/axonode_org" target="_blank" class="footer-link instagram-link">{{ $t('footer.instagram') }}</a>
     </div>
   </footer>
 </template>
@@ -22,11 +22,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 24px 40px;
+  padding: var(--space-5) var(--page-x);
   position: relative;
   z-index: 10;
   
-  background: rgba(12, 12, 12, 0.4);
+  background: color-mix(in srgb, var(--bg-color) 40%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   
@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .footer-left img{
@@ -68,7 +68,7 @@
 .footer-right {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--space-4);
 }
 
 .footer-link {
@@ -85,14 +85,13 @@
 }
 
 .instagram-link:hover {
-  color: #fe78b2 !important; 
+  color: var(--main3-color) !important; 
 }
 
 @media (max-width: 768px) {
   .glass-footer {
     flex-direction: column;
-    gap: 16px;
-    padding: 32px 20px;
+    gap: var(--space-4);
     text-align: center;
   }
   
@@ -103,11 +102,8 @@
   
   .footer-left {
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-1);
   }
   
-  .footer-right {
-    gap: 16px;
-  }
 }
 </style>

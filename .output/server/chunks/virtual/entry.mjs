@@ -1,5 +1,5 @@
 import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};import * as Vue from 'vue';
-import { shallowReactive, reactive, effectScope, getCurrentScope, hasInjectionContext, getCurrentInstance, inject, ref, watchEffect, onScopeDispose, isRef, toValue, toRef, createApp, provide, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, defineAsyncComponent, mergeProps, defineComponent, createElementBlock, shallowRef, cloneVNode, h, isReadonly, toRaw, computed, useSSRContext, isShallow, isReactive, Fragment, isVNode, createCommentVNode, withCtx, Suspense, nextTick, resolveComponent, customRef, Text } from 'vue';
+import { shallowReactive, reactive, effectScope, getCurrentScope, hasInjectionContext, getCurrentInstance, inject, toRef, createApp, provide, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, defineAsyncComponent, mergeProps, defineComponent, createElementBlock, shallowRef, cloneVNode, h, isReadonly, toRaw, ref, toValue, computed, onScopeDispose, useSSRContext, isRef, isShallow, isReactive, Fragment, isVNode, createCommentVNode, withCtx, Suspense, nextTick, watchEffect, resolveComponent, customRef, queuePostFlushCb, Text } from 'vue';
 import { G as createHooks, z as joinURL, H as withQuery, I as parseURL, J as decodePath, K as isScriptProtocol, L as baseURL, M as hasProtocol, O as withBase, P as parsePath, Q as parseQuery, R as withTrailingSlash, S as withoutTrailingSlash } from '../_/nitro.mjs';
 import { createRequire } from 'node:module';
 import { Buffer as Buffer$1 } from 'node:buffer';
@@ -12,8 +12,9 @@ import { format } from 'node:url';
 import { isIP } from 'node:net';
 import { promises, statSync, createReadStream } from 'node:fs';
 import { basename } from 'node:path';
+import { START_LOCATION, createMemoryHistory, createRouter, isNavigationFailure, NavigationFailureType, useRoute as useRoute$1, RouterView } from 'vue-router';
 import { setActivePinia, createPinia, shouldHydrate } from 'pinia';
-import { createMemoryHistory, createRouter, START_LOCATION, isNavigationFailure, NavigationFailureType, useRoute as useRoute$1, RouterView } from 'vue-router';
+import colors from 'tailwindcss/colors';
 import { ssrRenderSuspense, ssrRenderComponent, ssrRenderVNode } from 'vue/server-renderer';
 
 //#region src/formatters/plain.ts
@@ -286,6 +287,7 @@ function getContext(key, opts) {
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fnuxt.config.mjs
 var nuxtLinkDefaults = {
 	"componentName": "NuxtLink"};
+var asyncDataDefaults = { "deep": false };
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/nuxt.js
 function getNuxtAppCtx(id = "nuxt-app") {
 	return getContext(id, { asyncContext: false });
@@ -465,116 +467,6 @@ function useRuntimeConfig(_event) {
 }
 function defineGetter(obj, key, val) {
 	Object.defineProperty(obj, key, { get: () => val });
-}
-// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/diagnostics/head.js
-/**
-* E6xxx
-* Head / unhead runtime diagnostics.
-*/
-var unheadDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
-	docsBase,
-	reporters: prodReporters
-});
-// node_modules/.pnpm/unhead@3.4.3_esbuild@0.28.2_e9f10e20ab42508b510c3187c82e09e4/node_modules/unhead/dist/shared/unhead.CGPOfp5O.mjs
-// @__NO_SIDE_EFFECTS__
-function isUnsafeKey(key) {
-	return key === "__proto__" || key === "constructor" || key === "prototype";
-}
-// node_modules/.pnpm/unhead@3.4.3_esbuild@0.28.2_e9f10e20ab42508b510c3187c82e09e4/node_modules/unhead/dist/shared/unhead.DJuZwX9c.mjs
-function walkResolver(val, resolve, key) {
-	if (key === "_resolver") return val;
-	if (typeof val === "function" && (!key || key !== "titleTemplate" && !key.startsWith("on"))) val = val();
-	const v = resolve ? resolve(key, val) : val;
-	if (Array.isArray(v)) {
-		let out;
-		for (let i = 0; i < v.length; i++) {
-			const r = walkResolver(v[i], resolve);
-			if (out) out[i] = r;
-			else if (r !== v[i]) {
-				out = v.slice(0, i);
-				out[i] = r;
-			}
-		}
-		return out || v;
-	}
-	if (v?.constructor === Object) {
-		let next;
-		for (const k in v) {
-			const unsafe = /* @__PURE__ */ isUnsafeKey(k);
-			const r = unsafe ? void 0 : walkResolver(v[k], resolve, k);
-			if (!next && (unsafe || r !== v[k])) {
-				next = {};
-				for (const pk in v) {
-					if (pk === k) break;
-					next[pk] = v[pk];
-				}
-			}
-			if (next && !unsafe) next[k] = r;
-		}
-		return next || v;
-	}
-	return v;
-}
-// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.DKb5ZKVl.mjs
-var headSymbol = "usehead";
-// @__NO_SIDE_EFFECTS__
-function injectHead$1() {
-	if (hasInjectionContext()) {
-		const instance = inject(headSymbol);
-		if (instance) return instance;
-	}
-	throw new Error("useHead() was called without provide context, ensure you call it through the setup() function.");
-}
-// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.D2XR8FqS.mjs
-var VueResolver = /* @__PURE__ */ Object.assign((_, value) => isRef(value) ? toValue(value) : value, { _static: true });
-// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.CXwiCT15.mjs
-function useHead$1(input, options = {}) {
-	const head = options.head || /* @__PURE__ */ injectHead$1();
-	return head.ssr ? head.push(input || {}, options) : clientUseHead(head, input, options);
-}
-function clientUseHead(head, input, options = {}) {
-	const scope = getCurrentScope();
-	if (scope && !scope.active) return {
-		patch() {},
-		dispose() {},
-		_i: -1
-	};
-	const deactivated = ref(false);
-	if (options.onRendered && scope) {
-		const _onRendered = options.onRendered;
-		options = {
-			...options,
-			onRendered: (ctx) => scope.run(() => _onRendered(ctx))
-		};
-	}
-	let entry;
-	watchEffect(() => {
-		const i = deactivated.value ? {} : walkResolver(input, VueResolver);
-		if (entry) entry.patch(i);
-		else entry = head.push(i, options);
-	});
-	if (getCurrentInstance()) ; else if (scope) onScopeDispose(() => entry.dispose());
-	return entry;
-}
-// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/head/runtime/composables.js
-/**
-* Injects the head client from the Nuxt context or Vue inject.
-*/
-function injectHead(nuxtApp) {
-	const nuxt = nuxtApp || useNuxtApp();
-	return nuxt.ssrContext?.head || nuxt.runWithContext(() => {
-		if (hasInjectionContext()) {
-			const head = inject("usehead");
-			if (!head) throw unheadDiagnostics.NUXT_E6001();
-			return head;
-		}
-	});
-}
-function useHead(input, options = {}) {
-	return useHead$1(input, {
-		head: options.head || injectHead(options.nuxt),
-		...options
-	});
 }
 
 // node_modules/.pnpm/cookie-es@1.2.3/node_modules/cookie-es/dist/index.mjs
@@ -5245,6 +5137,66 @@ function Ui() {
 }
 n$2(Ui, "s"), Ol(Ui, "checkNodeEnvironment");
 
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/components/utils.js
+/**
+* Internal utility
+* @private
+*/
+var _wrapInTransition = (props, children) => {
+	return { default: () => children.default?.() };
+};
+var ROUTE_KEY_PARENTHESES_RE$1 = /(:\w+)\([^)]+\)/g;
+var ROUTE_KEY_SYMBOLS_RE$1 = /(:\w+)[?+*]/g;
+var ROUTE_KEY_NORMAL_RE$1 = /:\w+/g;
+function generateRouteKey$1(route) {
+	const source = route?.meta.key ?? route.path.replace(ROUTE_KEY_PARENTHESES_RE$1, "$1").replace(ROUTE_KEY_SYMBOLS_RE$1, "$1").replace(ROUTE_KEY_NORMAL_RE$1, (r) => route.params[r.slice(1)]?.toString() || "");
+	return typeof source === "function" ? source(route) : source;
+}
+/**
+* Utility used within router guards
+* return true if the route has been changed with a page change during navigation
+*/
+function isChangingPage(to, from) {
+	if (to === from || from === START_LOCATION) return false;
+	if (generateRouteKey$1(to) !== generateRouteKey$1(from)) return true;
+	if (to.matched.every((comp, index) => comp.components && comp.components.default === from.matched[index]?.components?.default)) return false;
+	return true;
+}
+var VALID_TAG_RE = /^[a-z][a-z0-9-]*$/i;
+/** Return `tag` if it is a safe HTML tag name, otherwise `fallback`. */
+function sanitizeTag(tag, fallback) {
+	return tag && VALID_TAG_RE.test(tag) ? tag : fallback;
+}
+function toArray$2(value) {
+	return Array.isArray(value) ? value : [value];
+}
+/**
+* Internal utility
+* @private
+*/
+function _mergeTransitionProps(routeProps) {
+	const _props = [];
+	for (const prop of routeProps) {
+		if (!prop) continue;
+		_props.push({
+			...prop,
+			onAfterLeave: prop.onAfterLeave ? toArray$2(prop.onAfterLeave) : void 0,
+			onBeforeLeave: prop.onBeforeLeave ? toArray$2(prop.onBeforeLeave) : void 0
+		});
+	}
+	return defu(..._props);
+}
+function _startTransition(nuxtApp) {
+	nuxtApp["~transitionPromise"] ||= new Promise((resolve) => {
+		nuxtApp["~transitionFinish"] = resolve;
+	});
+}
+function _finishTransition(nuxtApp) {
+	nuxtApp["~transitionFinish"]?.();
+	delete nuxtApp["~transitionFinish"];
+	delete nuxtApp["~transitionPromise"];
+}
+
 // node_modules/.pnpm/destr@2.0.5/node_modules/destr/dist/index.mjs
 var suspectProtoRx = /"(?:_|\\u0{2}5[Ff]){2}(?:p|\\u0{2}70)(?:r|\\u0{2}72)(?:o|\\u0{2}6[Ff])(?:t|\\u0{2}74)(?:o|\\u0{2}6[Ff])(?:_|\\u0{2}5[Ff]){2}"\s*:/;
 var suspectConstructorRx = /"(?:c|\\u0063)(?:o|\\u006[Ff])(?:n|\\u006[Ee])(?:s|\\u0073)(?:t|\\u0074)(?:r|\\u0072)(?:u|\\u0075)(?:c|\\u0063)(?:t|\\u0074)(?:o|\\u006[Ff])(?:r|\\u0072)"\s*:/;
@@ -5536,8 +5488,119 @@ var $fetch$3 = createFetch({
 });
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Ffetch.mjs
 if (!globalThis.$fetch) globalThis.$fetch = $fetch$3.create({ baseURL: baseURL() });
+var $fetch$2 = globalThis.$fetch;
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fglobal-polyfills.mjs
 if (!("global" in globalThis)) globalThis.global = globalThis;
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/diagnostics/head.js
+/**
+* E6xxx
+* Head / unhead runtime diagnostics.
+*/
+var unheadDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
+	docsBase,
+	reporters: prodReporters
+});
+// node_modules/.pnpm/unhead@3.4.3_esbuild@0.28.2_e9f10e20ab42508b510c3187c82e09e4/node_modules/unhead/dist/shared/unhead.CGPOfp5O.mjs
+// @__NO_SIDE_EFFECTS__
+function isUnsafeKey(key) {
+	return key === "__proto__" || key === "constructor" || key === "prototype";
+}
+// node_modules/.pnpm/unhead@3.4.3_esbuild@0.28.2_e9f10e20ab42508b510c3187c82e09e4/node_modules/unhead/dist/shared/unhead.DJuZwX9c.mjs
+function walkResolver(val, resolve, key) {
+	if (key === "_resolver") return val;
+	if (typeof val === "function" && (!key || key !== "titleTemplate" && !key.startsWith("on"))) val = val();
+	const v = resolve ? resolve(key, val) : val;
+	if (Array.isArray(v)) {
+		let out;
+		for (let i = 0; i < v.length; i++) {
+			const r = walkResolver(v[i], resolve);
+			if (out) out[i] = r;
+			else if (r !== v[i]) {
+				out = v.slice(0, i);
+				out[i] = r;
+			}
+		}
+		return out || v;
+	}
+	if (v?.constructor === Object) {
+		let next;
+		for (const k in v) {
+			const unsafe = /* @__PURE__ */ isUnsafeKey(k);
+			const r = unsafe ? void 0 : walkResolver(v[k], resolve, k);
+			if (!next && (unsafe || r !== v[k])) {
+				next = {};
+				for (const pk in v) {
+					if (pk === k) break;
+					next[pk] = v[pk];
+				}
+			}
+			if (next && !unsafe) next[k] = r;
+		}
+		return next || v;
+	}
+	return v;
+}
+// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.DKb5ZKVl.mjs
+var headSymbol = "usehead";
+// @__NO_SIDE_EFFECTS__
+function injectHead$1() {
+	if (hasInjectionContext()) {
+		const instance = inject(headSymbol);
+		if (instance) return instance;
+	}
+	throw new Error("useHead() was called without provide context, ensure you call it through the setup() function.");
+}
+// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.D2XR8FqS.mjs
+var VueResolver = /* @__PURE__ */ Object.assign((_, value) => isRef(value) ? toValue(value) : value, { _static: true });
+// node_modules/.pnpm/@unhead+vue@3.4.3_@oxc-proj_77f59da5cc9ca5a19619c801fde75a88/node_modules/@unhead/vue/dist/shared/vue.CXwiCT15.mjs
+function useHead$1(input, options = {}) {
+	const head = options.head || /* @__PURE__ */ injectHead$1();
+	return head.ssr ? head.push(input || {}, options) : clientUseHead(head, input, options);
+}
+function clientUseHead(head, input, options = {}) {
+	const scope = getCurrentScope();
+	if (scope && !scope.active) return {
+		patch() {},
+		dispose() {},
+		_i: -1
+	};
+	const deactivated = ref(false);
+	if (options.onRendered && scope) {
+		const _onRendered = options.onRendered;
+		options = {
+			...options,
+			onRendered: (ctx) => scope.run(() => _onRendered(ctx))
+		};
+	}
+	let entry;
+	watchEffect(() => {
+		const i = deactivated.value ? {} : walkResolver(input, VueResolver);
+		if (entry) entry.patch(i);
+		else entry = head.push(i, options);
+	});
+	if (getCurrentInstance()) ; else if (scope) onScopeDispose(() => entry.dispose());
+	return entry;
+}
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/head/runtime/composables.js
+/**
+* Injects the head client from the Nuxt context or Vue inject.
+*/
+function injectHead(nuxtApp) {
+	const nuxt = nuxtApp || useNuxtApp();
+	return nuxt.ssrContext?.head || nuxt.runWithContext(() => {
+		if (hasInjectionContext()) {
+			const head = inject("usehead");
+			if (!head) throw unheadDiagnostics.NUXT_E6001();
+			return head;
+		}
+	});
+}
+function useHead(input, options = {}) {
+	return useHead$1(input, {
+		head: options.head || injectHead(options.nuxt),
+		...options
+	});
+}
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/diagnostics/state.js
 /**
 * E7xxx
@@ -5636,92 +5699,443 @@ function klona(x) {
 	if (str.slice(-6) === "Array]") return new x.constructor(x);
 	return x;
 }
+// virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fapp.config.mjs
+var inlineConfig = {
+	"nuxt": {},
+	"ui": {
+		"colors": {
+			"primary": "green",
+			"secondary": "blue",
+			"success": "green",
+			"info": "blue",
+			"warning": "yellow",
+			"error": "red",
+			"neutral": "slate"
+		},
+		"icons": {
+			"arrowDown": "i-lucide-arrow-down",
+			"arrowLeft": "i-lucide-arrow-left",
+			"arrowRight": "i-lucide-arrow-right",
+			"arrowUp": "i-lucide-arrow-up",
+			"caution": "i-lucide-circle-alert",
+			"check": "i-lucide-check",
+			"chevronDoubleLeft": "i-lucide-chevrons-left",
+			"chevronDoubleRight": "i-lucide-chevrons-right",
+			"chevronDown": "i-lucide-chevron-down",
+			"chevronLeft": "i-lucide-chevron-left",
+			"chevronRight": "i-lucide-chevron-right",
+			"chevronUp": "i-lucide-chevron-up",
+			"close": "i-lucide-x",
+			"copy": "i-lucide-copy",
+			"copyCheck": "i-lucide-copy-check",
+			"dark": "i-lucide-moon",
+			"drag": "i-lucide-grip-vertical",
+			"ellipsis": "i-lucide-ellipsis",
+			"error": "i-lucide-circle-x",
+			"external": "i-lucide-arrow-up-right",
+			"eye": "i-lucide-eye",
+			"eyeOff": "i-lucide-eye-off",
+			"file": "i-lucide-file",
+			"folder": "i-lucide-folder",
+			"folderOpen": "i-lucide-folder-open",
+			"hash": "i-lucide-hash",
+			"info": "i-lucide-info",
+			"light": "i-lucide-sun",
+			"loading": "i-lucide-loader-circle",
+			"menu": "i-lucide-menu",
+			"minus": "i-lucide-minus",
+			"panelClose": "i-lucide-panel-left-close",
+			"panelOpen": "i-lucide-panel-left-open",
+			"plus": "i-lucide-plus",
+			"reload": "i-lucide-rotate-ccw",
+			"search": "i-lucide-search",
+			"stop": "i-lucide-square",
+			"star": "i-lucide-star",
+			"success": "i-lucide-circle-check",
+			"system": "i-lucide-monitor",
+			"tip": "i-lucide-lightbulb",
+			"upload": "i-lucide-upload",
+			"warning": "i-lucide-triangle-alert"
+		},
+		"tv": { "twMergeConfig": {} }
+	},
+	"icon": {
+		"provider": "server",
+		"class": "",
+		"aliases": {},
+		"iconifyApiEndpoint": "https://api.iconify.design",
+		"localApiEndpoint": "/api/_nuxt_icon",
+		"fallbackToApi": true,
+		"cssSelectorPrefix": "i-",
+		"cssWherePseudo": true,
+		"cssLayer": "base",
+		"mode": "css",
+		"attrs": { "aria-hidden": true },
+		"collections": [
+			"academicons",
+			"akar-icons",
+			"ant-design",
+			"arcticons",
+			"basil",
+			"bi",
+			"bitcoin-icons",
+			"bpmn",
+			"brandico",
+			"bx",
+			"bxl",
+			"bxs",
+			"bytesize",
+			"carbon",
+			"catppuccin",
+			"cbi",
+			"charm",
+			"ci",
+			"cib",
+			"cif",
+			"cil",
+			"circle-flags",
+			"circum",
+			"clarity",
+			"codex",
+			"codicon",
+			"covid",
+			"cryptocurrency",
+			"cryptocurrency-color",
+			"cuida",
+			"dashicons",
+			"devicon",
+			"devicon-plain",
+			"dinkie-icons",
+			"duo-icons",
+			"ei",
+			"el",
+			"emojione",
+			"emojione-monotone",
+			"emojione-v1",
+			"entypo",
+			"entypo-social",
+			"eos-icons",
+			"ep",
+			"et",
+			"eva",
+			"f7",
+			"fa",
+			"fa-brands",
+			"fa-regular",
+			"fa-solid",
+			"fa6-brands",
+			"fa6-regular",
+			"fa6-solid",
+			"fa7-brands",
+			"fa7-regular",
+			"fa7-solid",
+			"fad",
+			"famicons",
+			"fe",
+			"feather",
+			"file-icons",
+			"flag",
+			"flagpack",
+			"flat-color-icons",
+			"flat-ui",
+			"flowbite",
+			"fluent",
+			"fluent-color",
+			"fluent-emoji",
+			"fluent-emoji-flat",
+			"fluent-emoji-high-contrast",
+			"fluent-mdl2",
+			"fontelico",
+			"fontisto",
+			"formkit",
+			"foundation",
+			"fxemoji",
+			"gala",
+			"game-icons",
+			"garden",
+			"geo",
+			"gg",
+			"gis",
+			"gravity-ui",
+			"gridicons",
+			"grommet-icons",
+			"guidance",
+			"healthicons",
+			"heroicons",
+			"heroicons-outline",
+			"heroicons-solid",
+			"hugeicons",
+			"humbleicons",
+			"ic",
+			"icomoon-free",
+			"icon-park",
+			"icon-park-outline",
+			"icon-park-solid",
+			"icon-park-twotone",
+			"iconamoon",
+			"iconoir",
+			"icons8",
+			"il",
+			"ion",
+			"iwwa",
+			"ix",
+			"jam",
+			"la",
+			"lets-icons",
+			"line-md",
+			"lineicons",
+			"logos",
+			"ls",
+			"lsicon",
+			"lucide",
+			"lucide-lab",
+			"mage",
+			"majesticons",
+			"maki",
+			"map",
+			"marketeq",
+			"material-icon-theme",
+			"material-symbols",
+			"material-symbols-light",
+			"mdi",
+			"mdi-light",
+			"medical-icon",
+			"memory",
+			"meteocons",
+			"meteor-icons",
+			"mi",
+			"mingcute",
+			"mono-icons",
+			"mynaui",
+			"nimbus",
+			"nonicons",
+			"noto",
+			"noto-v1",
+			"nrk",
+			"octicon",
+			"oi",
+			"ooui",
+			"openmoji",
+			"oui",
+			"pajamas",
+			"pepicons",
+			"pepicons-pencil",
+			"pepicons-pop",
+			"pepicons-print",
+			"ph",
+			"picon",
+			"pixel",
+			"pixelarticons",
+			"prime",
+			"proicons",
+			"ps",
+			"qlementine-icons",
+			"quill",
+			"radix-icons",
+			"raphael",
+			"ri",
+			"rivet-icons",
+			"roentgen",
+			"si",
+			"si-glyph",
+			"sidekickicons",
+			"simple-icons",
+			"simple-line-icons",
+			"skill-icons",
+			"solar",
+			"stash",
+			"streamline",
+			"streamline-block",
+			"streamline-color",
+			"streamline-cyber",
+			"streamline-cyber-color",
+			"streamline-emojis",
+			"streamline-flex",
+			"streamline-flex-color",
+			"streamline-freehand",
+			"streamline-freehand-color",
+			"streamline-kameleon-color",
+			"streamline-logos",
+			"streamline-pixel",
+			"streamline-plump",
+			"streamline-plump-color",
+			"streamline-sharp",
+			"streamline-sharp-color",
+			"streamline-stickies-color",
+			"streamline-ultimate",
+			"streamline-ultimate-color",
+			"subway",
+			"svg-spinners",
+			"system-uicons",
+			"tabler",
+			"tdesign",
+			"teenyicons",
+			"temaki",
+			"token",
+			"token-branded",
+			"topcoat",
+			"twemoji",
+			"typcn",
+			"uil",
+			"uim",
+			"uis",
+			"uit",
+			"uiw",
+			"unjs",
+			"vaadin",
+			"vs",
+			"vscode-icons",
+			"websymbol",
+			"weui",
+			"whh",
+			"wi",
+			"wpf",
+			"zmdi",
+			"zondicons"
+		],
+		"fetchTimeout": 1500
+	}
+};
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/config.js
+function useAppConfig() {
+	const nuxtApp = useNuxtApp();
+	nuxtApp._appConfig ||= klona(inlineConfig);
+	return nuxtApp._appConfig;
+}
+// node_modules/.pnpm/fnv1a-64@0.1.2/node_modules/fnv1a-64/dist/index.mjs
+/**
+* Compute the 64-bit FNV-1a hash of a string as two 32-bit lanes.
+*
+* This is the fast core: no BigInt, no allocations, plain `Math.imul`-free
+* 32-bit arithmetic. Prefer {@link fnv1a64Hex} or {@link fnv1a64Base36} for a
+* usable key; use this directly only when you want to avoid string formatting.
+*
+* The hash is computed over UTF-16 code units (`str.charCodeAt(i)`), not UTF-8
+* bytes. For ASCII input this matches a canonical FNV-1a-64; for non-ASCII it
+* does not. See the README for details.
+*
+* @param str - The string to hash.
+* @returns The `{ high, low }` 32-bit lanes of the 64-bit hash.
+*/
+function fnv1a64(str) {
+	const len = str.length;
+	let i = 0;
+	let t0 = 0;
+	let v0 = 8997;
+	let t1 = 0;
+	let v1 = 33826;
+	let t2 = 0;
+	let v2 = 40164;
+	let t3 = 0;
+	let v3 = 52210;
+	while (i < len) {
+		v0 ^= str.charCodeAt(i++);
+		t0 = v0 * 435;
+		t1 = v1 * 435;
+		t2 = v2 * 435;
+		t3 = v3 * 435;
+		t2 += v0 << 8;
+		t3 += v1 << 8;
+		t1 += t0 >>> 16;
+		v0 = t0 & 65535;
+		t2 += t1 >>> 16;
+		v1 = t1 & 65535;
+		v3 = t3 + (t2 >>> 16) & 65535;
+		v2 = t2 & 65535;
+	}
+	return {
+		high: (v3 << 16 | v2) >>> 0,
+		low: (v1 << 16 | v0) >>> 0
+	};
+}
+/**
+* Compute the 64-bit FNV-1a hash of a string as a `bigint`.
+*
+* Ergonomic and comparable, at the cost of composing the two lanes into a
+* `bigint`. For a compact string key, prefer {@link fnv1a64Base36}.
+*
+* @param str - The string to hash.
+* @returns The 64-bit hash as an unsigned `bigint`.
+*/
+function fnv1a64BigInt(str) {
+	const { high, low } = fnv1a64(str);
+	return BigInt(high) << 32n | BigInt(low);
+}
 var hexDigits = "0123456789abcdef";
 Array.from({ length: 256 }, (_, i) => hexDigits.charAt(i >> 4) + hexDigits.charAt(i & 15));
+/**
+* Compute the 64-bit FNV-1a hash of a string as a base36 string.
+*
+* This is the shortest textual form (up to 13 characters) and is ideal for
+* cache keys. The length varies with the value; it is not zero-padded. Equal
+* inputs always produce identical strings.
+*
+* @param str - The string to hash.
+* @returns A base36 string of the 64-bit hash.
+*/
+function fnv1a64Base36(str) {
+	return fnv1a64BigInt(str).toString(36);
+}
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/utils/debounce-tick.js
+/**
+* Debounce an async function so that repeated calls within the same tick are
+* collapsed into a single call (plus a trailing call if arguments arrived
+* while the debounced call was still pending).
+*
+* Adapted from https://github.com/unjs/perfect-debounce with the timeout
+* replaced by Vue's post-flush callback queue.
+*/
+function debounceTick(fn, options = {}) {
+	let leadingValue;
+	let active = false;
+	let resolveList = [];
+	let currentPromise;
+	let trailingArgs;
+	const applyFn = (_this, args) => {
+		const promise = _applyPromised(fn, _this, args);
+		currentPromise = promise;
+		promise.finally(() => {
+			currentPromise = void 0;
+			if (trailingArgs && !active) {
+				const args = trailingArgs;
+				trailingArgs = void 0;
+				applyFn(_this, args);
+			}
+		});
+		return promise;
+	};
+	return function(...args) {
+		trailingArgs = args;
+		if (currentPromise) return currentPromise;
+		return new Promise((resolve) => {
+			const shouldCallNow = options.leading && !active;
+			if (!active) {
+				active = true;
+				queuePostFlushCb(() => {
+					active = false;
+					const flushArgs = trailingArgs ?? args;
+					trailingArgs = void 0;
+					const promise = options.leading ? leadingValue : applyFn(this, flushArgs);
+					for (const _resolve of resolveList) _resolve(promise);
+					resolveList = [];
+				});
+			}
+			if (shouldCallNow) {
+				leadingValue = applyFn(this, args);
+				resolve(leadingValue);
+			} else resolveList.push(resolve);
+		});
+	};
+}
+async function _applyPromised(fn, _this, args) {
+	return await fn.apply(_this, args);
+}
 defineComponent({
 	name: "ServerPlaceholder",
 	render() {
 		return createElementBlock("div");
 	}
 });
-// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/components/vfor.js
-/**
-* Upper bound on `v-for` iterations expanded server-side in a server component or island.
-* Island props are attacker-controllable, so a large numeric `v-for` source is a
-* memory-amplification vector; this caps it.
-*
-* @internal
-*/
-var MAX_VFOR_LENGTH = 1e4;
-/**
-* Clamp a numeric `v-for` source before iteration. Only numbers are bounded (the
-* amplification vector); other sources are returned unchanged.
-*
-* @internal
-*/
-function vforBound(source) {
-	if (typeof source !== "number" || source <= 1e4) return source;
-	return MAX_VFOR_LENGTH;
-}
-// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/components/utils.js
-/**
-* Internal utility
-* @private
-*/
-var _wrapInTransition = (props, children) => {
-	return { default: () => children.default?.() };
-};
-var ROUTE_KEY_PARENTHESES_RE$1 = /(:\w+)\([^)]+\)/g;
-var ROUTE_KEY_SYMBOLS_RE$1 = /(:\w+)[?+*]/g;
-var ROUTE_KEY_NORMAL_RE$1 = /:\w+/g;
-function generateRouteKey$1(route) {
-	const source = route?.meta.key ?? route.path.replace(ROUTE_KEY_PARENTHESES_RE$1, "$1").replace(ROUTE_KEY_SYMBOLS_RE$1, "$1").replace(ROUTE_KEY_NORMAL_RE$1, (r) => route.params[r.slice(1)]?.toString() || "");
-	return typeof source === "function" ? source(route) : source;
-}
-/**
-* Utility used within router guards
-* return true if the route has been changed with a page change during navigation
-*/
-function isChangingPage(to, from) {
-	if (to === from || from === START_LOCATION) return false;
-	if (generateRouteKey$1(to) !== generateRouteKey$1(from)) return true;
-	if (to.matched.every((comp, index) => comp.components && comp.components.default === from.matched[index]?.components?.default)) return false;
-	return true;
-}
-var VALID_TAG_RE = /^[a-z][a-z0-9-]*$/i;
-/** Return `tag` if it is a safe HTML tag name, otherwise `fallback`. */
-function sanitizeTag(tag, fallback) {
-	return tag && VALID_TAG_RE.test(tag) ? tag : fallback;
-}
-function toArray$2(value) {
-	return Array.isArray(value) ? value : [value];
-}
-/**
-* Internal utility
-* @private
-*/
-function _mergeTransitionProps(routeProps) {
-	const _props = [];
-	for (const prop of routeProps) {
-		if (!prop) continue;
-		_props.push({
-			...prop,
-			onAfterLeave: prop.onAfterLeave ? toArray$2(prop.onAfterLeave) : void 0,
-			onBeforeLeave: prop.onBeforeLeave ? toArray$2(prop.onBeforeLeave) : void 0
-		});
-	}
-	return defu(..._props);
-}
-function _startTransition(nuxtApp) {
-	nuxtApp["~transitionPromise"] ||= new Promise((resolve) => {
-		nuxtApp["~transitionFinish"] = resolve;
-	});
-}
-function _finishTransition(nuxtApp) {
-	nuxtApp["~transitionFinish"]?.();
-	delete nuxtApp["~transitionFinish"];
-	delete nuxtApp["~transitionPromise"];
-}
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/components/client-only.js
 var clientOnlySymbol = Symbol.for("nuxt:client-only");
 defineComponent({
@@ -5752,6 +6166,305 @@ defineComponent({
 		};
 	}
 });
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/diagnostics/data.js
+/**
+* E3xxx
+* Data fetching (useFetch / useAsyncData) runtime diagnostics.
+*/
+var dataDiagnostics = /* #__PURE__ */ defineProdDiagnostics({
+	docsBase,
+	reporters: prodReporters
+});
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/composables/asyncData.js
+/** @internal */
+function _createUseAsyncData(options = {}) {
+	{
+		function useAsyncData(...args) {
+			const autoKey = typeof args[args.length - 1] === "string" ? args.pop() : void 0;
+			if (_isAutoKeyNeeded(args[0], args[1])) args.unshift(autoKey);
+			let [_key, _handler, opts = {}] = args;
+			const key = isRef(_key) || typeof _key === "function" ? computed(() => toValue(_key)) : { value: _key };
+			if (!key.value || typeof key.value !== "string") throw dataDiagnostics.NUXT_E3008();
+			if (typeof _handler !== "function") throw dataDiagnostics.NUXT_E3009();
+			const shouldFactoryOptionsOverride = typeof options === "function";
+			const nuxtApp = useNuxtApp();
+			const factoryOptions = shouldFactoryOptionsOverride ? options(opts) : options;
+			if (!shouldFactoryOptionsOverride) for (const key in factoryOptions) {
+				if (factoryOptions[key] === void 0) continue;
+				if (opts[key] !== void 0) continue;
+				opts[key] = factoryOptions[key];
+			}
+			opts.server ??= true;
+			opts.default ??= getDefault;
+			opts.getCachedData ??= getDefaultCachedData;
+			opts.lazy ??= false;
+			opts.immediate ??= true;
+			opts.deep ??= asyncDataDefaults.deep;
+			opts.dedupe ??= "cancel";
+			opts.enabled ??= true;
+			if (shouldFactoryOptionsOverride) for (const key in factoryOptions) {
+				if (factoryOptions[key] === void 0) continue;
+				opts[key] = factoryOptions[key];
+			}
+			nuxtApp._asyncData[key.value];
+			let lastEntry;
+			const getEntry = () => nuxtApp._asyncData[key.value] ?? lastEntry;
+			function createInitialFetch() {
+				const initialFetchOptions = {
+					cause: "initial",
+					dedupe: opts.dedupe
+				};
+				const existing = nuxtApp._asyncData[key.value];
+				if (!existing?._init) {
+					initialFetchOptions.cachedData = opts.getCachedData(key.value, nuxtApp, { cause: "initial" });
+					nuxtApp._asyncData[key.value] = buildAsyncData(nuxtApp, key.value, _handler, opts, initialFetchOptions.cachedData);
+					nuxtApp._asyncData[key.value]._initialCachedData = initialFetchOptions.cachedData;
+				} else if (nuxtApp._asyncDataPromises[key.value]) initialFetchOptions.cachedData = existing._initialCachedData;
+				lastEntry = nuxtApp._asyncData[key.value];
+				return () => nuxtApp._asyncData[key.value].execute(initialFetchOptions);
+			}
+			const initialFetch = createInitialFetch();
+			const asyncData = nuxtApp._asyncData[key.value];
+			asyncData._deps++;
+			const fetchOnServer = opts.server !== false && nuxtApp.payload.serverRendered;
+			const isWithinVaporComponent = () => {
+				return false;
+			};
+			if (fetchOnServer && opts.immediate) {
+				const promise = initialFetch();
+				if (getCurrentInstance() || isWithinVaporComponent()) onServerPrefetch(() => promise);
+				else nuxtApp.hook("app:created", async () => {
+					await promise;
+				});
+			}
+			const asyncReturn = {
+				data: writableComputedRef(() => getEntry()?.data, !opts.deep),
+				pending: writableComputedRef(() => getEntry()?.pending),
+				status: writableComputedRef(() => getEntry()?.status),
+				error: writableComputedRef(() => getEntry()?.error),
+				refresh: (...args) => {
+					if (!nuxtApp._asyncData[key.value]?._init) return createInitialFetch()();
+					return nuxtApp._asyncData[key.value].execute(...args);
+				},
+				execute: (...args) => asyncReturn.refresh(...args),
+				clear: () => {
+					const entry = nuxtApp._asyncData[key.value];
+					if (entry?._abortController) try {
+						entry._abortController.abort(new DOMException("AsyncData aborted by user.", "AbortError"));
+					} finally {
+						entry._abortController = void 0;
+					}
+					clearNuxtDataByKey(nuxtApp, key.value);
+				}
+			};
+			const asyncDataPromise = Promise.resolve(nuxtApp._asyncDataPromises[key.value]).then(() => asyncReturn);
+			Object.assign(asyncDataPromise, asyncReturn);
+			Object.defineProperties(asyncDataPromise, {
+				then: {
+					enumerable: true,
+					value: asyncDataPromise.then.bind(asyncDataPromise)
+				},
+				catch: {
+					enumerable: true,
+					value: asyncDataPromise.catch.bind(asyncDataPromise)
+				},
+				finally: {
+					enumerable: true,
+					value: asyncDataPromise.finally.bind(asyncDataPromise)
+				}
+			});
+			return asyncDataPromise;
+		}
+		return useAsyncData;
+	}
+}
+var useAsyncData = _createUseAsyncData();
+function writableComputedRef(getter, shallow = false) {
+	const forwardedRef = computed({
+		get() {
+			return getter()?.value;
+		},
+		set(value) {
+			const ref = getter();
+			if (ref) ref.value = value;
+		}
+	});
+	if (shallow) forwardedRef.__v_isShallow = true;
+	return forwardedRef;
+}
+/** @internal */
+function _isAutoKeyNeeded(keyOrFetcher, fetcher) {
+	if (typeof keyOrFetcher === "string") return false;
+	if (typeof keyOrFetcher === "object" && keyOrFetcher !== null) return false;
+	if (typeof keyOrFetcher === "function" && typeof fetcher === "function") return false;
+	return true;
+}
+function clearNuxtDataByKey(nuxtApp, key) {
+	delete nuxtApp.payload.data[key];
+	delete nuxtApp.payload._errors[key];
+	if (nuxtApp._asyncData[key]) {
+		nuxtApp._asyncData[key].data.value = unref(nuxtApp._asyncData[key]._default());
+		nuxtApp._asyncData[key].error.value = void 0;
+		nuxtApp._asyncData[key].status.value = "idle";
+		nuxtApp._asyncData[key]._initialCachedData = void 0;
+	}
+	delete nuxtApp._asyncDataPromises[key];
+}
+function pick(obj, keys) {
+	const newObj = {};
+	for (const key of keys) newObj[key] = obj[key];
+	return newObj;
+}
+function buildAsyncData(nuxtApp, key, _handler, options, initialCachedData) {
+	nuxtApp.payload._errors[key] ??= void 0;
+	const hasCustomGetCachedData = options.getCachedData !== getDefaultCachedData;
+	const handler = _handler ;
+	const _ref = options.deep ? ref : shallowRef;
+	const hasCachedData = initialCachedData !== void 0;
+	const unsubRefreshAsyncData = nuxtApp.hook("app:data:refresh", async (keys) => {
+		if (!keys || keys.includes(key)) await asyncData.execute({ cause: "refresh:hook" });
+	});
+	const asyncData = {
+		data: _ref(hasCachedData ? initialCachedData : options.default()),
+		pending: computed(() => asyncData.status.value === "pending"),
+		error: toRef(nuxtApp.payload._errors, key),
+		status: shallowRef("idle"),
+		execute: (...args) => {
+			const [_opts, newValue = void 0] = args;
+			const opts = _opts && newValue === void 0 && typeof _opts === "object" ? _opts : {};
+			if (nuxtApp._asyncDataPromises[key]) {
+				if ((opts.dedupe ?? options.dedupe) === "defer") return nuxtApp._asyncDataPromises[key];
+			}
+			{
+				const cachedData = "cachedData" in opts ? opts.cachedData : options.getCachedData(key, nuxtApp, { cause: opts.cause ?? "refresh:manual" });
+				if (cachedData !== void 0) {
+					if (options.serialize !== false) nuxtApp.payload.data[key] = cachedData;
+					asyncData.data.value = cachedData;
+					asyncData.error.value = void 0;
+					asyncData.status.value = "success";
+					return Promise.resolve(cachedData);
+				}
+			}
+			if (toValue(options.enabled) === false) return Promise.resolve(asyncData.data.value);
+			if (asyncData._abortController) asyncData._abortController.abort(new DOMException("AsyncData request cancelled by deduplication", "AbortError"));
+			asyncData._abortController = new AbortController();
+			asyncData.status.value = "pending";
+			const cleanupController = new AbortController();
+			const promise = new Promise((resolve, reject) => {
+				try {
+					const timeout = opts.timeout ?? options.timeout;
+					const mergedSignal = mergeAbortSignals([asyncData._abortController?.signal, opts?.signal], cleanupController.signal, timeout);
+					if (mergedSignal.aborted) {
+						const reason = mergedSignal.reason;
+						reject(reason instanceof Error ? reason : new DOMException(String(reason ?? "Aborted"), "AbortError"));
+						return;
+					}
+					mergedSignal.addEventListener("abort", () => {
+						const reason = mergedSignal.reason;
+						reject(reason instanceof Error ? reason : new DOMException(String(reason ?? "Aborted"), "AbortError"));
+					}, {
+						once: true,
+						signal: cleanupController.signal
+					});
+					const ctx = { signal: mergedSignal };
+					let run = () => Promise.resolve(handler(nuxtApp, ctx));
+					if (options.middleware?.length) for (let i = options.middleware.length - 1; i >= 0; i--) {
+						const middleware = options.middleware[i];
+						const next = run;
+						run = () => Promise.resolve(middleware(next, ctx));
+					}
+					return run().then(resolve, reject);
+				} catch (err) {
+					reject(err);
+				}
+			}).then(async (_result) => {
+				if (nuxtApp._asyncDataPromises[key] !== promise) return;
+				let result = _result;
+				if (options.transform) result = await options.transform(_result);
+				if (options.pick) result = pick(result, options.pick);
+				if (options.serialize !== false) nuxtApp.payload.data[key] = result;
+				asyncData.data.value = result;
+				asyncData.error.value = void 0;
+				asyncData.status.value = "success";
+			}).catch((error) => {
+				if (nuxtApp._asyncDataPromises[key] !== promise) return nuxtApp._asyncDataPromises[key];
+				if (asyncData._abortController?.signal.aborted) return nuxtApp._asyncDataPromises[key];
+				if (typeof DOMException !== "undefined" && error instanceof DOMException && error.name === "AbortError") {
+					asyncData.status.value = "idle";
+					return nuxtApp._asyncDataPromises[key];
+				}
+				asyncData.error.value = createError(error);
+				asyncData.data.value = unref(options.default());
+				asyncData.status.value = "error";
+			}).finally(() => {
+				cleanupController.abort();
+				if (nuxtApp._asyncDataPromises[key] === promise) delete nuxtApp._asyncDataPromises[key];
+			});
+			nuxtApp._asyncDataPromises[key] = promise;
+			return nuxtApp._asyncDataPromises[key];
+		},
+		_execute: debounceTick((...args) => asyncData.execute(...args)),
+		_default: options.default,
+		_deps: 0,
+		_init: true,
+		_hash: void 0,
+		_off: () => {
+			unsubRefreshAsyncData();
+			if (nuxtApp._asyncData[key] !== asyncData) return;
+			if (nuxtApp._asyncData[key]?._init) nuxtApp._asyncData[key]._init = false;
+			if (nuxtApp._asyncDataPromises[key]) {
+				asyncData._abortController?.abort(new DOMException("AsyncData request cancelled by unmount", "AbortError"));
+				delete nuxtApp._asyncDataPromises[key];
+				if (asyncData.status.value === "pending") asyncData.status.value = "idle";
+			}
+			if (!hasCustomGetCachedData) nextTick(() => {
+				if (asyncData._deps > 0) return;
+				asyncData.execute = () => Promise.resolve();
+				if (nuxtApp._asyncData[key] === asyncData) {
+					clearNuxtDataByKey(nuxtApp, key);
+					delete nuxtApp._asyncData[key];
+				}
+			});
+		}
+	};
+	return asyncData;
+}
+var getDefault = () => void 0;
+var getDefaultCachedData = (key, nuxtApp, ctx) => {
+	if (nuxtApp.isHydrating) return nuxtApp.payload.data[key];
+	if (ctx.cause !== "refresh:manual" && ctx.cause !== "refresh:hook") return nuxtApp.static.data[key];
+};
+function mergeAbortSignals(signals, cleanupSignal, timeout) {
+	const list = signals.filter((s) => !!s);
+	if (typeof timeout === "number" && timeout >= 0) {
+		const timeoutSignal = AbortSignal.timeout?.(timeout);
+		if (timeoutSignal) list.push(timeoutSignal);
+	}
+	if (AbortSignal.any) return AbortSignal.any(list);
+	const controller = new AbortController();
+	for (const sig of list) if (sig.aborted) {
+		const reason = sig.reason ?? new DOMException("Aborted", "AbortError");
+		try {
+			controller.abort(reason);
+		} catch {
+			controller.abort();
+		}
+		return controller.signal;
+	}
+	const onAbort = () => {
+		const reason = list.find((s) => s.aborted)?.reason ?? new DOMException("Aborted", "AbortError");
+		try {
+			controller.abort(reason);
+		} catch {
+			controller.abort();
+		}
+	};
+	for (const sig of list) sig.addEventListener?.("abort", onAbort, {
+		once: true,
+		signal: cleanupSignal
+	});
+	return controller.signal;
+}
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/composables/state.js
 var useStateKeyPrefix = "$s";
 function useState(...args) {
@@ -5774,10 +6487,16 @@ function useState(...args) {
 	}
 	return state;
 }
+// node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/composables/ssr.js
+var $fetch$1$1 = $fetch$2;
 /** @since 3.0.0 */
 function useRequestEvent(nuxtApp) {
 	nuxtApp ||= useNuxtApp();
 	return nuxtApp.ssrContext?.event;
+}
+/** @since 3.2.0 */
+function useRequestFetch() {
+	return useRequestEvent()?.$fetch || $fetch$1$1;
 }
 /** @since 3.8.0 */
 function prerenderRoutes(path) {
@@ -6764,92 +7483,92 @@ var globalMiddleware = [defineNuxtRouteMiddleware(async (to) => {
 	}
 })];
 var namedMiddleware = {
-	auth: () => import('../build/auth-CFB9ub1o.mjs'),
-	guest: () => import('../build/guest-DPWMvsSC.mjs')
+	auth: () => import('../build/auth-DpLYx1ks.mjs'),
+	guest: () => import('../build/guest-ptA3qi4f.mjs')
 };
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Froutes.mjs
 var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Froutes_default = [
 	{
 		name: "survey-result-id",
 		path: "/survey-result/:id()",
-		component: () => import('../build/_id_-DAR1Ln8m.mjs')
+		component: () => import('../build/_id_-CqXVic2Z.mjs')
 	},
 	{
 		name: "conduct",
 		path: "/conduct",
-		component: () => import('../build/conduct-7xblGRpK.mjs')
+		component: () => import('../build/conduct-BpFuROFe.mjs')
 	},
 	{
 		name: "credentials",
 		path: "/credentials",
 		meta: { "middleware": "guest" },
-		component: () => import('../build/credentials-DxZrW30J.mjs')
+		component: () => import('../build/credentials-BnLcPJIa.mjs')
 	},
 	{
 		name: "invited",
 		path: "/invited",
-		component: () => import('../build/invited-Bn4qTVm-.mjs')
+		component: () => import('../build/invited-D8CREFwI.mjs')
 	},
 	{
 		name: "join",
 		path: "/join",
-		component: () => import('../build/join-D7LQdE4C.mjs')
+		component: () => import('../build/join-gFXCpuIr.mjs')
 	},
 	{
 		name: "login",
 		path: "/login",
-		component: () => import('../build/login-Cdokr6i0.mjs')
+		component: () => import('../build/login-BgY10Se2.mjs')
 	},
 	{
 		name: "privacy",
 		path: "/privacy",
-		component: () => import('../build/privacy-Bm9CScgZ.mjs')
+		component: () => import('../build/privacy-BiSN_3cA.mjs')
 	},
 	{
 		name: "privacy-survey-en",
 		path: "/privacy-survey-en",
-		component: () => import('../build/privacy-survey-en-BZXKYoum.mjs')
+		component: () => import('../build/privacy-survey-en-DaoQIUfg.mjs')
 	},
 	{
 		name: "privacy-survey-tr",
 		path: "/privacy-survey-tr",
-		component: () => import('../build/privacy-survey-tr-DOmevz8e.mjs')
+		component: () => import('../build/privacy-survey-tr-BFE9THsa.mjs')
 	},
 	{
 		name: "profile",
 		path: "/profile",
 		meta: { "middleware": "auth" },
-		component: () => import('../build/profile-p4bN-l20.mjs')
+		component: () => import('../build/profile-C0etOwyR.mjs')
 	},
 	{
 		name: "projects",
 		path: "/projects",
-		component: () => import('../build/projects-BBUXEvcF.mjs')
+		component: () => import('../build/projects-B0xKIQqt.mjs')
 	},
 	{
 		name: "survey",
 		path: "/survey",
-		component: () => import('../build/survey-Ca1-sE70.mjs')
+		component: () => import('../build/survey-BaY5gge4.mjs')
 	},
 	{
 		name: "terms",
 		path: "/terms",
-		component: () => import('../build/terms-k71mv6BK.mjs')
+		component: () => import('../build/terms-B-TSwSfR.mjs')
 	},
 	{
 		name: "welcome",
 		path: "/welcome",
-		component: () => import('../build/welcome-DQZJtqC2.mjs')
+		component: () => import('../build/welcome-CzQMXxtk.mjs')
 	},
 	{
 		name: "slug",
 		path: "/:slug(.*)*",
-		component: () => import('../build/_...slug_-BI6tHABT.mjs')
+		component: () => import('../build/_...slug_-BUI9Qzyg.mjs')
 	},
 	{
 		name: "index",
 		path: "/",
-		component: () => import('../build/pages-BFbqDsRA.mjs')
+		component: () => import('../build/pages-BXSUfydo.mjs')
 	}
 ];
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/pages/runtime/plugins/router.js
@@ -7061,6 +7780,119 @@ var plugin = defineNuxtPlugin({
 		setActivePinia(void 0);
 	} }
 });
+// virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fcolor-mode-options.mjs
+var preference = "system";
+// node_modules/.pnpm/@nuxtjs+color-mode@4.1.0_@n_571418af23217b445f5b5bf27804bf3c/node_modules/@nuxtjs/color-mode/dist/runtime/plugin.server.js
+var plugin_server_default = defineNuxtPlugin((nuxtApp) => {
+	const colorMode = nuxtApp.ssrContext?.islandContext ? ref({}).value : useState("color-mode", () => reactive({
+		preference,
+		value: preference,
+		unknown: true,
+		forced: false
+	})).value;
+	const htmlAttrs = {};
+	useHead({ htmlAttrs });
+	useRouter().afterEach((to) => {
+		const forcedColorMode = to.meta.colorMode;
+		if (forcedColorMode && forcedColorMode !== "system") {
+			htmlAttrs["data-color-mode-forced"] = forcedColorMode;
+			colorMode.value = forcedColorMode;
+			colorMode.forced = true;
+		} else if (forcedColorMode === "system") console.warn("You cannot force the colorMode to system at the page level.");
+	});
+	nuxtApp.provide("colorMode", colorMode);
+});
+// node_modules/.pnpm/@nuxt+icon@2.6.2_@nuxt+sche_0ee1e749939ff76df91e82bd65cdef79/node_modules/@nuxt/icon/dist/runtime/iconify-config.js
+var DEFAULT_RESOURCES = ["https://api.iconify.design"];
+var pending;
+var applied;
+var appliedProvider;
+function setIconifyConfig(config) {
+	pending = config;
+}
+function applyIconifyConfig({ addAPIProvider, _api, setCustomIconsLoader }) {
+	if (!pending || applied === pending) return;
+	const config = applied = pending;
+	_api.getFetch();
+	_api.setFetch(config.fetch);
+	config.fetch;
+	const provider = _api.getAPIConfig("");
+	!provider || provider === appliedProvider || provider.resources.length === DEFAULT_RESOURCES.length && provider.resources.every((r, i) => r === DEFAULT_RESOURCES[i]);
+	if (config.resources.length && true) {
+		addAPIProvider("", { resources: config.resources });
+		appliedProvider = _api.getAPIConfig("");
+	}
+	for (const prefix of config.customCollections) if (prefix) setCustomIconsLoader(config.customIconsLoader, prefix);
+}
+// node_modules/.pnpm/@nuxt+icon@2.6.2_@nuxt+sche_0ee1e749939ff76df91e82bd65cdef79/node_modules/@nuxt/icon/dist/runtime/provider.js
+function getSideProvider(provider, side) {
+	return typeof provider === "object" ? provider?.[side] : provider;
+}
+// node_modules/.pnpm/@nuxt+icon@2.6.2_@nuxt+sche_0ee1e749939ff76df91e82bd65cdef79/node_modules/@nuxt/icon/dist/runtime/plugin.js
+var plugin_default = defineNuxtPlugin({
+	name: "@nuxt/icon",
+	async setup(nuxtApp) {
+		let __temp, __restore;
+		const configs = useRuntimeConfig();
+		const options = useAppConfig().icon;
+		const requestFetch = useRequestFetch();
+		const nativeFetch = requestFetch.native;
+		const provider = getSideProvider(options.provider, "server");
+		const resources = [];
+		if (provider === "server") {
+			const baseURL = configs.app?.baseURL?.replace(/\/$/, "") ?? "";
+			resources.push(baseURL + (options.localApiEndpoint || "/api/_nuxt_icon"));
+			if (options.fallbackToApi === true || options.fallbackToApi === "client-only") resources.push(options.iconifyApiEndpoint);
+		} else if (provider !== "none") resources.push(options.iconifyApiEndpoint);
+		async function loadCustomIconsChunk(icons, prefix) {
+			try {
+				const data = await requestFetch(resources[0] + "/" + prefix + ".json", { query: { icons: icons.join(",") } });
+				if (!data || data.prefix !== prefix || !data.icons) throw new Error("Invalid data" + JSON.stringify(data));
+				return data;
+			} catch (e) {
+				console.error("Failed to load custom icons", e);
+				return null;
+			}
+		}
+		async function customIconLoader(icons, prefix) {
+			const chunks = [[]];
+			let length = 0;
+			for (const name of icons) {
+				const nameLength = encodeURIComponent(name).length;
+				if (length + nameLength > 2e3 && chunks.at(-1).length) {
+					chunks.push([]);
+					length = 0;
+				}
+				chunks.at(-1).push(name);
+				length += nameLength + 1;
+			}
+			const results = (await Promise.all(chunks.map((chunk) => loadCustomIconsChunk(chunk, prefix)))).filter((data) => !!data);
+			if (!results.length) return null;
+			return results.reduce((acc, data) => ({
+				...acc,
+				...data,
+				icons: {
+					...acc.icons,
+					...data.icons
+				},
+				aliases: {
+					...acc.aliases,
+					...data.aliases
+				}
+			}));
+		}
+		setIconifyConfig({
+			resources,
+			fetch: provider === "none" ? () => Promise.resolve(new Response()) : (input, init) => {
+				const nitroFetch = globalThis.$fetch?.native;
+				return (nativeFetch || nitroFetch || globalThis.fetch)(input, init);
+			},
+			customIconsLoader: customIconLoader,
+			customCollections: options.customCollections || []
+		});
+		applyIconifyConfig(([__temp, __restore] = executeAsync(() => import('../build/iconify-BlYLHi2P.mjs')), __temp = await __temp, __restore(), __temp));
+	}
+});
 // node_modules/.pnpm/nuxtseo-shared@6.0.3_32a3b33998ab69b13037ff0d866ae1da/node_modules/nuxtseo-shared/dist/i18n-runtime.mjs
 function firstLocaleDomain(locale) {
 	return locale?.defaultForDomains?.[0] || locale?.domain || locale?.domains?.[0];
@@ -7143,7 +7975,425 @@ var i18n_default$1 = defineNuxtPlugin({
 	}
 });
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fcomponents.plugin.mjs
-var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fcomponents_plugin_default = defineNuxtPlugin({ name: "nuxt:global-components" });
+var lazyGlobalComponents = [["Icon", defineAsyncComponent(() => import('../build/components-l2dONGOV.mjs').then((n) => n.t).then((r) => r["default"] || r.default || r))]];
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fcomponents_plugin_default = defineNuxtPlugin({
+	name: "nuxt:global-components",
+	setup(nuxtApp) {
+		for (const [name, component] of lazyGlobalComponents) {
+			nuxtApp.vueApp.component(name, component);
+			nuxtApp.vueApp.component("Lazy" + name, component);
+		}
+	}
+});
+// node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime/composables/defineLocale.js
+// @__NO_SIDE_EFFECTS__
+function defineLocale(options) {
+	return defu(options, { dir: "ltr" });
+}
+// node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime/locale/en.js
+var en_default = /* @__PURE__ */ defineLocale({
+	name: "English",
+	code: "en",
+	messages: {
+		alert: { close: "Close" },
+		authForm: {
+			hidePassword: "Hide password",
+			showPassword: "Show password",
+			submit: "Continue"
+		},
+		banner: { close: "Close" },
+		breadcrumb: { label: "breadcrumb" },
+		calendar: {
+			label: "Event date",
+			monthPicker: "Month picker",
+			nextMonth: "Next month",
+			nextYear: "Next year",
+			prevMonth: "Previous month",
+			prevYear: "Previous year",
+			yearPicker: "Year picker"
+		},
+		carousel: {
+			dots: "Choose slide to display",
+			goto: "Go to slide {slide}",
+			next: "Next",
+			prev: "Prev",
+			roledescription: "carousel",
+			slide: "slide"
+		},
+		chatMessages: { autoScroll: "Scroll to bottom" },
+		chatPrompt: { placeholder: "Type your message here…" },
+		chatPromptSubmit: {
+			label: "Send prompt",
+			reload: "Retry",
+			stop: "Stop generating"
+		},
+		colorMode: {
+			dark: "Dark",
+			light: "Light",
+			switchToDark: "Switch to dark mode",
+			switchToLight: "Switch to light mode",
+			system: "System"
+		},
+		commandPalette: {
+			back: "Back",
+			close: "Close",
+			noData: "No data",
+			noMatch: "No matching data",
+			placeholder: "Type a command or search…",
+			results: "Results"
+		},
+		contentSearch: {
+			links: "Links",
+			search: "Results",
+			theme: "Theme"
+		},
+		contentSearchButton: { label: "Search…" },
+		contentToc: { title: "On this page" },
+		dropdownMenu: {
+			noMatch: "No matching data",
+			search: "Search…"
+		},
+		dashboardSearch: { theme: "Theme" },
+		dashboardSearchButton: { label: "Search…" },
+		dashboardSidebarCollapse: {
+			collapse: "Collapse sidebar",
+			expand: "Expand sidebar"
+		},
+		dashboardSidebarToggle: {
+			close: "Close sidebar",
+			open: "Open sidebar"
+		},
+		drawer: { close: "Close" },
+		error: { clear: "Back to home" },
+		fileUpload: { removeFile: "Remove {filename}" },
+		header: {
+			close: "Close menu",
+			open: "Open menu"
+		},
+		inputDate: {
+			day: "day",
+			dayPeriod: "AM/PM",
+			era: "era",
+			hour: "hour",
+			minute: "minute",
+			month: "month",
+			second: "second",
+			timeZoneName: "timezone",
+			year: "year"
+		},
+		inputMenu: {
+			create: "Create \"{label}\"",
+			noData: "No data",
+			noMatch: "No matching data",
+			trigger: "Show options"
+		},
+		inputNumber: {
+			decrement: "Decrement",
+			increment: "Increment",
+			roledescription: "number field"
+		},
+		inputRating: { rate: "Rate {value} out of {length}" },
+		inputTime: {
+			dayPeriod: "AM/PM",
+			hour: "hour",
+			minute: "minute",
+			second: "second",
+			timeZoneName: "timezone"
+		},
+		listbox: {
+			noData: "No data",
+			noMatch: "No matching data",
+			search: "Search…"
+		},
+		modal: { close: "Close" },
+		pagination: {
+			first: "First page",
+			last: "Last page",
+			next: "Next page",
+			page: "Page {page}",
+			prev: "Previous page"
+		},
+		pinInput: { input: "pin input {index} of {length}" },
+		pricingTable: { caption: "Pricing plan comparison" },
+		prose: {
+			codeCollapse: {
+				closeText: "Collapse",
+				name: "code",
+				openText: "Expand"
+			},
+			collapsible: {
+				closeText: "Hide",
+				name: "properties",
+				openText: "Show"
+			},
+			pre: { copy: "Copy code to clipboard" },
+			prompt: {
+				copy: "Copy prompt",
+				openIn: "Open in {name}"
+			}
+		},
+		chatReasoning: {
+			thinking: "Thinking…",
+			thought: "Thought",
+			thoughtFor: "Thought for {duration}"
+		},
+		sidebar: {
+			close: "Close",
+			toggle: "Toggle"
+		},
+		selectMenu: {
+			create: "Create \"{label}\"",
+			noData: "No data",
+			noMatch: "No matching data",
+			search: "Search…"
+		},
+		skeleton: { label: "loading" },
+		slideover: { close: "Close" },
+		slider: {
+			max: "Maximum",
+			min: "Minimum",
+			thumb: "Thumb",
+			value: "Value {index} of {total}"
+		},
+		stepper: { label: "progress" },
+		table: { noData: "No data" },
+		toast: { close: "Close" },
+		toaster: {
+			label: "Notification",
+			viewport: "Notifications ({hotkey})"
+		}
+	}
+});
+// node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime/composables/useLocale.js
+var localeContextInjectionKey = Symbol.for("nuxt-ui.locale-context");
+// virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fui-i18n.mjs
+var locales = {
+	tr: /* @__PURE__ */ defineLocale({
+		name: "Türkçe",
+		code: "tr",
+		messages: {
+			alert: { close: "Kapat" },
+			authForm: {
+				hidePassword: "Şifreyi gizle",
+				showPassword: "Şifreyi göster",
+				submit: "Devam et"
+			},
+			banner: { close: "Kapat" },
+			breadcrumb: { label: "içerik haritası" },
+			calendar: {
+				label: "Etkinlik tarihi",
+				monthPicker: "Ay seçici",
+				nextMonth: "Sonraki ay",
+				nextYear: "Sonraki yıl",
+				prevMonth: "Önceki ay",
+				prevYear: "Önceki yıl",
+				yearPicker: "Yıl seçici"
+			},
+			carousel: {
+				dots: "Görüntülenecek slaydı seçin",
+				goto: "{slide}. slayda git",
+				next: "Sonraki",
+				prev: "Önceki",
+				roledescription: "karusel",
+				slide: "slayt"
+			},
+			chatMessages: { autoScroll: "Aşağı kaydır" },
+			chatPrompt: { placeholder: "Buraya mesajınızı yazın…" },
+			chatPromptSubmit: {
+				label: "Gönder",
+				reload: "Tekrar dene",
+				stop: "Oluşturmayı durdur"
+			},
+			chatReasoning: {
+				thinking: "Düşünüyor…",
+				thought: "Düşündü",
+				thoughtFor: "{duration} düşündü"
+			},
+			colorMode: {
+				dark: "Koyu",
+				light: "Açık",
+				switchToDark: "Koyu moda geç",
+				switchToLight: "Açık moda geç",
+				system: "Sistem"
+			},
+			commandPalette: {
+				back: "Geri",
+				close: "Kapat",
+				noData: "Veri yok",
+				noMatch: "Eşleşen veri yok",
+				placeholder: "Bir komut yazın veya arama yapın…",
+				results: "Sonuçlar"
+			},
+			contentSearch: {
+				links: "Bağlantılar",
+				search: "Sonuçlar",
+				theme: "Tema"
+			},
+			contentSearchButton: { label: "Ara…" },
+			contentToc: { title: "Bu sayfada" },
+			dropdownMenu: {
+				noMatch: "Eşleşen veri yok",
+				search: "Ara…"
+			},
+			dashboardSearch: { theme: "Tema" },
+			dashboardSearchButton: { label: "Ara…" },
+			dashboardSidebarCollapse: {
+				collapse: "Kenar çubuğunu daralt",
+				expand: "Kenar çubuğunu genişlet"
+			},
+			dashboardSidebarToggle: {
+				close: "Kenar çubuğunu kapat",
+				open: "Kenar çubuğunu aç"
+			},
+			drawer: { close: "Kapat" },
+			error: { clear: "Ana sayfaya dön" },
+			fileUpload: { removeFile: "{filename} kaldır" },
+			header: {
+				close: "Menüyü kapat",
+				open: "Menüyü aç"
+			},
+			inputDate: {
+				day: "gün",
+				dayPeriod: "ÖÖ/ÖS",
+				era: "çağ",
+				hour: "saat",
+				minute: "dakika",
+				month: "ay",
+				second: "saniye",
+				timeZoneName: "saat dilimi",
+				year: "yıl"
+			},
+			inputMenu: {
+				create: "\"{label}\" oluştur",
+				noData: "Veri yok",
+				noMatch: "Eşleşen veri yok",
+				trigger: "Seçenekleri göster"
+			},
+			inputNumber: {
+				decrement: "Azalt",
+				increment: "Arttır",
+				roledescription: "sayı alanı"
+			},
+			inputRating: { rate: "{length} üzerinden {value} puan ver" },
+			inputTime: {
+				dayPeriod: "ÖÖ/ÖS",
+				hour: "saat",
+				minute: "dakika",
+				second: "saniye",
+				timeZoneName: "saat dilimi"
+			},
+			listbox: {
+				noData: "Veri yok",
+				noMatch: "Eşleşen veri yok",
+				search: "Ara…"
+			},
+			modal: { close: "Kapat" },
+			pagination: {
+				first: "İlk sayfa",
+				last: "Son sayfa",
+				next: "Sonraki sayfa",
+				page: "Sayfa {page}",
+				prev: "Önceki sayfa"
+			},
+			pinInput: { input: "PIN kodu, {index}. karakter (toplam {length})" },
+			pricingTable: { caption: "Fiyat planlarını karşılaştır" },
+			prose: {
+				codeCollapse: {
+					closeText: "Daralt",
+					name: "kod",
+					openText: "Genişlet"
+				},
+				collapsible: {
+					closeText: "Gizle",
+					name: "özellikler",
+					openText: "Göster"
+				},
+				pre: { copy: "Kodu panoya kopyala" },
+				prompt: {
+					copy: "İstemi kopyala",
+					openIn: "{name} içinde aç"
+				}
+			},
+			sidebar: {
+				close: "Kapat",
+				toggle: "Değiştir"
+			},
+			selectMenu: {
+				create: "\"{label}\" oluştur",
+				noData: "Veri yok",
+				noMatch: "Eşleşen veri yok",
+				search: "Ara…"
+			},
+			skeleton: { label: "yükleniyor" },
+			slideover: { close: "Kapat" },
+			slider: {
+				max: "Maksimum",
+				min: "Minimum",
+				thumb: "Kaydırıcı",
+				value: "{index}. değer (toplam {total})"
+			},
+			stepper: { label: "ilerleme" },
+			table: { noData: "Veri yok" },
+			toast: { close: "Kapat" },
+			toaster: {
+				label: "Bildirim",
+				viewport: "Bildirimler ({hotkey})"
+			}
+		}
+	}),
+	en: en_default
+};
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fui_i18n_default = defineNuxtPlugin((nuxtApp) => {
+	nuxtApp.vueApp.provide(localeContextInjectionKey, computed(() => locales[unref(nuxtApp.$i18n?.locale)]));
+});
+// node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime/plugins/colors.js
+var shades = [
+	50,
+	100,
+	200,
+	300,
+	400,
+	500,
+	600,
+	700,
+	800,
+	900,
+	950
+];
+function getColor(color, shade) {
+	if (color in colors && typeof colors[color] === "object" && shade in colors[color]) return colors[color][shade];
+	return "";
+}
+function generateShades(key, value, prefix) {
+	const prefixStr = prefix ? `${prefix}-` : "";
+	return `${shades.map((shade) => `--ui-color-${key}-${shade}: var(--${prefixStr}color-${value === "neutral" ? "old-neutral" : value}-${shade}, ${getColor(value, shade)});`).join("\n  ")}`;
+}
+function generateColor(key, shade) {
+	return `--ui-${key}: var(--ui-color-${key}-${shade});`;
+}
+var colors_default = defineNuxtPlugin(() => {
+	const appConfig = useAppConfig();
+	useNuxtApp();
+	useHead({ style: [{
+		innerHTML: computed(() => {
+			const { neutral, ...colors2 } = appConfig.ui.colors;
+			const prefix = appConfig.ui.prefix;
+			return `@layer theme {
+  :root, :host {
+  ${Object.entries(appConfig.ui.colors).map(([key, value]) => generateShades(key, value, prefix)).join("\n  ")}
+  }
+  :root, :host, .light {
+  ${Object.keys(colors2).map((key) => generateColor(key, 500)).join("\n  ")}
+  }
+  .dark {
+  ${Object.keys(colors2).map((key) => generateColor(key, 400)).join("\n  ")}
+  }
+}`;
+		}),
+		tagPriority: "critical",
+		id: "nuxt-ui-colors"
+	}] });
+});
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Fi18n-options.mjs
 var localeCodes = ["tr", "en"];
 var localeLoaders = {
@@ -11701,8 +12951,12 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fplugins_server_default =
 	plugin$2,
 	plugin$1,
 	plugin,
+	plugin_server_default,
+	plugin_default,
 	i18n_default$1,
 	virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fcomponents_plugin_default,
+	virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fui_i18n_default,
+	colors_default,
 	route_locale_detect_default,
 	i18n_default,
 	defineNuxtPlugin({
@@ -11733,7 +12987,7 @@ var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Fplugins_server_default =
 	})
 ];
 // virtual:nuxt:node_modules%2F.cache%2Fnuxt%2F.nuxt%2Flayouts.mjs
-var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default = { default: defineAsyncComponent(() => import('../build/default-Cu_-m5J1.mjs').then((m) => m.default || m)) };
+var virtual_nuxt_node_modules_2F_cache_2Fnuxt_2F_nuxt_2Flayouts_default = { default: defineAsyncComponent(() => import('../build/default-uSe-RbEe.mjs').then((m) => m.default || m)) };
 // node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt/dist/app/components/nuxt-layout.js
 var LayoutLoader = defineComponent({
 	name: "LayoutLoader",
@@ -11988,8 +13242,8 @@ var _sfc_main$1 = {
 		const statusText = _error.statusMessage ?? (is404 ? "Page Not Found" : "Internal Server Error");
 		const description = _error.message || _error.toString();
 		const stack = void 0;
-		const _Error404 = defineAsyncComponent(() => import('../build/error-404-BtDs7nfh.mjs'));
-		const _Error = defineAsyncComponent(() => import('../build/error-500-sLK5me4j.mjs'));
+		const _Error404 = defineAsyncComponent(() => import('../build/error-404-CXD4v2ZN.mjs'));
+		const _Error = defineAsyncComponent(() => import('../build/error-500-qdEwrXM3.mjs'));
 		const ErrorTemplate = is404 ? _Error404 : _Error;
 		return (_ctx, _push, _parent, _attrs) => {
 			_push(ssrRenderComponent(unref(ErrorTemplate), mergeProps({
@@ -12088,5 +13342,5 @@ const entry = /*#__PURE__*/Object.freeze(/*#__PURE__*/Object.defineProperty({
 	default: entry_default
 }, Symbol.toStringTag, { value: 'Module' }));
 
-export { setFallbackContext as A, createCoreContext as B, clearDateTimeFormat as C, DEFAULT_LOCALE as D, clearNumberFormat as E, isMessageAST as F, AST_NODE_PROPS_KEYS as G, getFallbackContext as H, isNumber as I, fallbackWithLocaleChain as J, parseTranslateArgs as K, translate as L, parseDateTimeArgs as M, NuxtLink as N, datetime as O, parseNumberArgs as P, number as Q, isMessageFunction as R, registerMessageCompiler as S, registerMessageResolver as T, registerLocaleFallbacker as U, compile as V, resolveValue as W, br as X, qn as Y, entry as Z, _plugin_vue_export_helper_default as _, useHead as a, useRouter as b, useRuntimeConfig as c, defineNuxtRouteMiddleware as d, __exportAll as e, __reExport as f, useNuxtApp as g, assign as h, createCompileError as i, isEmptyObject as j, isObject as k, create as l, isBoolean as m, navigateTo as n, isString as o, isArray as p, isPlainObject$1 as q, isRegExp as r, isFunction as s, tryUseNuxtApp as t, useRoute as u, vforBound as v, updateFallbackLocale as w, makeSymbol as x, deepCopy as y, hasOwn as z };
+export { qn as $, deepCopy as A, hasOwn as B, setFallbackContext as C, DEFAULT_LOCALE as D, createCoreContext as E, clearDateTimeFormat as F, clearNumberFormat as G, isMessageAST as H, AST_NODE_PROPS_KEYS as I, getFallbackContext as J, isNumber as K, fallbackWithLocaleChain as L, parseTranslateArgs as M, NuxtLink as N, translate as O, parseDateTimeArgs as P, datetime as Q, parseNumberArgs as R, number as S, isMessageFunction as T, registerMessageCompiler as U, registerMessageResolver as V, registerLocaleFallbacker as W, compile as X, resolveValue as Y, br as Z, _plugin_vue_export_helper_default as _, useHead as a, applyIconifyConfig as a0, useAsyncData as a1, entry as a2, useRouter as b, useRuntimeConfig as c, defineNuxtRouteMiddleware as d, __exportAll as e, useNuxtApp as f, useAppConfig as g, useState as h, fnv1a64Base36 as i, __reExport as j, assign as k, createCompileError as l, isEmptyObject as m, navigateTo as n, isObject as o, create as p, isBoolean as q, isString as r, isArray as s, tryUseNuxtApp as t, useRoute as u, isPlainObject$1 as v, isRegExp as w, isFunction as x, updateFallbackLocale as y, makeSymbol as z };
 //# sourceMappingURL=entry.mjs.map

@@ -1,0 +1,12 @@
+/* Applies only while the app layout is mounted (class set in layouts/app.vue) */
+
+/* overflow: hidden on html/body turns off position: sticky; clip does not */
+html.axo-app,
+html.axo-app body {
+  overflow-x: clip;
+}
+
+.axo-app :is(textarea, input):focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}

@@ -24,6 +24,9 @@ declare module "nitropack/types" {
     '/__site-config__/debug.json': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/nuxt-site-config@5.0.3_90b340c60287d997bf6177a1627491fc/node_modules/nuxt-site-config/dist/runtime/server/routes/__site-config__/debug').default>>>>
     }
+    '/api/_nuxt_icon/:collection': {
+      'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/@nuxt+icon@2.6.2_@nuxt+sche_0ee1e749939ff76df91e82bd65cdef79/node_modules/@nuxt/icon/dist/runtime/server/api').default>>>>
+    }
     '/_i18n/:hash/:locale/messages.json': {
       'default': Simplify<Serialize<Awaited<ReturnType<typeof import('../../node_modules/.pnpm/@nuxtjs+i18n@10.6.0_@nuxt+s_24e9e6d42a94382a658ae901e41b0904/node_modules/@nuxtjs/i18n/dist/runtime/server/routes/messages').default>>>>
     }

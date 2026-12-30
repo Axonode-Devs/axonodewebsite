@@ -8,7 +8,85 @@ declare global {
 }
 
 declare const inlineConfig = {
-  "nuxt": {}
+  "nuxt": {},
+  "ui": {
+    "colors": {
+      "primary": "",
+      "secondary": "",
+      "success": "",
+      "info": "",
+      "warning": "",
+      "error": "",
+      "neutral": ""
+    },
+    "icons": {
+      "arrowDown": "",
+      "arrowLeft": "",
+      "arrowRight": "",
+      "arrowUp": "",
+      "caution": "",
+      "check": "",
+      "chevronDoubleLeft": "",
+      "chevronDoubleRight": "",
+      "chevronDown": "",
+      "chevronLeft": "",
+      "chevronRight": "",
+      "chevronUp": "",
+      "close": "",
+      "copy": "",
+      "copyCheck": "",
+      "dark": "",
+      "drag": "",
+      "ellipsis": "",
+      "error": "",
+      "external": "",
+      "eye": "",
+      "eyeOff": "",
+      "file": "",
+      "folder": "",
+      "folderOpen": "",
+      "hash": "",
+      "info": "",
+      "light": "",
+      "loading": "",
+      "menu": "",
+      "minus": "",
+      "panelClose": "",
+      "panelOpen": "",
+      "plus": "",
+      "reload": "",
+      "search": "",
+      "stop": "",
+      "star": "",
+      "success": "",
+      "system": "",
+      "tip": "",
+      "upload": "",
+      "warning": ""
+    },
+    "tv": {
+      "twMergeConfig": {}
+    }
+  },
+  "icon": {
+    "provider": "",
+    "class": "",
+    "aliases": {},
+    "iconifyApiEndpoint": "",
+    "localApiEndpoint": "",
+    "fallbackToApi": false,
+    "cssSelectorPrefix": "",
+    "cssWherePseudo": false,
+    "cssLayer": "",
+    "mode": "",
+    "attrs": {
+      "aria-hidden": false
+    },
+    "collections": [
+      ""
+    ],
+    "fetchTimeout": 0
+  }
 }
 type ResolvedAppConfig = Defu<typeof inlineConfig, []>
 type IsAny<T> = 0 extends 1 & T ? true : false

@@ -1,32 +1,10 @@
 {
   "hero": {
     "title-1": "Got an idea, but no team?",
-    "title-2": "That's exactly why {hl} is here.",
-    "subtext": "Axonode is a community that brings together like-minded developers, designers, and creators around projects. Share your idea, form your team, build together.",
-    "buttons": {
-      "learn": "Join Us",
-      "about": "Meet the Community"
-    },
-    "ticker": {
-      "item1": "UI/UX Design",
-      "item2": "Web Development",
-      "item3": "Open Source",
-      "item4": "Community Projects",
-      "item5": "Knowledge Sharing"
-    },
-    "title_highlight": "Axonode"
+    "subtext": "Axonode is a community that brings together like-minded developers, designers, and creators around projects. Share your idea, form your team, build together."
   },
   "what_is": {
-    "eyebrow": "What is Axonode?",
-    "part1": "Axon",
-    "part2": "Node",
-    "defs": {
-      "axon_term": "An axon",
-      "axon": "is the fiber that carries the signal;",
-      "node_term": "a node",
-      "node": "is the point where connections meet."
-    },
-    "rest": "Got a project in your head but no one to build it with? Or hands that can build, but nothing to point them at? That's exactly why we're here: one person starts, another joins — no one builds alone."
+    "rest": "Got an idea but no team? Or skills but no project? Find your people. Build together, never alone."
   },
   "navbar": {
     "home": "Home",
@@ -36,7 +14,8 @@
     "login": "Login",
     "blog": "Blog",
     "projects": "Projects",
-    "joinUs": "Join Us"
+    "joinUs": "Join Us",
+    "goToApp": "Go To App"
   },
   "team": {
     "bios": {
@@ -50,59 +29,17 @@
       "head_pr": "Head of Public Relations"
     }
   },
-  "about_section": {
-    "title": "What We Do;",
-    "sub-text": "Axonode is a {i1} that makes it easier for people to {b1} and connect those projects with the right people. Anyone working on their own project can share their idea and needs through Axonode and reach {b2}, or people from other fields who can contribute to their project. Likewise, users can discover projects that interest them, join teams, develop their skills through {i2}, and build {b3}. Axonode aims to transform networking from simply adding people into a natural process built around {i3}. In this way, we aim to help {b4}, create real opportunities for people to showcase their skills, and build a {b5} that grows through collaboration.",
-    "sub": {
-      "i1": "project and networking platform",
-      "b1": "turn their ideas into projects",
-      "b2": "developers, designers, entrepreneurs",
-      "i2": "real-world projects",
-      "b3": "meaningful professional connections",
-      "i3": "shared ideas, projects, and creation",
-      "b4": "good ideas reach the right people",
-      "b5": "global project ecosystem"
-    }
-  },
-  "what_we_do": {
-    "title": {
-      "main": "Building the",
-      "gradient1": "Future ",
-      "gradient2": "Together"
-    },
-    "cards": {
-      "software": {
-        "title": "Got an idea?",
-        "text": "Share it, assemble your dev team, and lay the foundations of your project together!"
-      },
-      "designers": {
-        "title": "Got skills?",
-        "text": "Join a project that needs you and leave your mark on a real product!"
-      },
-      "entrepreneurs": {
-        "title": "Looking for your people?",
-        "text": "You're in the right place to surround yourself with people who get it and build with you!"
-      },
-      "other": {
-        "title": "And What Else?",
-        "text": "Whatever you're passionate about, bring your own color to a community that creates with the same spirit!"
-      }
-    }
-  },
-  "about_us": {
-    "header": {
-      "title": "About Us"
-    }
-  },
   "contact": {
     "header": {
       "eyebrow": "Reach Out",
       "title": "Let’s build something",
       "gradient": "meaningful together",
       "description": "Whether you have an idea, a question, or just want to say hello, we’d love to hear from you. You can contact us about anything projects, collaboration, feedback, or even a casual conversation."
-    }
+    },
+    "dm_us": "DM Us"
   },
   "application_form": {
+    "required_note": "All fields are required.",
     "nav": {
       "back_to_home": "Back to Home"
     },
@@ -242,7 +179,8 @@
       "back": "Back",
       "next": "Next Step",
       "submit": "Submit Application",
-      "submitting": "Sending..."
+      "submitting": "Sending...",
+      "hold_hint": "Press and hold the button to send."
     },
     "validation": {
       "must_agree": "You Must Accept the Terms Of Service and Code of conduct",
@@ -561,6 +499,13 @@
       "q6": "Which field does Axonode cover?",
       "a6": "Software, design, business, and creative fields if it can be built, it belongs here."
     }
+  },
+  "footer": {
+    "slogan": "For the network you deserve",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "conduct": "Code of Conduct",
+    "instagram": "Instagram"
   },
   "projects_page": {
     "eyebrow": "Our Work",

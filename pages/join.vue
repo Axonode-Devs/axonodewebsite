@@ -1,165 +1,112 @@
-﻿<template>
-  
-  <section class="application-section">
-    <div class="background-mesh"></div>
+<template>
+  <section class="join">
+    <header class="head">
+      <h1>{{ $t("application_form.header.title") }} {{ $t("application_form.header.title_highlight") }}</h1>
+      <span v-if="invitePending" class="skeleton invite-loading"></span>
+      <p v-else-if="inviteToken" class="invite">
+        {{
+          inviteNote
+            ? $t("application_form.header.invited_badge_for", { name: inviteNote })
+            : $t("application_form.header.invited_badge")
+        }}
+      </p>
+    </header>
 
-    <div class="container">
-      <div class="layout-grid">
-        <div class="form-wrapper">
-          <div v-if="isSubmitted" class="success-state">
-            <div class="success-icon">
-              <font-awesome-icon :icon="['fas', 'circle-check']" />
-            </div>
-            <h2 class="title">
-              {{ $t("application_form.success.title") }}
-              <span class="gradient-text">{{
-                $t("application_form.success.title_highlight")
-              }}</span>
-            </h2>
-            <p>{{ $t("application_form.success.message") }}</p>
-            <button @click="router.push('/')" class="submit-btn mt-input">
-              {{ $t("application_form.nav.back_to_home") }}
-            </button>
-          </div>
+    <ClientOnly>
+      <Transition name="swap" mode="out-in" @enter="focusHeading">
+        <div v-if="isSubmitted" key="done" class="body done" role="status">
+          <svg class="seal" viewBox="0 0 84 84" aria-hidden="true">
+            <circle v-for="n in 3" :key="n" cx="42" cy="42" r="38" pathLength="100" />
+            <path d="M27 43l10 10 20-21" pathLength="100" />
+          </svg>
+          <h2 tabindex="-1">{{ $t("application_form.success.title") }} {{ $t("application_form.success.title_highlight") }}</h2>
+          <p>{{ $t("application_form.success.message") }}</p>
+          <button type="button" class="primary" @click="router.push('/')">
+            {{ $t("application_form.nav.back_to_home") }}
+          </button>
+        </div>
 
-          <template v-else>
-            <div class="form-header">
-              <h2 class="title">
-                {{ $t("application_form.header.title") }}
-                <span class="gradient-text">{{
-                  $t("application_form.header.title_highlight")
-                }}</span>
+        <form v-else key="form" ref="formEl" class="body form" :class="`step-${currentStep}`" @submit.prevent="handleNextStep">
+          <ol class="steps">
+            <li
+              v-for="(key, i) in stepKeys"
+              :key="key"
+              :class="{ reached: currentStep > i }"
+              :aria-current="currentStep === i + 1 ? 'step' : undefined"
+            >
+              {{ $t(`application_form.steps.${key}.section_title`) }}
+            </li>
+          </ol>
+
+          <Transition
+            :name="direction"
+            mode="out-in"
+            @enter="focusHeading"
+            @after-enter="isMoving = false"
+          >
+            <div :key="currentStep">
+              <h2 tabindex="-1">
+                {{ $t(`application_form.steps.${stepKeys[currentStep - 1]}.section_title`) }}
               </h2>
-              <div class="stepper">
-                <div
-                  v-for="step in 3"
-                  :key="step"
-                  :class="['step', { active: currentStep >= step }]"
-                >
-                  <span class="step-number">{{ step }}</span>
-                </div>
-              </div>
-              <Transition name="fade-slide">
-                <div v-if="inviteToken" class="invited-badge">
-                  {{
-                    inviteNote
-                      ? $t("application_form.header.invited_badge_for", {
-                          name: inviteNote,
-                        })
-                      : $t("application_form.header.invited_badge")
-                  }}
-                </div>
-              </Transition>
-            </div>
+              <p class="note">{{ $t("application_form.required_note") }}</p>
 
-            <form @submit.prevent="handleNextStep" class="axonode-form">
-              <div v-if="currentStep === 1" class="step-content">
-                <h3 class="section-title">
-                  <font-awesome-icon :icon="['far', 'id-card']" />
-                  {{ $t("application_form.steps.personal_info.section_title") }}
-                </h3>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="fullname">
-                      <font-awesome-icon :icon="['fas', 'user']" />
-                      {{
-                        $t(
-                          "application_form.steps.personal_info.fullname.label",
-                        )
-                      }}
-                      <span class="req">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="fullname"
-                      v-model="form.fullname"
-                      :placeholder="
-                        $t(
-                          'application_form.steps.personal_info.fullname.placeholder',
-                        )
-                      "
-                      required
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label for="email">
-                      <font-awesome-icon :icon="['fas', 'envelope']" />
-                      {{
-                        $t("application_form.steps.personal_info.email.label")
-                      }}
-                      <span class="req">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      v-model="form.email"
-                      :placeholder="
-                        $t(
-                          'application_form.steps.personal_info.email.placeholder',
-                        )
-                      "
-                      required
-                    />
-                  </div>
+              <div v-if="currentStep === 1" class="fields">
+                <div class="field">
+                  <label for="fullname">{{ $t("application_form.steps.personal_info.fullname.label") }}</label>
+                  <input
+                    id="fullname"
+                    v-model="form.fullname"
+                    type="text"
+                    autocomplete="name"
+                    :placeholder="$t('application_form.steps.personal_info.fullname.placeholder')"
+                    required
+                  />
                 </div>
 
-                <div class="form-group">
-                  <label for="contact">
-                    <font-awesome-icon :icon="['fas', 'phone']" />
-                    {{
-                      $t("application_form.steps.personal_info.contact.label")
-                    }}
-                    <span class="req">*</span>
-                  </label>
-                  
-                  <div class="form-group-row">
-                    <input
-                      type="text"
-                      id="contact"
-                      v-model="form.contact_value"
-                      :placeholder="
-                        $t(
-                          'application_form.steps.personal_info.contact.placeholder',
-                        )
-                      "
-                      class="contact-input"
+                <div class="field">
+                  <label for="email">{{ $t("application_form.steps.personal_info.email.label") }}</label>
+                  <input
+                    id="email"
+                    v-model="form.email"
+                    type="email"
+                    autocomplete="email"
+                    :placeholder="$t('application_form.steps.personal_info.email.placeholder')"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="contact">{{ $t("application_form.steps.personal_info.contact.label") }}</label>
+                  <div class="contact">
+                    <select
+                      v-model="form.contact_type"
+                      :aria-label="$t('application_form.steps.personal_info.contact.platform_placeholder')"
                       required
-                    />
-                    
-                    <select v-model="form.contact_type" class="contact-select" required>
+                    >
                       <option value="" disabled>
-                        {{
-                          $t(
-                            "application_form.steps.personal_info.contact.platform_placeholder",
-                          )
-                        }}
+                        {{ $t("application_form.steps.personal_info.contact.platform_placeholder") }}
                       </option>
-                      <option
-                        v-for="(_, key) in contactTypes"
-                        :key="key"
-                        :value="key"
-                      >
-                        {{
-                          $t(
-                            `application_form.steps.personal_info.contact.types.${key}`,
-                          )
-                        }}
+                      <option v-for="(_, key) in contactTypes" :key="key" :value="key">
+                        {{ $t(`application_form.steps.personal_info.contact.types.${key}`) }}
                       </option>
                     </select>
+                    <input
+                      id="contact"
+                      v-model="form.contact_value"
+                      type="text"
+                      :placeholder="$t('application_form.steps.personal_info.contact.placeholder')"
+                      required
+                    />
                   </div>
                 </div>
 
-                <div class="form-group">
-                  <label for="birthdate">
-                    {{
-                      $t("application_form.steps.personal_info.birthdate.label")
-                    }}
-                    <span class="req">*</span>
-                  </label>
+                <div class="field">
+                  <label for="birthdate">{{ $t("application_form.steps.personal_info.birthdate.label") }}</label>
                   <input
-                    type="date"
                     id="birthdate"
                     v-model="form.birthdate"
+                    type="date"
+                    autocomplete="bday"
                     :min="minBirthdate"
                     :max="maxBirthdate"
                     required
@@ -167,740 +114,738 @@
                 </div>
               </div>
 
-              <div v-if="currentStep === 2" class="step-content">
-                <h3 class="section-title">
-                  <font-awesome-icon :icon="['fas', 'laptop-code']" />
-                  {{ $t("application_form.steps.profile.section_title") }}
-                </h3>
-                <div class="form-group">
-                  <label>
-                    {{
-                      $t("application_form.steps.profile.main_interest.label")
-                    }}
-                    <span class="req">*</span>
-                  </label>
-                  <div class="grid-options">
-                    <label
-                      v-for="area in interestAreas"
-                      :key="area.id"
-                      class="option-card"
-                      :class="{ active: form.main_interest.includes(area.id) }"
-                    >
-                      <input
-                        type="checkbox"
-                        :value="area.id"
-                        v-model="form.main_interest"
-                      />
-                      <span>{{
-                        $t(`application_form.interest_areas.${area.id}.label`)
-                      }}</span>
+              <div v-if="currentStep === 2" class="fields">
+                <fieldset class="field">
+                  <legend>{{ $t("application_form.steps.profile.main_interest.label") }}</legend>
+                  <div class="chips">
+                    <label v-for="area in interestAreas" :key="area.id" class="chip">
+                      <input v-model="form.main_interest" type="checkbox" :value="area.id" />
+                      <span>{{ $t(`application_form.interest_areas.${area.id}.label`) }}</span>
                     </label>
                   </div>
-                </div>
+                </fieldset>
 
-                <div
-                  v-if="form.main_interest.includes('other')"
-                  class="form-group"
-                >
-                  <label>
-                    {{
-                      $t("application_form.steps.profile.other_interest.label")
-                    }}
-                    <span class="req">*</span>
-                  </label>
-                  <textarea
-                    rows="4"
-                    :placeholder="
-                      t(
-                        'application_form.steps.profile.other_interest.placeholder',
-                      )
-                    "
-                    v-model="form.other_interest"
-                    required
-                  ></textarea>
-                </div>
+                <Transition name="reveal">
+                  <div v-if="form.main_interest.includes('other')" class="field">
+                    <label for="other_interest">{{ $t("application_form.steps.profile.other_interest.label") }}</label>
+                    <textarea
+                      id="other_interest"
+                      v-model="form.other_interest"
+                      rows="4"
+                      :placeholder="$t('application_form.steps.profile.other_interest.placeholder')"
+                      required
+                    ></textarea>
+                  </div>
+                </Transition>
 
-                <Transition name="fade-slide">
-                  <div
-                    v-if="selectedInterests.some((interest) => interest.sub?.length)"
-                    class="form-group mt-input"
-                  >
-                    <label>
-                      {{
-                        $t("application_form.steps.profile.sub_interest.label")
-                      }}
-                      <span class="req">*</span>
-                    </label>
-                    <div class="grid-options">
+                <Transition name="reveal">
+                  <fieldset v-if="needsSubInterest" class="field">
+                    <legend>{{ $t("application_form.steps.profile.sub_interest.label") }}</legend>
+                    <div class="chips">
                       <template v-for="interest in selectedInterests" :key="interest.id">
-                        <label
-                          v-for="sub in interest.sub"
-                          :key="`${interest.id}-${sub.id}`"
-                          class="option-card"
-                          :class="{ active: form.sub_interest.includes(sub.id) }"
-                        >
-                          <input
-                            type="checkbox"
-                            :value="sub.id"
-                            v-model="form.sub_interest"
-                          />
-                          <span>{{
-                            $t(
-                              `application_form.interest_areas.${interest.id}.sub.${sub.id}`,
-                            )
-                          }}</span>
+                        <label v-for="(sub, i) in interest.sub" :key="sub.id" class="chip pop" :style="{ '--i': i }">
+                          <input v-model="form.sub_interest" type="checkbox" :value="sub.id" />
+                          <span>{{ $t(`application_form.interest_areas.${interest.id}.sub.${sub.id}`) }}</span>
                         </label>
                       </template>
                     </div>
-                  </div>
+                  </fieldset>
                 </Transition>
 
-                <div class="form-row mt-input">
-                  <div class="form-group">
-                    <label>{{
-                      $t("application_form.steps.profile.english_level.label")
-                    }}</label>
-                    <select v-model="form.english_level" required>
+                <div class="pair">
+                  <div class="field">
+                    <label for="english_level">{{ $t("application_form.steps.profile.english_level.label") }}</label>
+                    <select id="english_level" v-model="form.english_level" required>
                       <option value="" disabled>
-                        {{
-                          $t(
-                            "application_form.steps.profile.english_level.placeholder",
-                          )
-                        }}
+                        {{ $t("application_form.steps.profile.english_level.placeholder") }}
                       </option>
-                      <option
-                        v-for="(_, key) in englishLevels"
-                        :key="key"
-                        :value="englishLevels[key].value"
-                      >
-                        {{
-                          $t(
-                            `application_form.steps.profile.english_level.levels.${key}`,
-                          )
-                        }}
+                      <option v-for="(level, key) in englishLevels" :key="key" :value="level.value">
+                        {{ $t(`application_form.steps.profile.english_level.levels.${key}`) }}
                       </option>
                     </select>
                   </div>
-                  <div class="form-group">
-                    <label>{{
-                      $t(
-                        "application_form.steps.profile.experience_level.label",
-                      )
-                    }}</label>
-                    <select v-model="form.experience_level" required>
-                      <option
-                        v-for="(_, key) in experienceLevels"
-                        :key="key"
-                        :value="key"
-                      >
-                        {{
-                          $t(
-                            `application_form.steps.profile.experience_level.levels.${key}`,
-                          )
-                        }}
+                  <div class="field">
+                    <label for="experience_level">{{ $t("application_form.steps.profile.experience_level.label") }}</label>
+                    <select id="experience_level" v-model="form.experience_level" required>
+                      <option v-for="(_, key) in experienceLevels" :key="key" :value="key">
+                        {{ $t(`application_form.steps.profile.experience_level.levels.${key}`) }}
                       </option>
                     </select>
                   </div>
                 </div>
               </div>
 
-              <div v-if="currentStep === 3" class="step-content">
-                <h3 class="section-title">
-                  <font-awesome-icon :icon="['fas', 'rocket']" />
-                  {{ $t("application_form.steps.final.section_title") }}
-                </h3>
-                <div class="form-group">
-                  <label for="reason">
-                    {{ $t("application_form.steps.final.reason.label") }}
-                    <span class="req">*</span>
-                  </label>
+              <div v-if="currentStep === 3" class="fields">
+                <div class="field">
+                  <label for="reason">{{ $t("application_form.steps.final.reason.label") }}</label>
                   <textarea
                     id="reason"
                     v-model="form.reason"
-                    rows="10"
-                    :placeholder="
-                      $t('application_form.steps.final.reason.placeholder')
-                    "
+                    rows="8"
+                    :placeholder="$t('application_form.steps.final.reason.placeholder')"
                     required
                   ></textarea>
                 </div>
-                <div class="form-group agreement-group mt-input">
-                  <label class="checkbox-container">
+
+                <template v-if="isMinor">
+                  <div class="field">
+                    <label for="parent_mail">{{ $t("application_form.steps.final.parental_consent.mail") }}</label>
                     <input
-                      type="checkbox"
-                      v-model="form.agreed_to_terms"
+                      id="parent_mail"
+                      v-model="form.parent_mail"
+                      type="email"
+                      placeholder="mail@gmail.com"
                       required
                     />
-                    <span class="checkmark"></span>
-                    <span class="agreement-text">
-                      <i18n-t
-                        keypath="application_form.steps.final.agreement.text"
-                        scope="global"
-                      >
-                        <template #tos>
-                          <router-link
-                            to="/terms"
-                            target="_blank"
-                            class="legal-link"
-                          >
-                            {{
-                              $t(
-                                "application_form.steps.final.agreement.link_tos",
-                              )
-                            }}
-                          </router-link>
-                        </template>
-                        <template #coc>
-                          <router-link
-                            to="/conduct"
-                            target="_blank"
-                            class="legal-link"
-                          >
-                            {{
-                              $t(
-                                "application_form.steps.final.agreement.link_coc",
-                              )
-                            }}
-                          </router-link>
-                        </template>
-                        <template #prc>
-                          <router-link
-                            to="/privacy"
-                            target="_blank"
-                            class="legal-link"
-                          >
-                            {{
-                              $t(
-                                "application_form.steps.final.agreement.link_prc",
-                              )
-                            }}
-                          </router-link>
-                        </template>
-                      </i18n-t>
-                    </span>
+                  </div>
+                  <label class="check">
+                    <input v-model="form.parental_consent" type="checkbox" required />
+                    <span>{{ $t("application_form.steps.final.parental_consent.text") }}</span>
                   </label>
-                </div>
+                </template>
 
-                <Transition name="fade-slide">
-                  <div v-if="isMinor" class="form-row">
-                    <div class="form-group agreement-group mt-input parental-consent">
-                      <label class="checkbox-container">
-                        <input
-                          type="checkbox"
-                          v-model="form.parental_consent"
-                          required
-                        />
-                        <span class="checkmark"></span>
-                        <span class="agreement-text">
-                          {{
-                            $t("application_form.steps.final.parental_consent.text")
-                          }}
-                        </span>
-                      </label>
-                    </div>
-                    <div class="form-group mt-input">
-                      <label for="parent_mail">
-                        {{
-                          $t("application_form.steps.final.parental_consent.mail")
-                        }}
-                      </label>
-                      <input
-                        id="parent_mail"
-                        type="email"
-                        v-model="form.parent_mail"
-                        placeholder="mail@gmail.com"
-                        required
-                      />
-                    </div>
-                  </div>
-                </Transition>
+                <label class="check">
+                  <input v-model="form.agreed_to_terms" type="checkbox" required />
+                  <i18n-t keypath="application_form.steps.final.agreement.text" tag="span" scope="global">
+                    <template #tos>
+                      <NuxtLink to="/terms" target="_blank">{{ $t("application_form.steps.final.agreement.link_tos") }}</NuxtLink>
+                    </template>
+                    <template #coc>
+                      <NuxtLink to="/conduct" target="_blank">{{ $t("application_form.steps.final.agreement.link_coc") }}</NuxtLink>
+                    </template>
+                    <template #prc>
+                      <NuxtLink to="/privacy" target="_blank">{{ $t("application_form.steps.final.agreement.link_prc") }}</NuxtLink>
+                    </template>
+                  </i18n-t>
+                </label>
               </div>
 
-              <div class="form-footer">
-                <Transition name="fade-slide">
-                  <div v-if="stepError" class="form-error">
-                    <font-awesome-icon :icon="['fas', 'triangle-exclamation']" />
-                    {{ stepError }}
-                  </div>
-                </Transition>
+            </div>
+          </Transition>
 
-                <Transition name="fade-slide">
-                  <div v-if="submitError" class="form-error form-error--api">
-                    <font-awesome-icon :icon="['fas', 'circle-xmark']" />
-                    {{ submitError }}
-                  </div>
-                </Transition>
+          <p v-if="stepError || submitError" :key="errorCount" class="error" role="alert">{{ stepError || submitError }}</p>
 
-                <div class="form-footer-actions">
-                  <button
-                    v-if="currentStep > 1"
-                    type="button"
-                    @click="
-                      currentStep--;
-                      stepError = '';
-                    "
-                    class="back-btn"
-                  >
-                    {{ $t("application_form.buttons.back") }}
-                  </button>
-                  <button
-                    type="submit"
-                    class="submit-btn"
-                    :disabled="isSubmitting"
-                  >
-                    <span>{{
-                      currentStep === 3
-                        ? isSubmitting
-                          ? $t("application_form.buttons.submitting")
-                          : $t("application_form.buttons.submit")
-                        : $t("application_form.buttons.next")
-                    }}</span>
-                    <font-awesome-icon 
-                      v-if="!isSubmitting"
-                      :icon="['fas', currentStep === 3 ? 'paper-plane' : 'arrow-right']" 
-                    />
-                  </button>
-                </div>
-              </div>
-            </form>
-          </template>
-        </div>
+          <div class="actions">
+            <button v-if="currentStep > 1" type="button" class="secondary" :disabled="isSubmitting" @click="goBack">
+              {{ $t("application_form.buttons.back") }}
+            </button>
+            <button v-if="currentStep < 3" type="submit" class="primary">
+              {{ $t("application_form.buttons.next") }}
+            </button>
+            <HoldButton
+              v-else
+              class="primary send"
+              :disabled="isSubmitting"
+              :can-start="isFormValid"
+              aria-describedby="hold-hint"
+              @confirm="submitForm"
+            >
+              <FontAwesomeIcon :icon="isSubmitting ? faSpinner : faCheck" :spin="isSubmitting" class="mark" />
+              {{ $t(isSubmitting ? "application_form.buttons.submitting" : "application_form.buttons.submit") }}
+            </HoldButton>
+          </div>
+          <p v-if="currentStep === 3" id="hold-hint" class="hint">{{ $t("application_form.buttons.hold_hint") }}</p>
+        </form>
+      </Transition>
 
-        <div class="sidebar">
-          <Infocard />
-        </div>
+      <template #fallback>
+        <JoinSkeleton class="body" />
+      </template>
+    </ClientOnly>
+
+    <aside class="info" :aria-label="$t('info_card.header.title')">
+      <div v-for="key in infoKeys" :key="key">
+        <h3>{{ $t(`info_card.items.${key}.title`) }}</h3>
+        <p>{{ $t(`info_card.items.${key}.description`) }}</p>
       </div>
-    </div>
+    </aside>
+
+    <img class="banner skeleton" src="/banner-welcome.png" alt="Welcome To Our Team" width="1024" height="320" loading="lazy" />
   </section>
 </template>
 
 <style scoped>
-.agreement-group {
-  margin-top: 18px;
-  padding: 12px;
-  background: rgba(120, 222, 231, 0.04);
-  border-radius: 10px;
-  border: 1px dashed rgba(120, 222, 231, 0.35);
-  font-size: 0.95rem;
-}
+/* Title and notes on the left, form on the right; stacked on small screens */
+.join {
+  /* Filled circle with the tick cut out; used as a mask so it takes any color */
+  --check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 16 16'%3E%3Cpath fill-rule='evenodd' d='M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.857-9.809a.75.75 0 0 0-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z'/%3E%3C/svg%3E");
 
-.checkbox-container {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.92rem;
-}
-
-.checkbox-container input {
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-  accent-color: var(--accent-color);
-  border-radius: 4px;
-}
-
-/* Parental consent variant: smaller, more compact */
-.parental-consent {
-  padding: 8px 10px;
-  background: rgba(120, 222, 231, 0.025);
-  border-radius: 8px;
-  font-size: 0.9rem;
-}
-.parental-consent .checkbox-container {
-  gap: 8px;
-  font-weight: 600;
-}
-.parental-consent .checkbox-container input {
-  width: 16px;
-  height: 16px;
-}
-/* make the parent email input match the compact look */
-.parental-consent + .form-group input#parent_mail {
-  padding: 10px 12px;
-  font-size: 0.92rem;
-}
-
-.legal-link {
-  color: var(--accent-color);
-  text-decoration: underline;
-  font-weight: 700;
-  transition: color 0.2s;
-}
-
-.legal-link:hover {
-  color: var(--accent-secondary);
-}
-
-.agreement-text {
-  line-height: 1.4;
-  color: var(--text-color);
-}
-.stepper {
-  display: flex;
+  display: grid;
+  grid-template:
+    "head form" auto
+    "info form" 1fr
+    "banner banner" auto / minmax(0, 340px) minmax(0, 600px);
   justify-content: center;
-  gap: 20px;
-  margin-top: 20px;
-}
-.step {
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  background: var(--border-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  transition: all 0.3s ease;
-  opacity: 0.5;
-}
-.step.active {
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
-  color: white;
-  opacity: 1;
-  box-shadow: 0 0 15px rgba(149, 176, 235, 0.4);
-}
-
-.success-state {
-  text-align: center;
-  padding: 40px 0;
-}
-.success-icon {
-  font-size: 4rem;
-  color: #78dee7;
-  margin-bottom: 20px;
-}
-
-.application-section {
-  position: relative;
+  gap: var(--space-5) var(--space-7);
   min-height: 100dvh;
-  padding-top: 120px;
-  padding-bottom: 80px;
-  display: flex;
-  justify-content: center;
+  padding: var(--page-top) var(--page-x) var(--space-7);
+  font-family: "Poppins", sans-serif;
 }
 
-.layout-grid {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 30px;
-  align-items: start;
-}
+.head { grid-area: head; }
+.body { grid-area: form; }
+.info { grid-area: info; }
 
-.background-mesh {
-  position: fixed;
-  top: 0;
-  left: 0;
+.banner {
+  grid-area: banner;
   width: 100%;
-  height: 100%;
-  background-color: var(--bg-color);
-  pointer-events: none;
-  z-index: 0;
+  margin-top: var(--space-5);
+  border-radius: var(--panel-round);
 }
 
-.container {
-  width: 100%;
-  max-width: 1200px;
-  padding: 0 20px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+h1,
+h2,
+h3,
+p {
+  margin: 0;
 }
 
-.sidebar {
-  position: sticky;
-  top: 120px;
-}
-
-.form-wrapper {
-  background: var(--sc-color);
-  backdrop-filter: blur(24px);
-  border: 2px dashed var(--border-color);
-  border-radius: 24px;
-  padding: 50px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.05);
-}
-
-.form-header {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.form-footer {
-  display: flex;
-  flex-direction: column; 
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.form-footer-actions {
-  display: flex;
-  gap: 15px;
-}
-
-.form-error {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 500;
-  background: rgba(254, 120, 178, 0.1);
-  border: 1px solid rgba(254, 120, 178, 0.3);
-  color: #fe78b2;
-}
-
-.form-error--api {
-  background: rgba(254, 120, 178, 0.15);
-  border-color: rgba(254, 120, 178, 0.5);
-}
-
-.title {
+h1 {
   font-size: 2.5rem;
-  font-weight: 800;
-  color: var(--text-color);
-  margin-bottom: 10px;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 50%, var(--accent-tertiary) 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.section-title {
-  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--text-color);
-  margin: 30px 0 20px 0;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-color);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.section-title i {
-  color: #95b0eb;
+  text-wrap: balance;
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 20px;
+.invite {
+  margin-top: var(--space-3);
+  color: var(--accent-color);
 }
 
-.form-group {
+.info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-4);
 }
 
-.form-group-row {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
+.info h3 {
+  margin-bottom: var(--space-1);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-.contact-input {
-  flex: 1;
-}
-.contact-select {
-  flex: 0 0 38%;
+.info p,
+.done p {
+  color: var(--text-color2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-label {
-  font-size: 0.9rem;
-  font-weight: 600;
+/* One brand color per step; everything active in a step uses --step-color */
+.step-1 { --step-color: var(--main1-color); }
+.step-2 { --step-color: var(--main2-color); }
+.step-3 { --step-color: var(--main3-color); }
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--border-color);
+  transition: color 0.3s;
+  color: var(--text-color3);
+  font-size: 0.875rem;
+}
+
+.steps .reached { color: var(--text-color2); }
+
+/* The line fills from the left when its step is reached */
+.steps li::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--main1-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease-out;
+}
+.steps li:nth-child(2)::before { background: var(--main2-color); }
+.steps li:nth-child(3)::before { background: var(--main3-color); }
+.steps .reached::before { transform: scaleX(1); }
+
+.steps [aria-current] {
   color: var(--text-color);
-}
-.req {
-  color: #fe78b2;
+  font-weight: 500;
 }
 
-input,
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  scroll-margin-top: var(--page-top);
+}
+
+h2:focus { outline: none; }
+
+.note {
+  margin-top: var(--space-1);
+  color: var(--text-color3);
+  font-size: 0.875rem;
+}
+
+/* Fields: label to input 8, field to field 20, group to group 32 */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field > label,
+legend {
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* A legend ignores the fieldset's gap */
+legend { margin-bottom: var(--space-2); }
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2);
+}
+
+input:not([type="checkbox"]),
 select,
 textarea {
   width: 100%;
-  padding: 12px 16px;
-  border-radius: 10px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(36, 36, 36, 0.6);
-  font-family: inherit;
-  font-size: 1rem;
+  min-height: 48px;
+  padding: var(--control-y) var(--control-x);
+  border: 1px solid var(--border-color);
+  border-radius: var(--round-full);
+  background-color: var(--sc-color);
   color: var(--text-color);
-  transition: all 0.2s;
-  box-sizing: border-box;
+  font: inherit;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
+textarea {
+  border-radius: var(--field-round);
+  resize: vertical;
+}
+
+::placeholder { color: var(--text-color3); }
+
+:is(input:not([type="checkbox"]), select, textarea):focus {
   outline: none;
-  border-color: #95b0eb;
-  background: var(--bg-color);
-  box-shadow: 0 0 0 3px rgba(149, 176, 235, 0.15);
+  border-color: var(--step-color);
+  background-color: var(--trd-color);
 }
 
-.mt-input {
-  margin-top: 10px;
+/* Field feedback: label lights up on focus, a tick appears once the answer is valid */
+.field > label,
+legend {
+  transition: color 0.2s;
 }
 
-.grid-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 12px;
-}
+.field:focus-within > :is(label, legend) { color: var(--step-color); }
 
-.option-card {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background: var(--bg-color);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: all 0.2s;
-  text-align: center;
-  color: var(--text-color);
-}
-
-.option-card input {
-  position: absolute;
+.field > label::after,
+legend::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: var(--space-2);
+  background: var(--step-color);
+  mask: var(--check-icon) center / contain no-repeat;
+  vertical-align: -0.15em;
   opacity: 0;
-  width: 0;
-  height: 0;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.6, 1), opacity 0.15s;
 }
 
-.option-card:hover {
-  background: var(--hover-bg);
-}
-
-.option-card.active {
-  background: rgba(120, 222, 231, 0.1);
-  border-color: #78dee7;
-  color: #78dee7;
-  font-weight: 700;
-}
-
-.back-btn {
-  padding: 16px 30px;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  background: transparent;
-  color: var(--text-color);
-  cursor: pointer;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.submit-btn {
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
-  color: var(--trd-color);
-  font-weight: 700;
-  font-size: 1.1rem;
-  cursor: pointer;
-  transition:
-    transform 0.2s,
-    opacity 0.2s;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-}
-.submit-btn:hover {
-  transform: translateY(-2px);
-  opacity: 0.95;
-}
-.submit-btn:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
+.field:has(:user-valid):not(:has(:invalid)) > label::after,
+.field:has(:checked) > legend::after {
+  opacity: 1;
   transform: none;
 }
 
-.invited-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
-  color: white;
-  padding: 6px 16px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-top: 12px;
-  box-shadow: 0 4px 10px rgba(187, 133, 223, 0.3);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap; 
+:is(input:not([type="checkbox"]), select, textarea):user-invalid {
+  border-color: var(--error-color);
+  animation: shake 0.35s;
 }
 
-.fade-slide-enter-active,
-.fade-slide-leave-active {
-  transition: all 0.3s ease;
+select {
+  padding-right: var(--space-6);
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-color2) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--text-color2) 50%);
+  background-position: right 25px center, right 20px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
 }
-.fade-slide-enter-from,
-.fade-slide-leave-to {
+
+option { background-color: var(--sc-color); }
+
+/* Styled menu. Browsers without base-select keep their own native one */
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    align-items: center;
+    padding-right: var(--control-x);
+    background-image: none;
+    cursor: pointer;
+  }
+
+  select::picker-icon {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid var(--text-color2);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  select:open { border-color: var(--step-color); }
+
+  select::picker(select) {
+    margin-block: var(--space-2);
+    padding: var(--space-2);
+    border: 1px solid var(--line-color);
+    border-radius: var(--round-4);
+    background: var(--sc-color);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transform: translateY(calc(var(--space-2) * -1));
+    transition:
+      opacity 0.15s,
+      transform 0.15s ease-out,
+      display 0.15s allow-discrete,
+      overlay 0.15s allow-discrete;
+  }
+
+  select:open::picker(select) {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    select:open::picker(select) {
+      opacity: 0;
+      transform: translateY(calc(var(--space-2) * -1));
+    }
+  }
+
+  option {
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--round-3);
+    background: none;
+    color: var(--text-color2);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+
+  option:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--trd-color);
+    color: var(--text-color);
+  }
+
+  option:checked {
+    color: var(--text-color);
+    font-weight: 500;
+  }
+
+  /* The placeholder is not a choice */
+  option:disabled { display: none; }
+
+  option::checkmark {
+    content: "";
+    order: 1;
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background: var(--step-color);
+    mask: var(--check-icon) center / contain no-repeat;
+  }
+}
+
+/* Choices */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
   opacity: 0;
-  transform: translateY(-10px);
+  cursor: pointer;
+}
+
+.chip span {
+  display: block;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  padding: var(--space-2) var(--control-x);
+  border: 1px solid var(--border-color);
+  border-radius: var(--round-full);
+  font-size: 0.9375rem;
+}
+
+.chip:hover span { background: var(--trd-color); }
+.chip:active span { transform: scale(0.94); }
+.chip.pop { animation: rise 0.3s calc(var(--i) * 30ms) both; }
+
+.chip input:checked + span {
+  border-color: var(--step-color);
+  background: var(--step-color);
+  color: var(--bg-color);
+}
+
+.chip input:focus-visible + span {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--text-color2);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--step-color);
+}
+
+.check a {
+  color: var(--step-color);
+  text-decoration: underline;
+}
+
+.error {
+  animation: shake 0.35s;
+  margin-top: var(--space-4);
+  color: var(--error-color);
+  font-size: 0.9375rem;
+  white-space: pre-line;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.primary,
+.secondary {
+  min-height: 48px;
+  padding: var(--control-y) var(--space-5);
+}
+
+.actions button { transition: background-color 0.2s, border-color 0.2s, transform 0.15s; }
+.actions button:active { transform: scale(0.97); }
+
+.mark { transition: transform 1.2s; }
+.holding .mark { transform: scale(1.35); }
+
+.primary {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+.primary:not(.send):hover { background: var(--text-color2); }
+
+.send {
+  --hold-color: var(--step-color);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.hint {
+  margin-top: var(--space-2);
+  color: var(--text-color3);
+  font-size: 0.875rem;
+  text-align: right;
+}
+
+.secondary {
+  border-color: var(--border-color);
+  background: none;
+  color: var(--text-color);
+}
+
+.secondary:hover { background: var(--trd-color); }
+
+.actions button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.done h2,
+.done p,
+.done button { animation: rise 0.4s both; }
+.done h2 { animation-delay: 0.7s; }
+.done p { animation-delay: 0.8s; }
+.done button { animation-delay: 0.9s; }
+
+/* Sent: three brand-colored arcs close into a ring, then the tick draws itself */
+.seal {
+  width: 84px;
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.seal circle {
+  stroke: var(--main1-color);
+  stroke-dasharray: 27 73;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: draw-arc 0.35s ease-out both;
+}
+.seal circle:nth-child(2) {
+  stroke: var(--main2-color);
+  transform: rotate(30deg);
+  animation-delay: 0.15s;
+}
+.seal circle:nth-child(3) {
+  stroke: var(--main3-color);
+  transform: rotate(150deg);
+  animation-delay: 0.3s;
+}
+
+.seal path {
+  stroke: var(--text-color);
+  stroke-dasharray: 100;
+  stroke-linejoin: round;
+  animation: draw-tick 0.35s 0.6s ease-out both;
+}
+
+/* Loading */
+.form { animation: fade 0.3s; }
+
+.invite-loading {
+  width: 220px;
+  height: 24px;
+  margin-top: var(--space-3);
+}
+
+/* Step change: forward slides left, back slides right */
+.forward-enter-active, .back-enter-active { transition: opacity 0.25s, transform 0.25s ease-out; }
+.forward-leave-active, .back-leave-active { transition: opacity 0.15s, transform 0.15s ease-in; }
+.forward-enter-from, .back-leave-to { opacity: 0; transform: translateX(var(--space-5)); }
+.forward-leave-to, .back-enter-from { opacity: 0; transform: translateX(calc(var(--space-5) * -1)); }
+
+.reveal-enter-active { transition: opacity 0.25s, transform 0.25s; }
+.reveal-leave-active { transition: opacity 0.15s; }
+.reveal-enter-from { opacity: 0; transform: translateY(calc(var(--space-2) * -1)); }
+.reveal-leave-to { opacity: 0; }
+
+.swap-leave-active { transition: opacity 0.2s, transform 0.2s; }
+.swap-leave-to { opacity: 0; transform: scale(0.98); }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(var(--space-2)); } }
+@keyframes draw-arc { from { stroke-dasharray: 0 100; opacity: 0; } }
+@keyframes draw-tick { from { stroke-dashoffset: 100; opacity: 0; } }
+@keyframes shake {
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+/* The hold button keeps its fill: it shows how long is left */
+@media (prefers-reduced-motion: reduce) {
+  .join :not(.send),
+  .join :not(.send)::before,
+  .join :not(.send)::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media (max-width: 992px) {
-  .layout-grid {
-    grid-template-columns: 1fr;
+  .join {
+    grid-template: "head" auto "form" auto "info" auto "banner" auto / minmax(0, 600px);
   }
+
+  .info {
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-color);
+  }
+
+  .banner { margin-top: 0; }
 }
 
-@media (max-width: 768px) {
-  .form-wrapper {
-    padding: 30px 20px;
-  }
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .grid-options {
-    grid-template-columns: 1fr 1fr;
-  }
-  .form-group-row {
-    flex-direction: column;
-  }
-  .contact-select {
-    flex: unset;
-  }
-  .form-footer-actions {
-    flex-direction: column;
-  }
-  .back-btn {
-    width: 100%;
-    text-align: center;
-  }
-}
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
 
-@media (max-width: 380px) {
-  .grid-options {
-    grid-template-columns: 1fr;
-  }
+  .steps { margin-bottom: var(--space-5); }
+
+  .pair { grid-template-columns: minmax(0, 1fr); }
+
+  .actions .primary { flex: 1; }
 }
 </style>
+
 <script setup lang="ts">
 useHead({ title: 'Bize Katıl | Axonode' });
 import { ref, reactive, computed, watch, onMounted } from "vue";
-import Infocard from "~/components/InfoCard.vue";
+import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import { faCheck, faSpinner } from "@fortawesome/free-solid-svg-icons";
 import { useI18n } from "vue-i18n";
-import { publicService } from "~/api/publicService"; 
-import { ApiError } from "~/api/error";
+import { publicService } from "~/utils/api/publicService"; 
+import { ApiError } from "~/utils/api/error";
 
 const { t } = useI18n({ useScope: 'global' });
 
@@ -935,13 +880,22 @@ interface AppForm {
 const router = useRouter();
 const route = useRoute();
 
+const MIN_AGE = 15; // also stated in application_form.validation.age_too_young
+const stepKeys = ["personal_info", "profile", "final"];
+const infoKeys = ["community", "review", "next_steps"];
+
 const currentStep = ref(1);
+const direction = ref<"forward" | "back">("forward");
+const isMoving = ref(false); // true while one step slides out and the next comes in
+const formEl = ref<HTMLFormElement | null>(null);
 const isSubmitting = ref(false);
 const isSubmitted = ref(false);
 const inviteToken = ref<string | null>(null);
-const inviteNote = ref<string | null>(null); 
+const inviteNote = ref<string | null>(null);
+const invitePending = ref(Boolean(route.query.invite));
 const stepError = ref("");
 const submitError = ref("");
+const errorCount = ref(0); // a new key replays the error animation when the same error repeats
 
 const form = reactive<AppForm>({
   fullname: "",
@@ -1033,14 +987,20 @@ onMounted(async () => {
   } catch (err) {
     if (err instanceof ApiError) {
       console.warn(
-        `Invite token invalid (${err.status}) â€” proceeding without invite`
+        `Invite token invalid (${err.status}) - proceeding without invite`
       );
     }
+  } finally {
+    invitePending.value = false;
   }
 });
 
 const selectedInterests = computed(() =>
   interestAreas.filter((interest) => form.main_interest.includes(interest.id))
+);
+
+const needsSubInterest = computed(() =>
+  selectedInterests.value.some((interest) => interest.sub?.length)
 );
 
 const minBirthdate = computed(() => {
@@ -1051,7 +1011,7 @@ const minBirthdate = computed(() => {
 
 const maxBirthdate = computed(() => {
   const d = new Date();
-  d.setFullYear(d.getFullYear() - 13);
+  d.setFullYear(d.getFullYear() - MIN_AGE);
   return d.toISOString().split('T')[0];
 });
 
@@ -1077,8 +1037,30 @@ watch(
   }
 );
 
-function handleNextStep() {
+// An error goes away as soon as the answers change
+watch(form, () => {
   stepError.value = "";
+});
+
+// Start each step at its heading, for sight and for screen readers
+const focusHeading = (el: Element) => el.querySelector("h2")?.focus();
+
+// Shows the browser's own message on the first missing field
+const isFormValid = () => !isMoving.value && (formEl.value?.reportValidity() ?? false);
+
+function goBack() {
+  if (isMoving.value) return;
+  direction.value = "back";
+  isMoving.value = true;
+  stepError.value = "";
+  submitError.value = "";
+  currentStep.value--;
+}
+
+function handleNextStep() {
+  if (isMoving.value) return;
+  stepError.value = "";
+  errorCount.value++;
 
   if (currentStep.value === 1) {
     if (!form.birthdate) {
@@ -1092,7 +1074,7 @@ function handleNextStep() {
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
       age--;
     }
-    if (age < 13) {
+    if (age < MIN_AGE) {
       stepError.value = t("application_form.validation.age_too_young");
       return;
     }
@@ -1107,18 +1089,24 @@ function handleNextStep() {
       stepError.value = t("application_form.validation.describe_interest");
       return;
     }
+    if (needsSubInterest.value && !form.sub_interest.length) {
+      stepError.value = t("application_form.validation.select_sub_interest");
+      return;
+    }
   }
 
+  // The last step is sent only by holding the button, never by pressing Enter
   if (currentStep.value < 3) {
+    direction.value = "forward";
+    isMoving.value = true; // until the new step is in: ignores double clicks
     currentStep.value++;
-  } else {
-    submitForm();
   }
 }
 
 const submitForm = async () => {
   stepError.value = "";
   submitError.value = "";
+  errorCount.value++;
 
   if (!form.agreed_to_terms) {
     stepError.value = t("application_form.validation.must_agree");
@@ -1135,10 +1123,7 @@ const submitForm = async () => {
     return;
   }
 
-  if (
-    selectedInterests.value.some((interest) => interest.sub?.length) &&
-    form.sub_interest.length === 0
-  ) {
+  if (needsSubInterest.value && !form.sub_interest.length) {
     stepError.value = t("application_form.validation.select_sub_interest");
     return;
   }

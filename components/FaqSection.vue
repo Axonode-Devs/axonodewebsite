@@ -74,7 +74,7 @@ const toggle = (index: number) => {
 <style scoped>
 .faq-section {
   position: relative;
-  padding: 60px 20px 100px;
+  padding: var(--section-y) var(--page-x);
   font-family: 'Poppins', sans-serif;
   overflow: hidden;
 }
@@ -93,7 +93,7 @@ const toggle = (index: number) => {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--main2-color);
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-2);
 }
 
 .title {
@@ -116,20 +116,20 @@ const toggle = (index: number) => {
   font-size: 1rem;
   font-weight: 300;
   color: var(--text-color2);
-  margin: 12px 0 32px;
+  margin: var(--space-3) 0 var(--space-5);
 }
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   text-align: left;
 }
 
 .faq-item {
   background: var(--sc-color);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
+  border-radius: var(--card-round);
   overflow: hidden;
   transition: border-color 0.3s ease;
 }
@@ -144,8 +144,8 @@ const toggle = (index: number) => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px;
+  gap: var(--space-4);
+  padding: var(--card-pad);
   background: transparent;
   border: none;
   color: var(--text-color);
@@ -188,7 +188,7 @@ const toggle = (index: number) => {
 
 .faq-answer-inner p {
   margin: 0;
-  padding: 0 20px 18px;
+  padding: 0 var(--card-pad) var(--card-pad);
   font-size: 0.92rem;
   font-weight: 300;
   line-height: 1.6;
@@ -196,9 +196,6 @@ const toggle = (index: number) => {
 }
 
 @media (max-width: 768px) {
-  .faq-section {
-    padding: 40px 16px 72px;
-  }
 
   .title {
     font-size: 1.7rem;
@@ -206,17 +203,14 @@ const toggle = (index: number) => {
 
   .subtitle {
     font-size: 0.92rem;
-    margin-bottom: 24px;
   }
 
   .faq-question {
     min-height: 48px;
-    padding: 14px 16px;
     font-size: 0.95rem;
   }
 
   .faq-answer-inner p {
-    padding: 0 16px 16px;
     font-size: 0.88rem;
   }
 }
@@ -232,11 +226,9 @@ const toggle = (index: number) => {
 
   .faq-question {
     font-size: 0.9rem;
-    padding: 12px 14px;
   }
 
   .faq-answer-inner p {
-    padding: 0 14px 14px;
     font-size: 0.85rem;
   }
 }

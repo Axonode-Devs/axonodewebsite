@@ -2,13 +2,13 @@
   <nav class="navbar" :class="{ scrolled: isScrolled }">
     <div class="nav-container">
       <a href="#" @click.prevent="goToHome" class="logo">
-        <img src="/titlenavbar.svg" alt="Axonode Logo" class="logo-image" />
+        <img src="/white-logo.svg" alt="Axonode Logo" class="logo-image" />
       </a>
 
       <ul class="nav-links desktop-links">
-        <li v-for="item in menuItems" :key="item.label">
+        <li v-for="item in menuItems" :key="item.i18nKey">
           <a
-            :href="item.target ?? (item.url ? item.url.toString() : '#')"
+            :href="item.route ?? item.url ?? (item.scrollTo ? `#${item.scrollTo}` : '#')"
             class="nav-item"
             @click.prevent="handleNavClick(item)"
           >
@@ -19,19 +19,7 @@
 
       <div class="nav-actions desktop-actions">
         <LangSwitcher />
-        <button v-if="!authStore.isAuthenticated" class="btn-gradient" @click="handleLoginClick">
-          {{ t("navbar.login") }}
-        </button>
-        <button
-          v-if="!authStore.isAuthenticated"
-          class="btn-gradient"
-          @click="goToApply"
-        >
-          {{ t("navbar.joinUs") }}
-        </button>
-        <button v-else class="btn-gradient" @click="goToProfile">
-         {{ t("profile.title") }}
-        </button>
+        <button class="goToApp" @click="goToApp">{{t('navbar.goToApp')}}</button>
       </div>
 
       <div class="mobile-right">
@@ -50,42 +38,22 @@
 
     <div class="mobile-drawer" :class="{ 'drawer-open': isMenuOpen }">
       <ul class="mobile-nav-links">
-        <li v-for="item in menuItems" :key="item.label">
+        <li v-for="item in menuItems" :key="item.i18nKey">
           <a
-            :href="item.target ?? (item.url ? item.url.toString() : '#')"
+            :href="item.route ?? item.url ?? (item.scrollTo ? `#${item.scrollTo}` : '#')"
             class="nav-item"
             @click.prevent="
               handleNavClick(item);
               closeMenu();
             "
-            >{{ t(item.i18nKey) }}</a
           >
+            {{ t(item.i18nKey) }}
+          </a>
         </li>
       </ul>
+
       <div class="mobile-nav-actions">
-        <button v-if="!authStore.isAuthenticated" class="btn-text" @click="handleLoginClick">
-          {{ t("navbar.login") }}
-        </button>
-        <button
-          v-if="!authStore.isAuthenticated"
-          class="btn-gradient mobile-btn"
-          @click="
-            goToApply();
-            closeMenu();
-          "
-        >
-          {{ t("navbar.joinUs") }}
-        </button>
-        <button
-          v-else
-          class="btn-gradient mobile-btn"
-          @click="
-            goToProfile();
-            closeMenu();
-          "
-        >
-          Profile
-        </button>
+        <button class="goToApp" @click="closeMenu(); goToApp();">{{ t('navbar.goToApp') }}</button>
       </div>
     </div>
 
@@ -99,46 +67,28 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, nextTick } from "vue";
-import { useI18n } from "vue-i18n";
 import LangSwitcher from "./LangSwitcher.vue";
 import { useAuthStore } from "~/stores/auth";
 
-const { t } = useI18n({ useScope: 'global' });
+const { t } = useI18n({ useScope: "global" });
 const router = useRouter();
 const route = useRoute();
 const authStore = useAuthStore();
 
 type NavItem = {
-  label: string;
   i18nKey: string;
   scrollTo?: string;
-  target?: string;
   route?: string;
-  url?: URL;
+  url?: string;
 };
 
 const menuItems: NavItem[] = [
-  { label: "Home", i18nKey: "navbar.home", scrollTo: "hero", target: "#hero" },
-  {
-    label: "Groups",
-    i18nKey: "navbar.groups",
-    scrollTo: "whatwedo",
-    target: "#groups",
-  },
-  {
-    label: "About",
-    i18nKey: "navbar.about",
-    scrollTo: "about",
-    target: "#about",
-  },
-  {
-    label: "Support",
-    i18nKey: "navbar.support",
-    scrollTo: "contact",
-    target: "#support",
-  },
-  { label: "Projects", i18nKey: "navbar.projects", route: "/projects" },
-  { label: "Blog", i18nKey: "navbar.blog", url: new URL("https://blog.axonode.org") },
+  { i18nKey: "navbar.home", scrollTo: "hero" },
+  { i18nKey: "navbar.groups", scrollTo: "whatwedo" },
+  { i18nKey: "navbar.about", scrollTo: "about" },
+  { i18nKey: "navbar.support", scrollTo: "contact" },
+  { i18nKey: "navbar.projects", route: "/projects" },
+  { i18nKey: "navbar.blog", url: "https://blog.axonode.org" },
 ];
 
 const NAV_OFFSET = 90;
@@ -179,7 +129,7 @@ const handleNavClick = async (item: NavItem) => {
   } else if (item.route) {
     await router.push(item.route);
   } else if (item.url) {
-    window.open(item.url.toString(), "_blank", "noopener,noreferrer");
+    window.open(item.url, "_blank", "noopener,noreferrer");
   }
 };
 
@@ -197,19 +147,14 @@ const handleScroll = () => {
 };
 
 onMounted(() => {
-  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scroll", handleScroll, { passive: true });
 });
 
 onUnmounted(() => {
   window.removeEventListener("scroll", handleScroll);
 });
 
-const handleLoginClick = () => {
-  router.push("/login");
-};
-
-const goToApply = () => router.push("/join");
-const goToProfile = () => router.push('/profile');
+const goToApp = () => router.push("/app");
 const goToHome = () => {
   if (route.path === "/") {
     scrollToSection("hero");
@@ -226,7 +171,7 @@ const goToHome = () => {
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 15px 0;
+  padding: var(--space-3) 0;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   font-family: "Inter", sans-serif;
   pointer-events: none;
@@ -234,9 +179,9 @@ const goToHome = () => {
 
 .nav-container {
   max-width: 1500px;
-  width: calc(100% - 60px);
+  width: calc(100% - 2 * var(--page-x));
   margin: 0 auto;
-  padding: 12px 32px;
+  padding: var(--space-3) var(--space-5);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -244,23 +189,23 @@ const goToHome = () => {
   background: var(--bg-color);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-radius: 20px;
+  border-radius: var(--card-round);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
 }
 
 .navbar.scrolled {
-  padding: 10px 0;
+  padding: var(--space-2) 0;
 }
 .navbar.scrolled .nav-container {
-  background: #1f1f1f9f;
+  background: color-mix(in srgb, var(--sc-color) 62%, transparent);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
 }
 
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
   text-decoration: none;
   pointer-events: auto;
 }
@@ -273,7 +218,7 @@ const goToHome = () => {
 
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: var(--space-5);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -281,7 +226,7 @@ const goToHome = () => {
 
 .nav-item {
   text-decoration: none;
-  padding: 8px;
+  padding: var(--space-2);
   color: var(--text-color2);
   font-weight: 300;
   font-size: 0.9rem;
@@ -291,7 +236,7 @@ const goToHome = () => {
   font-family: 'Poppins', sans-serif;
 }
 .nav-item:hover {
-  color: #7a7a7a;
+  color: var(--text-color3);
 }
 .nav-item::after {
   content: "";
@@ -300,7 +245,7 @@ const goToHome = () => {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background: linear-gradient(90deg, #78dee7 0%, #fe78b2 100%);
+  background: linear-gradient(90deg, var(--main1-color) 0%, var(--main3-color) 100%);
   transition: width 0.3s ease;
 }
 .nav-item:hover::after {
@@ -310,22 +255,22 @@ const goToHome = () => {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-3);
 }
 
 .btn-text {
   background: transparent;
   border: none;
-  color: #9ca3af;
+  color: var(--text-color3);
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
-  padding: 8px;
+  padding: var(--space-2);
   transition: color 0.3s ease;
 }
 
 .btn-text:hover {
-  color: #f3f4f6;
+  color: var(--text-color);
 }
 
 @keyframes sweep {
@@ -337,47 +282,20 @@ const goToHome = () => {
   }
 }
 
-.btn-gradient {
-  position: relative;
-  overflow: hidden;
-  padding: 10px 24px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  cursor: pointer;
-  border: 1px solid #ffffff26;
-  color: white;
-  background: linear-gradient(0deg, #2b2b2b 0%, #353535 100%);
-  transition: all 0.3s ease;
+.goToApp{
+  background-color: #fff;
+  border-radius: var(--round-full);
+  color: var(--bg-color);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-4);
   font-family: 'Poppins', sans-serif;
-}
-
-.btn-gradient::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: skewX(-25deg);
-  animation: sweep 4s infinite cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.btn-gradient:hover {
-  transform: translateY(-2px);
-  background: linear-gradient(0deg, #2b2b2b 0%, #353535 100%);
+  font-size: 0.9rem;
 }
 
 .mobile-right {
   display: none;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
   pointer-events: auto;
 }
 
@@ -387,7 +305,7 @@ const goToHome = () => {
   font-size: 1.4rem;
   cursor: pointer;
   color: var(--text-color2);
-  padding: 4px;
+  padding: var(--space-1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -404,7 +322,7 @@ const goToHome = () => {
   background: var(--bg-color);
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
-  padding: 90px 32px 40px;
+  padding: var(--space-7) var(--space-5) var(--space-5);
   flex-direction: column;
   gap: 0;
   transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -423,26 +341,29 @@ const goToHome = () => {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .mobile-nav-links .nav-item {
   font-size: 1.15rem;
   display: block;
-  padding: 12px 8px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--line-color);
 }
 
 .mobile-nav-actions {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-top: 32px;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.mobile-nav-actions .goToApp {
+  min-height: 44px;
 }
 .btn-text.mobile-btn,
 .btn-gradient.mobile-btn {
   width: 100%;
   text-align: center;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-2);
 }
 
 .drawer-backdrop {
@@ -475,8 +396,7 @@ const goToHome = () => {
     display: block;
   }
   .nav-container {
-    padding: 10px 20px;
-    width: calc(100% - 60px);
+    padding: var(--space-2) var(--space-4);
   }
 }
 </style>

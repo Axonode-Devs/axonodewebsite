@@ -135,8 +135,8 @@
 definePageMeta({ middleware: 'guest' });
 useHead({ title: 'Şifre Belirle | Axonode' });
 import { ref, computed, onMounted } from "vue";
-import { authService } from "~/api/authService";
-import { ApiError } from "~/api/error";
+import { authService } from "~/utils/api/authService";
+import { ApiError } from "~/utils/api/error";
 import confetti from "canvas-confetti";
 import { useAuthStore } from "~/stores/auth";
 import { useI18n } from 'vue-i18n';
@@ -273,7 +273,7 @@ const handleSetup = async () => {
     var(--bg-color) 0%,
     color-mix(in srgb, var(--accent-color) 5%, transparent) 100%
   );
-  padding: 20px;
+  padding: var(--page-x);
 }
 
 .login-content {
@@ -284,8 +284,8 @@ const handleSetup = async () => {
 .login-box {
   background: var(--sc-color);
   border: 0.5px solid var(--border-color);
-  border-radius: 16px;
-  padding: 48px 40px;
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.25);
   animation: slideUp 0.6s ease-out;
 }
@@ -303,13 +303,13 @@ const handleSetup = async () => {
 
 .login-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--space-5);
 }
 
 .login-header h1 {
   font-size: 28px;
   font-weight: 700;
-  margin: 0 0 8px 0;
+  margin: 0 0 var(--space-2) 0;
   background: linear-gradient(
     135deg,
     var(--accent-color),
@@ -330,13 +330,13 @@ const handleSetup = async () => {
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-4);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .form-group label {
@@ -349,10 +349,10 @@ const handleSetup = async () => {
 }
 
 .form-group input {
-  padding: 14px 16px;
-  background: var(--hover-bg);
+  padding: var(--control-y) var(--control-x);
+  background: var(--trd-color);
   border: 0.5px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--round-full);
   color: var(--text-color);
   font-size: 16px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -380,7 +380,7 @@ const handleSetup = async () => {
 }
 
 .input-wrap input {
-  padding-right: 48px;
+  padding-right: var(--space-6);
 }
 
 .toggle-btn {
@@ -393,7 +393,7 @@ const handleSetup = async () => {
   height: 32px;
   padding: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--round-full);
   background: transparent;
   color: var(--text-color2);
   cursor: pointer;
@@ -413,7 +413,7 @@ const handleSetup = async () => {
 .strength {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
   opacity: 0;
   transform: translateY(-4px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -430,14 +430,14 @@ const handleSetup = async () => {
 .strength-track {
   height: 5px;
   width: 100%;
-  border-radius: 999px;
+  border-radius: var(--round-full);
   background: var(--trd-color);
   overflow: hidden;
 }
 
 .strength-fill {
   height: 100%;
-  border-radius: 999px;
+  border-radius: var(--round-full);
   transition: width 0.35s ease, background 0.35s ease;
 }
 
@@ -487,7 +487,7 @@ const handleSetup = async () => {
 }
 
 .login-btn {
-  padding: 14px 20px;
+  padding: var(--control-y) var(--control-x);
   background: linear-gradient(
     135deg,
     var(--accent-color),
@@ -495,17 +495,17 @@ const handleSetup = async () => {
   );
   color: var(--bg-color);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--round-full);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
   letter-spacing: 0.3px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .login-btn:hover:not(:disabled) {
@@ -529,7 +529,7 @@ const handleSetup = async () => {
 .success-state {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .check-icon {
@@ -550,24 +550,19 @@ const handleSetup = async () => {
 .loading-spinner {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .error-message {
   color: var(--error-color);
   font-size: 13px;
   text-align: center;
-  margin: 16px 0 0;
-  padding: 12px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
   background: color-mix(in srgb, var(--error-color) 10%, transparent);
-  border-radius: 6px;
+  border-radius: var(--round-3);
   border-left: 3px solid var(--error-color);
 }
 
-@media (max-width: 480px) {
-  .login-box {
-    padding: 36px 24px;
-  }
-}
 </style>
 

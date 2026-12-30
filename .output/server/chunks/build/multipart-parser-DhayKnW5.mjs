@@ -1,4 +1,4 @@
-import { X as br, Y as qn } from '../virtual/entry.mjs';
+import { Z as br, $ as qn } from '../virtual/entry.mjs';
 import 'vue';
 import '../_/nitro.mjs';
 import 'node:http';
@@ -12,12 +12,14 @@ import 'node:url';
 import 'consola';
 import 'node:crypto';
 import 'sitemapd/parse';
+import '@iconify/utils';
 import 'node:module';
 import 'node:zlib';
 import 'node:stream';
 import 'node:util';
 import 'node:net';
 import 'pinia';
+import 'tailwindcss/colors';
 import 'vue/server-renderer';
 
 // node_modules/.pnpm/node-fetch-native@1.6.7/node_modules/node-fetch-native/dist/chunks/multipart-parser.mjs

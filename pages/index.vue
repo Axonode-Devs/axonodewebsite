@@ -1,26 +1,17 @@
 <template>
   <div class="home-container">
-    <HeroSection />
+    <Hero />
     <WhatIsAxonode />
-    <HDivider />
-    <AboutDetails />
-    <WhatWeDo />
-    <JoinUsSection />
-    <HDivider />
+    <AboutSection />
+    <JoinUs/>
+    <Team/>
+    <HDivider topMargin="0" bottomMargin="0" />
     <ContactSection />
     <FaqSection />
   </div>
 </template>
 
 <script setup lang="ts">
-import WhatWeDo from '~/components/WhatWeDo.vue'
-import AboutDetails from '~/components/AboutDetails.vue'
-import HeroSection from '~/components/HeroSection.vue'
-import WhatIsAxonode from '~/components/WhatIsAxonode.vue'
-import HDivider from '~/components/HDivider.vue'
-import ContactSection from '~/components/ContactSection.vue'
-import JoinUsSection from '~/components/JoinUsSection.vue'
-import FaqSection from '~/components/FaqSection.vue'
 
 useHead({
   title: 'Axonode | Connecting Innovators',
@@ -56,7 +47,7 @@ canvas {
 .orb-teal {
   width: 600px;
   height: 600px;
-  background: #78dee7;
+  background: var(--main1-color);
   top: 5%;
   left: -180px;
   animation: driftA 16s ease-in-out infinite alternate;
@@ -65,7 +56,7 @@ canvas {
 .orb-pink {
   width: 500px;
   height: 500px;
-  background: #fe78b2;
+  background: var(--main3-color);
   bottom: 8%;
   right: -140px;
   animation: driftB 20s ease-in-out infinite alternate-reverse;

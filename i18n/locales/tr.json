@@ -36,7 +36,8 @@
     "login": "Giriş Yap",
     "blog": "Blog",
     "projects": "Projeler",
-    "joinUs": "Bize Katıl"
+    "joinUs": "Bize Katıl",
+    "goToApp": "Uygulamaya Git"
   },
   "team": {
     "bios": {
@@ -100,9 +101,11 @@
       "title": "Birlikte anlamlı bir şey",
       "gradient": "inşa edelim",
       "description": "Bir fikrin, sorunun ya da sadece merhaba demek istediğin bir şey varsa, duymaktan mutluluk duyarız. Projeler, iş birliği, geri bildirim ya da sadece kısa bir sohbet için bize ulaşabilirsin."
-    }
+    },
+    "dm_us": "DM At"
   },
   "application_form": {
+    "required_note": "Tüm alanlar zorunlu.",
     "nav": {
       "back_to_home": "Anasayfaya Geri Dön"
     },
@@ -242,7 +245,8 @@
       "back": "Geri",
       "next": "Sıradaki Adım",
       "submit": "Başvuruyu Gönder",
-      "submitting": "Gönderiliyor..."
+      "submitting": "Gönderiliyor...",
+      "hold_hint": "Göndermek için düğmeyi basılı tut."
     },
     "validation": {
       "must_agree": "Hizmet Şartları ve Topluluk Kurallarını Kabul etmeniz lazım",
@@ -561,6 +565,13 @@
       "q6": "Axonode hangi alanları kapsıyor?",
       "a6": "Yazılım, tasarım, iş ve yaratıcı alanlar üretilebilen her şey buraya aittir."
     }
+  },
+  "footer": {
+    "slogan": "Hak ettiğin network için",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Hizmet Şartları",
+    "conduct": "Topluluk Kuralları",
+    "instagram": "Instagram"
   },
   "projects_page": {
     "eyebrow": "İşlerimiz",

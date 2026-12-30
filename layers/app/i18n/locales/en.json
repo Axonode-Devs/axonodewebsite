@@ -1,0 +1,14 @@
+{
+  "app": {
+    "nav": { "label": "App menu", "feed": "Feed", "explore": "Explore", "startups": "Startups", "messages": "Messages", "soon": "Soon", "back": "Back to site" },
+    "feed": { "title": "Feed", "you": "You", "support": "Support", "roles_label": "Open roles", "filter_label": "Filter posts", "sample_note": "Preview: the startups are examples, and your posts disappear when you refresh." },
+    "composer": { "placeholder": "What happened at your startup today?", "kind_label": "Post type", "submit": "Post" },
+    "kinds": { "launch": "Launch", "hiring": "Hiring", "milestone": "Milestone" },
+    "filters": { "all": "All", "launch": "Launches", "hiring": "Hiring", "milestone": "Milestones" },
+    "stages": { "idea": "Idea", "prototype": "Prototype", "users": "First users", "revenue": "Revenue" },
+    "time": { "now": "Now", "hours": "{n}h ago", "days": "{n}d ago" },
+    "discover": { "title": "Startups to follow", "follow": "Follow", "following": "Following" },
+    "notifications": { "title": "Notifications", "label_unread": "Notifications, {n} unread" },
+    "profile": { "label": "Profile menu", "view": "My profile", "sign_out": "Sign out", "guest": "You're not signed in", "sign_in": "Sign in", "join": "Join us" }
+  }
+}

@@ -15,6 +15,7 @@ import 'node:url';
 import 'consola';
 import 'node:crypto';
 import 'sitemapd/parse';
+import '@iconify/utils';
 
 // src/runtime/utils/response.ts
 /**
@@ -143,7 +144,7 @@ const rendererDiagnostics = /* #__PURE__ */ defineDiagnostics({
 // src/runtime/server/renderer/build-files.ts
 const APP_ROOT_OPEN_TAG = `<${appRootTag}${propsToString(appRootAttrs)}>`;
 const APP_ROOT_CLOSE_TAG = `</${appRootTag}>`;
-const getServerEntry = () => import('../virtual/entry.mjs').then(function (n) { return n.Z; }).then((r) => r.default || r);
+const getServerEntry = () => import('../virtual/entry.mjs').then(function (n) { return n.a2; }).then((r) => r.default || r);
 const getPrecomputedDependencies = () => import('../virtual/precomputed.mjs').then((r) => "default" in r ? r.default : r).then((r) => typeof r === "function" ? r() : r);
 /** Load the build artifacts for a set of renderer options, caching each of them on the returned object. */
 function createBuildFiles(options) {
@@ -486,7 +487,7 @@ const relative = function(from, to) {
 
 const entryIds = [];
 
-const entryFileName = "BCb5A2lc.js";
+const entryFileName = "Crwt8YI_.js";
 
 // src/runtime/server/renderer/index.ts
 const HAS_APP_TELEPORTS = !!(appTeleportAttrs.id);

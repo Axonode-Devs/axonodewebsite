@@ -3,7 +3,7 @@
     <div class="welcome-wrapper">
       <div class="welcome-card">
         <div class="welcome-badge stagger" style="--delay: 0s">
-          âœ¦ {{ $t('welcome.badge') }} âœ¦
+          ✦ {{ $t('welcome.badge') }} ✦
         </div>
 
         <h1 class="welcome-title stagger" style="--delay: 0.12s">
@@ -134,7 +134,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
     var(--bg-color) 0%,
     color-mix(in srgb, var(--accent-color) 5%, transparent) 100%
   );
-  padding: 20px;
+  padding: var(--page-top) var(--page-x) var(--section-y);
   position: relative;
   overflow: hidden;
 }
@@ -189,8 +189,8 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   text-align: center;
   background: var(--sc-color);
   border: 0.5px solid var(--border-color);
-  border-radius: 20px;
-  padding: 48px 40px;
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.25);
 }
 
@@ -212,21 +212,21 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 
 .welcome-badge {
   display: inline-block;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--round-full);
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 1px;
   color: var(--accent-color);
   background: color-mix(in srgb, var(--accent-color) 8%, transparent);
   border: 0.5px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
-  margin-bottom: 24px;
+  margin-bottom: var(--space-4);
 }
 
 .welcome-title {
   font-size: 2rem;
   font-weight: 700;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-3);
   color: var(--text-color);
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -248,7 +248,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   font-size: 14px;
   color: var(--text-color2);
   line-height: 1.7;
-  margin: 0 0 28px;
+  margin: 0 0 var(--space-5);
 }
 
 .dashboard-title {
@@ -258,25 +258,25 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   letter-spacing: 1.5px;
   color: var(--text-color2);
   opacity: 0.7;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-3);
 }
 
 .steps {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-3);
   text-align: left;
 }
 
 .step-card {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   width: 100%;
   box-sizing: border-box;
-  padding: 18px 20px;
-  border-radius: 14px;
-  background: var(--hover-bg);
+  padding: var(--card-pad);
+  border-radius: var(--card-round);
+  background: var(--trd-color);
   border: 0.5px solid var(--border-color);
   color: var(--text-color);
   text-decoration: none;
@@ -299,8 +299,8 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 .step-card.whatsapp {
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, var(--whatsapp-color) 10%, var(--hover-bg)),
-    var(--hover-bg)
+    color-mix(in srgb, var(--whatsapp-color) 10%, var(--trd-color)),
+    var(--trd-color)
   );
 }
 
@@ -313,7 +313,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--round-3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,7 +333,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--space-1);
   min-width: 0;
 }
 
@@ -342,7 +342,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   font-weight: 600;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   flex-wrap: wrap;
 }
 
@@ -369,9 +369,9 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--round-full);
   font-size: 12px;
   font-weight: 600;
   background: var(--whatsapp-color);
@@ -381,9 +381,9 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 .done-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--round-full);
   font-size: 10.5px;
   font-weight: 600;
   color: var(--whatsapp-color);
@@ -392,7 +392,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 }
 
 .progress-line {
-  margin: 22px 0 0;
+  margin: var(--space-4) 0 0;
   font-size: 12.5px;
   color: var(--text-color2);
   opacity: 0.7;
@@ -401,7 +401,7 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 .progress-count {
   font-weight: 700;
   color: var(--accent-color);
-  margin-right: 4px;
+  margin-right: var(--space-1);
 }
 
 .progress-count.all {
@@ -409,9 +409,6 @@ const doneSteps = computed(() => (profileComplete.value ? 1 : 0) + (whatsappUrl.
 }
 
 @media (max-width: 480px) {
-  .welcome-card {
-    padding: 36px 20px;
-  }
 
   .step-action {
     display: none;

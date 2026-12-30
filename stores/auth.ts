@@ -1,5 +1,5 @@
-import { authService } from '~/api/authService'
-import type { UserAccount } from '~/api/authService'
+import { authService } from '~/utils/api/authService'
+import type { UserAccount } from '~/utils/api/authService'
 
 export const useAuthStore = defineStore('auth', () => {
   const user = ref<UserAccount | null>(null)

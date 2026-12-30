@@ -57,14 +57,14 @@ const colors = ['#7ad5e4', '#b29de4', '#f68cae', '#f4d06f', '#9bdeac'];
 .mcq-container {
   width: 100%;
   max-width: 700px;
-  margin: 3rem auto;
+  margin: var(--space-6) auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
-  color: #e2e8f0;
+  gap: var(--space-1);
+  color: var(--text-color);
   font-family: 'Poppins', sans-serif;
-  margin-bottom: 5rem;
+  margin-bottom: var(--space-7);
 }
 
 .question-text {
@@ -73,14 +73,14 @@ const colors = ['#7ad5e4', '#b29de4', '#f68cae', '#f4d06f', '#9bdeac'];
   margin: 0;
   text-align: center;
   font-family: 'Poppins', sans-serif;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .options-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  gap: var(--space-5);
   width: 100%;
   flex-wrap: wrap;
 }
@@ -88,7 +88,7 @@ const colors = ['#7ad5e4', '#b29de4', '#f68cae', '#f4d06f', '#9bdeac'];
 .option-label {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-3);
   cursor: pointer;
   
 }
@@ -131,8 +131,8 @@ const colors = ['#7ad5e4', '#b29de4', '#f68cae', '#f4d06f', '#9bdeac'];
 
 @media (max-width: 480px) {
   .mcq-container {
-    margin: 1.5rem auto;
-    margin-bottom: 2.5rem;
+    margin: var(--space-4) auto;
+    margin-bottom: var(--space-5);
   }
 
   .question-text {
@@ -142,7 +142,7 @@ const colors = ['#7ad5e4', '#b29de4', '#f68cae', '#f4d06f', '#9bdeac'];
   .options-container {
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: var(--space-4);
   }
 
   .option-text {

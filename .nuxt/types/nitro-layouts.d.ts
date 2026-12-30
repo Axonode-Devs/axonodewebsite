@@ -1,4 +1,4 @@
-export type LayoutKey = "default"
+export type LayoutKey = "default" | "app"
 declare module '@nuxt/schema' {
   interface AppRouteRulesExtensions {
     appLayout?: LayoutKey | false

@@ -1,0 +1,14 @@
+{
+  "app": {
+    "nav": { "label": "Uygulama menüsü", "feed": "Akış", "explore": "Keşfet", "startups": "Girişimler", "messages": "Mesajlar", "soon": "Yakında", "back": "Siteye dön" },
+    "feed": { "title": "Akış", "you": "Sen", "support": "Destekle", "roles_label": "Aranan roller", "filter_label": "Gönderileri filtrele", "sample_note": "Önizleme: girişimler örnektir, paylaştıkların sayfa yenilenince silinir." },
+    "composer": { "placeholder": "Girişiminde bugün ne oldu?", "kind_label": "Gönderi türü", "submit": "Paylaş" },
+    "kinds": { "launch": "Lansman", "hiring": "Ekip arıyor", "milestone": "Kilometre taşı" },
+    "filters": { "all": "Hepsi", "launch": "Lansmanlar", "hiring": "Ekip arayanlar", "milestone": "Kilometre taşları" },
+    "stages": { "idea": "Fikir", "prototype": "Prototip", "users": "İlk kullanıcılar", "revenue": "Gelir" },
+    "time": { "now": "Şimdi", "hours": "{n} sa önce", "days": "{n} gün önce" },
+    "discover": { "title": "Takip edebileceğin girişimler", "follow": "Takip et", "following": "Takiptesin" },
+    "notifications": { "title": "Bildirimler", "label_unread": "Bildirimler, {n} okunmamış" },
+    "profile": { "label": "Profil menüsü", "view": "Profilim", "sign_out": "Çıkış yap", "guest": "Giriş yapmadın", "sign_in": "Giriş yap", "join": "Bize katıl" }
+  }
+}

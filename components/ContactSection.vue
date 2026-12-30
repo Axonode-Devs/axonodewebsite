@@ -36,7 +36,7 @@
 
 .contact-section {
   position: relative;
-  padding: 60px 20px 80px;
+  padding: var(--section-y) var(--page-x);
   
   min-height: auto;
   display: flex;
@@ -45,7 +45,6 @@
   font-family: 'Poppins', sans-serif;
   font-weight: 300;
   overflow: hidden;
-  margin-top: 4rem;
 }
 
 .background-mesh {
@@ -57,6 +56,7 @@
 
 .container {
   width: 100%;
+  padding: 0;
   max-width: 760px;
   position: relative;
   z-index: 10;
@@ -70,33 +70,33 @@
 }
 
 .eyebrow {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-3);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #a59ce6;
+  color: var(--main2-color);
 }
 
 .title {
   font-size: 2.2rem;
   font-weight: 800;
-  color: #f9fafb;
+  color: var(--text-color);
   line-height: 1.15;
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-3);
 }
 
 .gradient-text {
   display: block;
-  color: #fe78b0;
+  color: var(--main3-color);
   background-clip: text;
 }
 
 .description {
   font-size: 1rem;
-  color: #9b9b9b;
+  color: var(--text-color3);
   line-height: 1.7;
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-4);
   max-width: 600px;
   font-family: 'Poppins', sans-serif;
   font-weight: 300;
@@ -104,19 +104,21 @@
 
 .contact-links {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   justify-content: center;
 }
 
 .link-item {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-radius: 999px;
+  gap: var(--space-3);
+  padding: var(--control-y) var(--control-x);
+  border-radius: var(--round-full);
   text-decoration: none;
-  color: #f9fafb;
+  color: var(--text-color);
   font-weight: 600;
-  border: 1px solid #292929;
+  border: 1px solid var(--line-color);
   transition: all 0.2s ease;
 }
 
@@ -129,7 +131,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #292929;
+  background: var(--trd-color);
   color: white;
   display: flex;
   align-items: center;
@@ -143,13 +145,11 @@
 }
 
 @media (max-width: 768px) {
-  .contact-section { padding: 48px 16px 64px; }
   .title { font-size: 1.8rem; }
   .description { font-size: 0.95rem; }
 }
 
 @media (max-width: 480px) {
-  .contact-section { padding: 40px 12px 56px; }
   .title { font-size: 1.5rem; }
   .description { font-size: 0.9rem; }
   .link-item { width: 100%; justify-content: center; }

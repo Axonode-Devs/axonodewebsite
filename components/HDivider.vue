@@ -14,11 +14,11 @@ const props = defineProps({
   },
   topMargin: {
     type: String,
-    default: '1.25rem'
+    default: 'var(--space-4)'
   },
   bottomMargin: {
     type: String,
-    default: '1.25rem'
+    default: 'var(--space-4)'
   }
 });
 </script>
@@ -30,7 +30,7 @@ const props = defineProps({
   width: 100%;
   margin-top: v-bind('props.topMargin');
   margin-bottom: v-bind('props.bottomMargin');
-  color: #313131;
+  color: var(--text-color3);
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -41,19 +41,19 @@ const props = defineProps({
   content: "";
   flex: 1;
   height: 2px;
-  background: linear-gradient(to right, transparent, #272727);
+  background: linear-gradient(to right, transparent, var(--line-color));
 }
 
 .divider::after {
   content: "";
   flex: 1;
   height: 2px;
-  background: linear-gradient(to left, transparent, #272727);
+  background: linear-gradient(to left, transparent, var(--line-color));
 }
 
 .divider-content {
-  margin: 0 1.25rem;
-  color: #222222; 
+  margin: 0 var(--space-4);
+  color: var(--text-color3); 
 }
 
 </style>

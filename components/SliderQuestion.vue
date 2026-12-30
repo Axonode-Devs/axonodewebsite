@@ -69,14 +69,14 @@ const sliderValue = computed({
 .slider-question-container {
   width: 100%;
   max-width: 700px;
-  margin: 3rem auto;
+  margin: var(--space-6) auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
-  color: #e2e8f0;
+  gap: var(--space-4);
+  color: var(--text-color);
   font-family: "Poppins", sans-serif;
-  margin-bottom: 5rem;
+  margin-bottom: var(--space-7);
 }
 .question-text {
   font-size: 1.25rem;
@@ -89,7 +89,7 @@ const sliderValue = computed({
   display: flex;
   align-items: center;
   width: 100%;
-  gap: 0.8rem;
+  gap: var(--space-3);
 }
 .label {
   font-size: 1rem;
@@ -120,7 +120,7 @@ const sliderValue = computed({
   width: 100%;
   height: 4px;
   background: linear-gradient(90deg, #7ad5e4 0%, #b29de4 50%, #f68cae 100%);
-  border-radius: 4px;
+  border-radius: var(--round-full);
   outline: none;
   margin: 0;
   cursor: pointer;
@@ -131,7 +131,7 @@ const sliderValue = computed({
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e2e8f0;
+  background: var(--text-color);
   cursor: pointer;
   border: none;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
@@ -140,7 +140,7 @@ const sliderValue = computed({
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #e2e8f0;
+  background: var(--text-color);
   cursor: pointer;
   border: none;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);

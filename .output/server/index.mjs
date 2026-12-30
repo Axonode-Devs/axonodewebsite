@@ -11,6 +11,7 @@ import 'node:url';
 import 'consola';
 import 'node:crypto';
 import 'sitemapd/parse';
+import '@iconify/utils';
 
 const cert = process.env.NITRO_SSL_CERT;
 const key = process.env.NITRO_SSL_KEY;

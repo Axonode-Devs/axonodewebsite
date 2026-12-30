@@ -49,24 +49,24 @@ onMounted(loadMarkdown)
   z-index: 1;
   max-width: 900px;
   margin: 0 auto;
-  padding: 120px 24px 80px;
+  padding: var(--page-top) var(--page-x) var(--section-y);
 }
 
 .markdown-body :deep(h1) {
   font-size: 3rem;
   font-weight: 700;
   letter-spacing: -1px;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-4);
   color: var(--accent-color);
   border-left: 2px solid var(--accent-secondary);
-  padding-left: 20px;
+  padding-left: var(--space-4);
 }
 
 .markdown-body :deep(h2) {
   color: var(--accent-color);
-  margin-top: 2.5rem;
+  margin-top: var(--space-5);
   border-bottom: 1px solid var(--border-color);
-  padding-bottom: 8px;
+  padding-bottom: var(--space-2);
 }
 
 .markdown-body :deep(p), .markdown-body :deep(li) {

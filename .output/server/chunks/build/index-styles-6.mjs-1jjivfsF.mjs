@@ -1,0 +1,5 @@
+// components/Hero.vue?vue&type=style&index=0&scoped=15be2f17&inline&used&lang.css
+var Hero_vue_vue_type_style_index_0_scoped_15be2f17_inline_used_lang_default = ".background[data-v-15be2f17]{width:100%;height:100vh;position:relative;overflow:hidden}.background video[data-v-15be2f17]{-o-object-fit:cover;object-fit:cover;z-index:0;width:100%;height:100%;position:absolute;inset:0}.hero-section[data-v-15be2f17]{z-index:1;gap:6rem;height:100vh;position:relative;overflow:hidden}.hero-section[data-v-15be2f17],.main-content[data-v-15be2f17]{flex-direction:column;width:100%;display:flex}.main-content[data-v-15be2f17]{flex:1;justify-content:flex-end;align-items:center;gap:1rem;height:60%;padding:2rem}.subtext[data-v-15be2f17]{text-align:center;width:38%;max-width:550px;line-height:1.5}.dashboard-img[data-v-15be2f17]{justify-content:center;width:100%;height:35%;display:flex}.dashboard-box[data-v-15be2f17]{border-radius:25px 25px 0 0;width:74%;height:100%}";
+
+export { Hero_vue_vue_type_style_index_0_scoped_15be2f17_inline_used_lang_default as H };
+//# sourceMappingURL=index-styles-6.mjs-1jjivfsF.mjs.map

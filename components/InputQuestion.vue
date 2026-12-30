@@ -28,8 +28,8 @@
 .input-question-container {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    padding: 1rem 0;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
     color: var(--text-color);
     font-family: 'Poppins', sans-serif;
 }
@@ -58,20 +58,20 @@
 
 .input-container input {
     width: 100%;
-    padding: 14px 24px;
-    background: #1a1a1a;
+    padding: var(--control-y) var(--control-x);
+    background: var(--sc-color);
     color: #fff;
     font-size: 1rem;
     font-family: "Poppins", sans-serif;
     border: 1px solid transparent;
-    border-radius: 9999px;
+    border-radius: var(--round-full);
     outline: none;
     background-image:
-        linear-gradient(#1a1a1a, #1a1a1a),
+        linear-gradient(var(--sc-color), var(--sc-color)),
         linear-gradient(90deg,
-            #78dee7 0%,
-            #a59ce6 50%,
-            #fe78b0 100%);
+            var(--main1-color) 0%,
+            var(--main2-color) 50%,
+            var(--main3-color) 100%);
     background-origin: border-box;
     background-clip: padding-box, border-box;
 
@@ -80,7 +80,7 @@
 
 .input-container input:focus {
     background-image:
-        linear-gradient(#1a1a1a, #1a1a1a),
+        linear-gradient(var(--sc-color), var(--sc-color)),
         linear-gradient(90deg,
             #9beaff,
             #9d8dff,
@@ -90,14 +90,14 @@
 }
 
 .input-container input::placeholder {
-    color: #494949;
+    color: var(--text-color3);
     font-weight: 400;
     font-size: 1rem;
 }
 
 @media (max-width: 480px) {
     .input-question-container {
-        padding: 0.5rem 0;
+        padding: var(--space-2) 0;
     }
 
     .question-text {
@@ -105,7 +105,6 @@
     }
 
     .input-container input {
-        padding: 12px 18px;
         font-size: 0.9rem;
     }
 }

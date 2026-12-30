@@ -10,6 +10,9 @@
       "nuxt": [
         "../node_modules/.pnpm/nuxt@4.6.4_@babel+plugin-sy_247bb059613d9c0daea2c55015b46709/node_modules/nuxt"
       ],
+      "@nuxt/icon": [
+        "../node_modules/.pnpm/@nuxt+icon@2.6.2_@nuxt+sche_0ee1e749939ff76df91e82bd65cdef79/node_modules/@nuxt/icon"
+      ],
       "@unhead/vue": [
         "../node_modules/@unhead/vue"
       ],
@@ -31,6 +34,9 @@
       "F:\\Business\\Websites\\axonode\\axonodewebsite\\node_modules\\.pnpm\\nuxt-site-config@5.0.3_90b340c60287d997bf6177a1627491fc\\node_modules\\nuxt-site-config\\dist\\module.mjs": [
         "../node_modules/.pnpm/nuxt-site-config@5.0.3_90b340c60287d997bf6177a1627491fc/node_modules/nuxt-site-config"
       ],
+      "@nuxtjs/color-mode": [
+        "../node_modules/.pnpm/@nuxtjs+color-mode@4.1.0_@n_571418af23217b445f5b5bf27804bf3c/node_modules/@nuxtjs/color-mode"
+      ],
       "defu": [
         "../node_modules/.pnpm/defu@6.1.7/node_modules/defu"
       ],
@@ -39,6 +45,12 @@
       ],
       "ofetch": [
         "../node_modules/.pnpm/ofetch@1.5.1/node_modules/ofetch"
+      ],
+      "#layers/app": [
+        "../layers/app"
+      ],
+      "#layers/app/*": [
+        "../layers/app/*"
       ],
       "nuxt/schema": [
         "../node_modules/.pnpm/@nuxt+schema@4.6.4/node_modules/@nuxt/schema"
@@ -133,6 +145,12 @@
       "#sitemap/server/*": [
         "../node_modules/.pnpm/@nuxtjs+sitemap@9.1.0_40821eab5099c1eb3c3cc77e6b23ae66/node_modules/@nuxtjs/sitemap/dist/runtime/server/*"
       ],
+      "#ui": [
+        "../node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime"
+      ],
+      "#ui/*": [
+        "../node_modules/.pnpm/@nuxt+ui@4.12.0_7fc6e337fb8e1aa1cbed214c488ebe09/node_modules/@nuxt/ui/dist/runtime/*"
+      ],
       "#vue-router": [
         "../../../node_modules/vue-router"
       ],
@@ -185,7 +203,7 @@
         "../node_modules/.pnpm/crossws@0.3.5/node_modules/crossws"
       ],
       "#build/server-routes": [
-        "./types/shared-server-routes.d.ts"
+        "./types/shared-server-routes"
       ],
       "#build": [
         "."

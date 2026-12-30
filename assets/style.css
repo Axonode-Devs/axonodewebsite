@@ -1,85 +1,135 @@
 @import url('https://fonts.cdnfonts.com/css/coolvetica-2');
 @import url('https://fonts.cdnfonts.com/css/poppins');
+@import "tailwindcss";
+@import "@nuxt/ui";
 
+/*
+  1. Colors
+  2. Spacing & radius
+  3. Base elements
+  4. Shared classes
+*/
+
+/* ==================================================================
+   1. COLORS   The site has one theme: dark.
+   Never write a gray or black hex in a component; use these.
+=================================================================== */
 :root {
+  /* Surfaces: exactly three tones, each step sits on top of the previous */
+  --bg-color: #141414;  /* page background */
+  --sc-color: #1f1f1f;  /* card, panel, anything on the page */
+  --trd-color: #242424; /* field, chip, hover, anything on a card */
+
+  /* Text */
+  --text-color: #ededed;  /* headings, body */
+  --text-color2: #bdbdbd; /* supporting text */
+  --text-color3: #8f8f8f; /* placeholders, captions, inactive */
+
+  /* Lines: transparent white, so they work on all three surfaces */
+  --line-color: rgb(255 255 255 / 0.08);  /* dividers, quiet edges */
+  --border-color: rgb(255 255 255 / 0.2); /* controls, visible edges */
+
+  /* Brand */
+  --main1-color: #78dee7;
+  --main2-color: #a59ce6;
+  --main3-color: #fe78b0;
+  --accent-color: var(--main1-color);
+  --accent-secondary: var(--main3-color);
+  --accent-tertiary: var(--main3-color);
+
+  /* Status & external */
+  --error-color: #ff6b6b;
+  --whatsapp-color: #25d366;
+}
+
+/* ==================================================================
+   2. SPACING & RADIUS   4px x Fibonacci. Guide: docs/spacing.md
+   Never write raw px/rem for gap, margin, padding or border-radius.
+=================================================================== */
+:root {
+  --space-unit: 0.25rem;
+  --space-1: calc(var(--space-unit) * 1);  /*   4px */
+  --space-2: calc(var(--space-unit) * 2);  /*   8px */
+  --space-3: calc(var(--space-unit) * 3);  /*  12px */
+  --space-4: calc(var(--space-unit) * 5);  /*  20px */
+  --space-5: calc(var(--space-unit) * 8);  /*  32px */
+  --space-6: calc(var(--space-unit) * 13); /*  52px */
+  --space-7: calc(var(--space-unit) * 21); /*  84px */
+  --space-8: calc(var(--space-unit) * 34); /* 136px */
+
+  /* Same steps, so outer radius - padding = inner radius stays on the scale */
+  --round-1: var(--space-1);
+  --round-2: var(--space-2);
+  --round-3: var(--space-3);
+  --round-4: var(--space-4);
+  --round-5: var(--space-5);
+  --round-full: 9999px;
+
+  /* Page */
+  --page-x: var(--space-5);
+  --page-top: var(--space-8); /* clears the fixed navbar */
+  --section-y: var(--space-6);
+
+  /* Panel: large standalone surface */
+  --panel-y: var(--space-6);
+  --panel-x: var(--space-5);
+  --panel-round: var(--round-5);
+
+  /* Tray: panel that frames media (32 - 20 = 12) */
+  --tray-pad: var(--space-4);
+  --tray-round: var(--round-3);
+
+  /* Card: repeated or nested surface */
+  --card-pad: var(--space-4);
+  --card-round: var(--round-4);
+
+  /* Control: button, input, chip */
+  --control-y: var(--space-3);
+  --control-x: var(--space-4);
+  --field-round: var(--round-3); /* multi-line fields; single-line ones use --round-full */
+}
+
+/* Small screens: large roles move exactly one step down the scale */
+@media (max-width: 768px) {
+  :root {
+    --page-x: var(--space-4);
+    --page-top: var(--space-7);
+    --section-y: var(--space-5);
+    --panel-y: var(--space-5);
+    --panel-x: var(--space-4);
+    --panel-round: var(--round-4);
+    --tray-pad: var(--space-3);
+    --tray-round: var(--round-2); /* 20 - 12 = 8 */
+  }
+}
+
+/* ==================================================================
+   3. BASE ELEMENTS
+=================================================================== */
+/* .light: set by Nuxt UI for visitors whose system theme is light */
+:root,
+:root.light {
+  color-scheme: dark;
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  line-height: 1.5;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  --bg-color: #0e0e0e;
-  --sc-color: #141414;
-  --trd-color: #2c2c2c;
-  --text-color: #e2e8f0;
-  --text-color2: #bdbdbd;
-  --border-color: #4b4b4b;
-  --hover-bg: #2d3748;
-  --main1-color: #78dee7;
-  --main2-color: #a59ce6;
-  --main3-color: #fe78b0;
-  --error-color: #ff6b6b;
-  --whatsapp-color: #25d366;
-  --accent-color: #78dee7;
-  --accent-secondary: #fe78b0;
-  --accent-tertiary: #fe78b0;
-}
-
-html.dark {
-  --bg-color: #141414;
-  --sc-color: #1f1f1f;
-  --text-color: #e2e8f0;
-  --border-color: #4b5563;
-  --hover-bg: #2d3748;
-  --accent-color: #78dee7;
-  --accent-secondary: #fe78b0;
-  --accent-tertiary: #fe78b0;
-  --error-color: #ff6b6b;
-}
-
-body {
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  transition: background-color 0.3s, color 0.3s;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-
-a:hover {
-  color: #535bf2;
-}
-
-/* html,
-body,
-#app {
-  height: 100%;
-} */
-
-body {
-  margin: 0;
-  display: block;
-  min-width: 320px;
-  min-height: 100dvh;
 }
 
 html,
 body {
   overflow-x: hidden;
+  background-color: var(--bg-color);
 }
 
-img {
-  max-width: 100%;
-  height: auto;
+body {
+  min-width: 320px;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--text-color);
 }
 
 h1 {
@@ -87,54 +137,60 @@ h1 {
   line-height: 1.1;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent-color);
+  font-weight: 500;
+  text-decoration: inherit;
+}
+
 button {
-  border-radius: 8px;
+  padding: var(--space-2) var(--control-x);
   border: 1px solid transparent;
-  padding: 0.6em 1.2em;
+  border-radius: var(--round-full);
+  background-color: var(--trd-color);
+  font-family: inherit;
   font-size: 1em;
   font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
 }
 
 button:hover {
-  border-color: #646cff;
+  border-color: var(--border-color);
 }
 
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+:is(a, button):focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 
-.card {
-  padding: 2em;
-}
-
-#app {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  max-width: none;
-}
-
+/* ==================================================================
+   4. SHARED CLASSES
+=================================================================== */
 .container {
   box-sizing: border-box;
-  padding: 0 20px;
+  padding: 0 var(--page-x);
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
+/* Placeholder for content that is still loading */
+.skeleton {
+  display: block;
+  border-radius: var(--round-2);
+  background: var(--sc-color) linear-gradient(90deg, transparent, var(--line-color), transparent) no-repeat;
+  background-size: 50% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
 
-  a:hover {
-    color: #747bff;
-  }
+@keyframes skeleton-sweep {
+  from { background-position: -100% 0; }
+  to { background-position: 200% 0; }
+}
 
-  button {
-    background-color: #f9f9f9;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
 }

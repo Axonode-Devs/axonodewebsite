@@ -143,7 +143,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from "vue";
 import { useI18n } from "vue-i18n";
-import { publicService } from "~/api/publicService";
+import { publicService } from "~/utils/api/publicService";
 
 const { t } = useI18n({ useScope: "global" });
 const route = useRoute();
@@ -341,7 +341,7 @@ const handleShare = async (platform) => {
 <style scoped>
 .result-section {
   min-height: 100dvh;
-  padding: 8rem 2rem 4rem;
+  padding: var(--page-top) var(--page-x) var(--section-y);
   background: var(--bg-color);
   color: var(--text-color);
   font-family: "Poppins", sans-serif;
@@ -349,27 +349,28 @@ const handleShare = async (platform) => {
 
 .container {
   max-width: 800px;
+  padding: 0;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: var(--space-5);
 }
 
 .loading-state,
 .error-state {
   text-align: center;
-  padding: 4rem 0;
+  padding: var(--space-6) 0;
 }
 
 .error-state .cta-button {
   display: inline-block;
-  margin-top: 1.5rem;
+  margin-top: var(--space-4);
 }
 
 .title {
   font-size: 2.5rem;
   font-weight: 500;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
 }
 
 .prof-text {
@@ -378,7 +379,7 @@ const handleShare = async (platform) => {
 }
 
 .subtitle {
-  color: #8d8d8d;
+  color: var(--text-color3);
   font-size: 1.1rem;
   max-width: 600px;
   margin: 0 auto;
@@ -392,10 +393,10 @@ const handleShare = async (platform) => {
 
 .video-container {
   width: 100%;
-  border-radius: 16px;
+  border-radius: var(--panel-round);
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-color);
 }
 
 .result-video {
@@ -409,12 +410,12 @@ const handleShare = async (platform) => {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 1.8rem;
+  gap: var(--space-5);
   background: var(--sc-color);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 2.5rem;
+  border: 1px solid var(--line-color);
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
 }
 
 .pie-chart {
@@ -436,20 +437,20 @@ const handleShare = async (platform) => {
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
-  gap: 1.5rem 2rem;
+  gap: var(--space-4) var(--space-5);
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
   font-size: 1rem;
 }
 
 .legend-color {
   width: 12px;
   height: 12px;
-  border-radius: 3px;
+  border-radius: var(--round-1);
   flex-shrink: 0;
 }
 
@@ -465,28 +466,28 @@ const handleShare = async (platform) => {
 .professions-card {
   background: var(--sc-color);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 2.5rem;
+  border: 1px solid var(--line-color);
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
 }
 
 .card-title {
   font-size: 1.5rem;
   font-weight: 500;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-5);
   text-align: center;
 }
 
 .score-list {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: var(--space-4);
 }
 
 .score-item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .score-header {
@@ -509,36 +510,36 @@ const handleShare = async (platform) => {
 .score-bar-bg {
   width: 100%;
   height: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
+  background: var(--trd-color);
+  border-radius: var(--round-full);
   overflow: hidden;
 }
 
 .score-bar-fill {
   height: 100%;
-  border-radius: 4px;
+  border-radius: var(--round-full);
   transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .score-details {
   font-size: 0.85rem;
-  color: #8d8d8d;
+  color: var(--text-color3);
   text-align: right;
 }
 
 .traits-card {
   position: relative;
-  border-radius: 20px;
+  border-radius: var(--panel-round);
   overflow: hidden;
   background: var(--sc-color);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line-color);
 }
 
 .traits-blurred {
   filter: blur(12px);
   pointer-events: none;
   user-select: none;
-  padding: 2.5rem;
+  padding: var(--panel-y) var(--panel-x);
 }
 
 .traits-overlay {
@@ -550,14 +551,14 @@ const handleShare = async (platform) => {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem;
+  padding: var(--panel-y) var(--panel-x);
   background: rgba(0, 0, 0, 0.35);
 }
 
 .overlay-title {
   font-size: 1.6rem;
   font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 .overlay-desc {
@@ -565,19 +566,19 @@ const handleShare = async (platform) => {
   font-weight: 300;
   opacity: 0.85;
   max-width: 420px;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-4);
   line-height: 1.6;
 }
 
 .cta-button {
   display: inline-block;
-  padding: 0.8rem 2rem;
+  padding: var(--control-y) var(--space-5);
   background: linear-gradient(90deg, #7ad5e4 0%, #b29de4 50%, #f68cae 100%);
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--round-full);
   cursor: pointer;
   text-decoration: none;
   transition: opacity 0.2s ease;
@@ -590,16 +591,16 @@ const handleShare = async (platform) => {
 .share-card {
   background: var(--sc-color);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  padding: 2.5rem;
+  border: 1px solid var(--line-color);
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
   text-align: center;
 }
 
 .share-title {
   font-size: 1.2rem;
   font-weight: 600;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-4);
   color: var(--text-color);
 }
 
@@ -607,15 +608,15 @@ const handleShare = async (platform) => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .share-btn {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 10px;
+  gap: var(--space-2);
+  padding: var(--control-y) var(--control-x);
+  border-radius: var(--round-full);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9rem;
@@ -631,7 +632,7 @@ const handleShare = async (platform) => {
 }
 
 .share-btn.whatsapp {
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  background: linear-gradient(135deg, var(--whatsapp-color) 0%, #128c7e 100%);
   color: white;
 }
 
@@ -652,9 +653,9 @@ const handleShare = async (platform) => {
 }
 
 .share-btn.copy {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--trd-color);
   color: var(--text-color);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-color);
 }
 
 .share-btn .share-icon {
@@ -663,7 +664,7 @@ const handleShare = async (platform) => {
 }
 
 .copy-feedback {
-  margin-top: 1rem;
+  margin-top: var(--space-4);
   color: #7ad5e4;
   font-weight: 500;
 }
@@ -671,37 +672,36 @@ const handleShare = async (platform) => {
 .traits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .trait-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  padding: 1.5rem;
-  border-radius: 12px;
+  background: var(--trd-color);
+  border: 1px solid var(--line-color);
+  padding: var(--card-pad);
+  border-radius: var(--card-round);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 
 .trait-name {
   font-size: 0.85rem;
-  color: #8d8d8d;
+  color: var(--text-color3);
   font-weight: 300;
 }
 
 .trait-value {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #e2e8f0;
+  color: var(--text-color);
 }
 
 @media (max-width: 600px) {
   .pie-chart-container {
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: var(--space-4);
   }
   .title {
     font-size: 1.8rem;
@@ -709,11 +709,8 @@ const handleShare = async (platform) => {
 }
 
 @media (max-width: 480px) {
-  .result-section {
-    padding: 6rem 1rem 2rem;
-  }
   .container {
-    gap: 2rem;
+    gap: var(--space-4);
   }
   .title {
     font-size: 1.5rem;
@@ -722,21 +719,8 @@ const handleShare = async (platform) => {
     width: 140px;
     height: 140px;
   }
-  .professions-card {
-    padding: 1.5rem;
-  }
-  .score-list {
-    gap: 1.25rem;
-  }
-  .share-card {
-    padding: 1.5rem;
-  }
   .share-btn {
-    padding: 0.6rem 1rem;
     font-size: 0.8rem;
-  }
-  .traits-blurred {
-    padding: 1.5rem;
   }
   .overlay-title {
     font-size: 1.3rem;
@@ -746,9 +730,6 @@ const handleShare = async (platform) => {
   }
   .traits-grid {
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  }
-  .trait-box {
-    padding: 1rem;
   }
   .trait-value {
     font-size: 1.2rem;

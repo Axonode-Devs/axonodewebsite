@@ -16,9 +16,31 @@ export default defineNuxtConfig({
     '@pinia/nuxt',
     '@nuxtjs/sitemap',
     '@vueuse/nuxt',
+    '@nuxt/ui',
   ],
 
+  components: [
+    { path: '~/components/animations', pathPrefix: false },
+    { path: '~/components' },
+  ],
+
+  ui: {
+    fonts: false,
+  },
+
+  fonts: {
+    providers: {
+      google: false,
+      googleicons: false,
+      fontsource: false,
+      bunny: false,
+      fontshare: false,
+      adobe: false,
+    },
+  },
+
   i18n: {
+    vueI18n: './i18n/i18n.config.ts',
     bundle: {
       optimizeTranslationDirective: false,
     },
@@ -33,7 +55,7 @@ export default defineNuxtConfig({
 
   sitemap: {
     hostname: 'https://www.axonode.org',
-    exclude: ['/invited', '/profile', '/credentials'],
+    exclude: ['/invited', '/profile', '/credentials', '/app/**'],
   },
 
   runtimeConfig: {

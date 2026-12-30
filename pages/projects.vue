@@ -42,7 +42,7 @@ useHead({ title: 'Projeler | Axonode' })
 .container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 var(--page-x);
   min-height: 100dvh;
   display: flex;
   align-items: center;
@@ -103,10 +103,10 @@ useHead({ title: 'Projeler | Axonode' })
   text-transform: uppercase;
   color: var(--text-color);
   opacity: 0.4;
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-4);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-3);
 }
 .eyebrow-line {
   display: block;
@@ -121,7 +121,7 @@ h1 {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.03em;
-  margin: 0 0 1.5rem;
+  margin: 0 0 var(--space-4);
 }
 
 .gradient-text {
@@ -150,22 +150,22 @@ h1 {
   opacity: 0.5;
   max-width: 420px;
   line-height: 1.75;
-  margin: 0 0 2.5rem;
+  margin: 0 0 var(--space-5);
 }
 
 /* â”€â”€ Status pill â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   font-size: 12px;
   font-weight: 500;
   color: var(--text-color);
   opacity: 0.6;
   border: 0.5px solid var(--border-color);
-  background: var(--hover-bg);
-  padding: 7px 16px;
-  border-radius: 20px;
+  background: var(--trd-color);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--round-full);
   letter-spacing: 0.04em;
 }
 

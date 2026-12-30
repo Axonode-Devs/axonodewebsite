@@ -8,7 +8,7 @@
 
       <HDivider
         class="hdivider"
-        style="padding-bottom: 40px; width: 50%; margin: auto"
+        style="padding-bottom: var(--space-5); width: 50%; margin: auto"
       />
 
       <Transition name="fade-slide" mode="out-in">
@@ -366,8 +366,8 @@ import HDivider from "~/components/HDivider.vue";
 import type {
   SurveyPayload,
   QuestionNumber,
-} from "~/api/publicService";
-import { publicService } from "~/api/publicService";
+} from "~/utils/api/publicService";
+import { publicService } from "~/utils/api/publicService";
 
 const { locale, t } = useI18n({ useScope: "global" });
 const router = useRouter();
@@ -589,15 +589,15 @@ const handleBack = () => {
 .field-error {
   color: #e0435c;
   font-size: 0.85rem;
-  margin-top: -0.5rem;
-  margin-bottom: 1rem;
+  margin-top: calc(var(--space-2) * -1);
+  margin-bottom: var(--space-4);
   text-align: center;
 }
 .survey-section {
   flex-grow: 1;
   height: 100%;
-  padding-top: 6.2rem;
-  padding-bottom: 4rem;
+  padding-top: var(--page-top);
+  padding-bottom: var(--section-y);
 }
 .container {
   max-width: 1213px;
@@ -607,7 +607,7 @@ const handleBack = () => {
   align-items: center;
   padding: 0;
   background: var(--bg-color);
-  border-radius: 20px;
+  border-radius: var(--panel-round);
   overflow: hidden;
 }
 .survey-img {
@@ -620,19 +620,19 @@ const handleBack = () => {
   width: 100%;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 .submit-button {
   width: 100%;
   max-width: 120px;
-  padding: 12px 24px;
-  background: #fe78b0;
+  padding: var(--control-y) var(--control-x);
+  background: var(--main3-color);
   color: var(--text-color);
   font-size: 1rem;
   font-weight: 400;
   font-family: "Poppins", sans-serif;
   border: 1px solid transparent;
-  border-radius: 9999px;
+  border-radius: var(--round-full);
   transition: 0.25s ease;
   cursor: pointer;
   text-align: center;
@@ -644,14 +644,14 @@ const handleBack = () => {
 .back-button {
   width: 100%;
   max-width: 120px;
-  padding: 12px 24px;
+  padding: var(--control-y) var(--control-x);
   background: transparent;
-  color: #a59ce6;
+  color: var(--main2-color);
   font-size: 1rem;
   font-weight: 400;
   font-family: "Poppins", sans-serif;
-  border: 1px solid #a59ce6;
-  border-radius: 9999px;
+  border: 1px solid var(--main2-color);
+  border-radius: var(--round-full);
   transition: 0.25s ease;
   cursor: pointer;
 }
@@ -665,7 +665,7 @@ const handleBack = () => {
   display: flex;
 }
 .questions-container {
-  padding: 0 1rem;
+  padding: 0 var(--space-4);
 }
 .fade-slide-enter-active,
 .fade-slide-leave-active {
@@ -684,29 +684,28 @@ const handleBack = () => {
 .survey-card {
   width: 45%;
   margin: 0 auto;
-  padding: 2.5rem 2rem;
-  border-radius: 24px;
+  padding: var(--panel-y) var(--panel-x);
+  border-radius: var(--panel-round);
   text-align: center;
   background: var(--bg-color);
-  border: 2px dashed #292929;
+  border: 2px dashed var(--border-color);
 }
 .survey-card.welcome-stage .card-subtitle {
-  margin-bottom: 35px;
+  margin-bottom: var(--space-5);
 }
 .survey-card.welcome-stage .card-title {
-  margin: 0px auto;
-  padding: 0px;
+  margin: 0 auto;
+  padding: 0;
   width: 100%;
-  margin-bottom: 5px;
+  margin-bottom: var(--space-1);
 }
 .card-subtitle {
-  margin: 0px;
+  margin: 0;
 }
 @media (max-width: 480px) {
   .survey-section {
-    padding-left: 1rem;
-    padding-right: 1rem;
-    padding-top: 4.5rem;
+    padding-left: var(--page-x);
+    padding-right: var(--page-x);
   }
   .hdivider {
     display: none;
@@ -715,9 +714,7 @@ const handleBack = () => {
     display: none;
   }
   .survey-card {
-    margin-top: 2rem;
-    padding: 1.25rem 1rem;
-    border-radius: 18px;
+    margin-top: 0;
     width: 90%;
   }
   .card-title {
@@ -730,12 +727,11 @@ const handleBack = () => {
 @media (max-width: 480px) {
   .button-container {
     flex-direction: column-reverse;
-    gap: 0.75rem;
+    gap: var(--space-3);
   }
   .submit-button,
   .back-button {
     max-width: 100%;
-    padding: 14px 24px;
   }
 }
 .welcome-stage {
@@ -745,8 +741,8 @@ const handleBack = () => {
   font-family: "Poppins", sans-serif;
   font-size: 1.7rem;
   font-weight: 500;
-  margin-bottom: 0.75rem;
-  margin-top: 0px;
+  margin-bottom: var(--space-3);
+  margin-top: 0;
   width: 70%;
   margin: 0 auto;
 }
@@ -760,8 +756,8 @@ const handleBack = () => {
 .consent-checkbox {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
   cursor: pointer;
   text-align: left;
   max-width: 320px;
@@ -775,15 +771,15 @@ const handleBack = () => {
   width: 18px;
   height: 18px;
   min-width: 18px;
-  border: 2px solid #a59ce6;
-  border-radius: 4px;
+  border: 2px solid var(--main2-color);
+  border-radius: var(--round-1);
   background: transparent;
   transition: all 0.2s ease;
   position: relative;
-  margin-top: 2px;
+  margin-top: var(--space-1);
 }
 .hidden-checkbox:checked + .custom-checkbox {
-  background: #a59ce6;
+  background: var(--main2-color);
 }
 .hidden-checkbox:checked + .custom-checkbox::after {
   content: "";
@@ -802,7 +798,7 @@ const handleBack = () => {
   line-height: 1.4;
 }
 .policy-link {
-  color: #a59ce6;
+  color: var(--main2-color);
   text-decoration: underline;
 }
 </style>

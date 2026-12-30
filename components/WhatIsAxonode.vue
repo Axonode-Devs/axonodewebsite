@@ -1,78 +1,25 @@
 <template>
   <section class="what-is-section" id="what-is">
-    <div class="container">
-      <div class="what-card" ref="cardRef">
-        <svg class="node-motif" viewBox="0 0 120 100" aria-hidden="true">
-          <line class="motif-line" x1="20" y1="30" x2="62" y2="58"></line>
-          <line class="motif-line" x1="62" y1="58" x2="98" y2="38"></line>
-          <line class="motif-line" x1="62" y1="58" x2="88" y2="84"></line>
-          <circle class="motif-node pulse-1" cx="20" cy="30" r="4"></circle>
-          <circle class="motif-node pulse-2" cx="98" cy="38" r="5"></circle>
-          <circle class="motif-node pulse-3" cx="88" cy="84" r="3"></circle>
-          <circle class="motif-node motif-hub" cx="62" cy="58" r="6"></circle>
-        </svg>
-        <h2 class="brand-line">
-          <span class="ax">{{ t('what_is.part1') }}</span>
-          <span class="plus">+</span>
-          <span class="node">{{ t('what_is.part2') }}</span>
-        </h2>
-        <p class="story">
-          <span class="def-line">
-            <span class="ax">{{ t('what_is.defs.axon_term') }}</span><em>{{ t('what_is.defs.axon') }}</em>
-          </span>
-          <span class="def-line">
-            <span class="node">{{ t('what_is.defs.node_term') }}</span><em>{{ t('what_is.defs.node') }}</em>
-          </span>
-          <span class="story-line">{{ t('what_is.rest') }}</span>
-        </p>
-      </div>
-    </div>
+    <ScrollTextReveal :text="t('what_is.rest')" />
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-defineOptions({
-  name: 'WhatIsAxonode'
-})
-
 const { t } = useI18n()
-
-const cardRef = ref(null)
-let observer = null
-
-onMounted(() => {
-  observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    },
-    { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
-  )
-  if (cardRef.value) observer.observe(cardRef.value)
-})
-
-onUnmounted(() => {
-  if (observer) observer.disconnect()
-})
 </script>
 
 <style scoped>
 .what-is-section {
-  padding: 30px 0 10px;
+  padding: 0;
   width: 100%;
 }
 
 .container {
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--page-x);
 }
 
 .what-card {
@@ -80,10 +27,10 @@ onUnmounted(() => {
   overflow: hidden;
   background:
     radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.05) 1px, transparent 0) 0 0 / 22px 22px,
-    #1a1a1a;
+    var(--sc-color);
   border: 1px dashed var(--border-color);
-  border-radius: 24px;
-  padding: 36px 40px;
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -152,11 +99,11 @@ onUnmounted(() => {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-3);
   font-family: 'Coolvetica', sans-serif;
   font-size: 2.2rem;
   font-weight: 400;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-3);
   color: var(--text-color);
 }
 
@@ -179,18 +126,18 @@ onUnmounted(() => {
   font-weight: 300;
   line-height: 1.7;
   color: var(--text-color2);
-  margin: 0 auto 10px;
+  margin: 0 auto var(--space-3);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: var(--space-1);
   text-align: center;
   max-width: 640px;
 }
 
 .story-line {
   display: block;
-  margin-top: 10px;
+  margin-top: var(--space-3);
 }
 
 .def-line .ax,
@@ -199,10 +146,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
-  .what-card {
-    padding: 26px 22px;
-    border-radius: 20px;
-  }
 
   .node-motif {
     width: 64px;
@@ -213,7 +156,6 @@ onUnmounted(() => {
 
   .brand-line {
     font-size: 1.7rem;
-    gap: 9px;
   }
 
   .story {

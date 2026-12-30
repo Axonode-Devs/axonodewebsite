@@ -57,7 +57,7 @@ useHead({
 .content {
   position: relative;
   z-index: 10;
-  padding: 0 20px;
+  padding: 0 var(--page-x);
 }
 
 .error-code {
@@ -65,7 +65,7 @@ useHead({
   font-weight: 900;
   line-height: 1;
   margin: 0;
-  background: linear-gradient(135deg, #78dee7 0%, #95b0eb 50%, #fe78b2 100%);
+  background: linear-gradient(135deg, var(--main1-color) 0%, #95b0eb 50%, var(--main3-color) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -74,34 +74,34 @@ useHead({
 
 .error-title {
   font-size: 2rem;
-  color: #111827;
-  margin: 10px 0 20px 0;
+  color: var(--bg-color);
+  margin: var(--space-3) 0 var(--space-4) 0;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .error-desc {
-  color: #4B5563;
+  color: var(--trd-color);
   max-width: 400px;
-  margin: 0 auto 40px auto;
+  margin: 0 auto var(--space-5) auto;
   line-height: 1.6;
 }
 
 .home-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 14px 28px;
-  background-color: #111;
+  gap: var(--space-3);
+  padding: var(--control-y) var(--space-5);
+  background-color: var(--bg-color);
   color: white;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--round-full);
   font-weight: 600;
   transition: all 0.2s ease;
 }
 
 .home-btn:hover {
-  background-color: #333;
+  background-color: var(--trd-color);
   transform: translateY(-2px);
   box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
 }

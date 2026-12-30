@@ -17,7 +17,7 @@
 
           <div class="sidebar-footer">
             <button class="sign-out-btn" @click="handleSignOut">
-              <span>â†º</span>
+              <span>↺</span>
               {{ $t('profile.actions.sign_out') }}
             </button>
           </div>
@@ -203,7 +203,7 @@ const interestSubLabel = (key: string) => {
 .profile-wrapper {
   position: relative;
   z-index: 1;
-  padding: 7rem 20px 4rem;
+  padding: var(--page-top) var(--page-x) var(--section-y);
   display: flex;
   justify-content: center;
 }
@@ -213,23 +213,23 @@ const interestSubLabel = (key: string) => {
   width: 100%;
   display: grid;
   grid-template-columns: 260px 1fr;
-  gap: 24px;
+  gap: var(--space-4);
   align-items: start;
 }
 
 .sidebar {
-  border-radius: 16px;
+  border-radius: var(--panel-round);
   border: 0.5px solid var(--border-color);
   background: var(--bg-color);
-  padding: 22px;
+  padding: var(--card-pad);
   position: sticky;
-  top: 100px;
+  top: var(--page-top);
 }
 
 .avatar-block {
   text-align: center;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
   border-bottom: 0.5px solid var(--border-color);
 }
 
@@ -238,7 +238,7 @@ const interestSubLabel = (key: string) => {
   height: 62px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-secondary) 100%);
-  margin: 0 auto 12px;
+  margin: 0 auto var(--space-3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -258,15 +258,15 @@ const interestSubLabel = (key: string) => {
 .sidebar-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .sidebar-nav button {
   background: transparent;
   border: none;
   text-align: left;
-  padding: 10px 14px;
-  border-radius: 8px;
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--round-full);
   color: var(--text-color);
   opacity: 0.55;
   font-size: 13.5px;
@@ -275,30 +275,30 @@ const interestSubLabel = (key: string) => {
   transition: background 0.15s, opacity 0.15s;
 }
 .sidebar-nav button:hover {
-  background: var(--hover-bg);
+  background: var(--trd-color);
   opacity: 0.85;
 }
 .sidebar-nav button.active {
-  background: var(--hover-bg);
+  background: var(--trd-color);
   opacity: 1;
   color: var(--text-color);
 }
 
 /* â”€â”€ Content panel â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .content {
-  border-radius: 20px;
+  border-radius: var(--panel-round);
   border: 0.5px solid var(--border-color);
-  background: linear-gradient(145deg, var(--bg-color) 0%, rgba(255,255,255,0.03) 100%);
-  padding: 32px;
+  background: var(--sc-color);
+  padding: var(--panel-y) var(--panel-x);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.06);
 }
 
 .detail-card {
   display: grid;
-  gap: 12px;
-  padding: 18px;
-  border-radius: 14px;
-  background: var(--hover-bg);
+  gap: var(--space-3);
+  padding: var(--card-pad);
+  border-radius: var(--card-round);
+  background: var(--trd-color);
   border: 0.5px solid var(--border-color);
 }
 
@@ -306,9 +306,9 @@ const interestSubLabel = (key: string) => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  padding: 10px 0;
-  border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 0.5px solid var(--line-color);
 }
 
 .detail-row:last-child {
@@ -332,15 +332,15 @@ const interestSubLabel = (key: string) => {
 
 /* â”€â”€ Section header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .section-header {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
   border-bottom: 0.5px solid var(--border-color);
 }
 
 .section-header h2 {
   font-size: 1.5rem;
   font-weight: 600;
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-2);
   color: var(--text-color);
   letter-spacing: -0.02em;
 }
@@ -355,8 +355,8 @@ const interestSubLabel = (key: string) => {
 
 /* â”€â”€ Sidebar footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .sidebar-footer {
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 0.5px solid var(--border-color);
 }
 
@@ -365,10 +365,10 @@ const interestSubLabel = (key: string) => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3);
   border: 0.5px solid rgba(255, 107, 107, 0.28);
-  border-radius: 999px;
+  border-radius: var(--round-full);
   background: rgba(255, 107, 107, 0.08);
   color: var(--error-color);
   font-weight: 600;
@@ -386,18 +386,18 @@ const interestSubLabel = (key: string) => {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-top: 10px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .status-pill {
-  padding: 6px 10px;
-  border-radius: 999px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--round-full);
   font-size: 11px;
   font-weight: 600;
   color: var(--text-color2);
-  background: rgba(255, 255, 255, 0.04);
-  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  background: var(--trd-color);
+  border: 0.5px solid var(--line-color);
   opacity: 0.95;
 }
 
@@ -411,7 +411,7 @@ const interestSubLabel = (key: string) => {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .empty-profile {
@@ -423,10 +423,10 @@ const interestSubLabel = (key: string) => {
 
 /* â”€â”€ Form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .form-group {
-  margin-bottom: 22px;
+  margin-bottom: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--space-2);
 }
 
 .form-group label {
@@ -437,10 +437,10 @@ const interestSubLabel = (key: string) => {
 }
 
 .form-group input {
-  padding: 11px 15px;
-  border-radius: 9px;
+  padding: var(--control-y) var(--control-x);
+  border-radius: var(--round-full);
   border: 0.5px solid var(--border-color);
-  background: var(--hover-bg);
+  background: var(--trd-color);
   color: var(--text-color);
   font-size: 16px;
   font-family: inherit;
@@ -464,15 +464,15 @@ const interestSubLabel = (key: string) => {
 }
 
 .btn-save {
-  margin-top: 8px;
-  padding: 11px 28px;
+  margin-top: var(--space-2);
+  padding: var(--control-y) var(--space-5);
   font-size: 13.5px;
   font-weight: 600;
-  border-radius: 9999px;
+  border-radius: var(--round-full);
   cursor: pointer;
   border: 0.5px solid var(--border-color);
   color: var(--text-color);
-  background: var(--hover-bg);
+  background: var(--trd-color);
   font-family: inherit;
   transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
 }
@@ -488,10 +488,10 @@ const interestSubLabel = (key: string) => {
 
 /* â”€â”€ Alerts â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .alert {
-  padding: 12px 16px;
-  border-radius: 9px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--round-3);
   font-size: 13.5px;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-4);
   line-height: 1.5;
 }
 .alert-success {
@@ -509,7 +509,6 @@ const interestSubLabel = (key: string) => {
 @media (max-width: 768px) {
   .profile-container { grid-template-columns: 1fr; }
   .sidebar           { position: static; }
-  .content           { padding: 24px 20px; }
   .detail-row        { flex-direction: column; align-items: flex-start; }
   .detail-value      { text-align: left; }
 }

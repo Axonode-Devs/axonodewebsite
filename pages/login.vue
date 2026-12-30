@@ -61,7 +61,7 @@
 useHead({ title: 'Giriş Yap | Axonode' });
 import { ref } from 'vue';
 import { useAuthStore } from '~/stores/auth';
-import { ApiError } from '~/api/error';
+import { ApiError } from '~/utils/api/error';
 
 const route = useRoute();
 const email = ref('');
@@ -103,7 +103,7 @@ const handleLogin = async () => {
   align-items: center;
   justify-content: center;
   background-color: var(--bg-color);
-  padding: 20px;
+  padding: var(--page-x);
 }
 
 .login-content {
@@ -115,8 +115,8 @@ const handleLogin = async () => {
   background-color: var(--sc-color);
   backdrop-filter: blur(10px);
   border: 2px dashed var(--border-color);
-  border-radius: 26px;
-  padding: 48px 40px;
+  border-radius: var(--panel-round);
+  padding: var(--panel-y) var(--panel-x);
   animation: slideUp 0.6s ease-out;
 }
 
@@ -133,14 +133,14 @@ const handleLogin = async () => {
 
 .login-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: var(--space-5);
 }
 
 .login-header h1 {
   font-size: 28px;
   font-weight: 700;
   margin: 0;
-  background: linear-gradient(to left, #fe78b0,#a59ce6, #78dee7);
+  background: linear-gradient(to left, var(--main3-color),var(--main2-color), var(--main1-color));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -158,20 +158,20 @@ const handleLogin = async () => {
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--space-4);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .form-group input {
-  padding: 14px 16px;
+  padding: var(--control-y) var(--control-x);
   background: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 999px;
+  border-radius: var(--round-full);
   color: #fff;
   font-size: 16px;
   transition: all 0.3s ease;
@@ -179,7 +179,7 @@ const handleLogin = async () => {
 }
 
 .form-group input::placeholder {
-  color: var(--border-color);
+  color: var(--text-color3);
 }
 
 .form-group input:focus {
@@ -190,21 +190,21 @@ const handleLogin = async () => {
 .login-btn {
   width: 50%;
   margin: 0 auto;
-  padding: 14px 20px;
-  background: #fe78b0;
+  padding: var(--control-y) var(--control-x);
+  background: var(--main3-color);
   color: var(--text-color);
   border: none;
-  border-radius: 9999px;
+  border-radius: var(--round-full);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
   letter-spacing: 0.3px;
-  margin-top: 8px;
+  margin-top: var(--space-2);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .join-link {
@@ -236,7 +236,7 @@ const handleLogin = async () => {
 .loading-spinner {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .loading-spinner svg {
@@ -257,9 +257,9 @@ const handleLogin = async () => {
   font-size: 13px;
   text-align: center;
   margin: 0;
-  padding: 12px;
+  padding: var(--space-3);
   background: rgba(255, 107, 107, 0.1);
-  border-radius: 6px;
+  border-radius: var(--round-3);
   border-left: 3px solid var(--error-color);
 }
 
@@ -267,10 +267,10 @@ const handleLogin = async () => {
   color: var(--text-color2);
   font-size: 13px;
   text-align: center;
-  margin: 16px 0 0;
-  padding: 12px;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
   background: color-mix(in srgb, var(--accent-color) 8%, transparent);
-  border-radius: 6px;
+  border-radius: var(--round-3);
   border-left: 3px solid var(--accent-color);
 }
 
@@ -279,11 +279,11 @@ const handleLogin = async () => {
 }
 
 .divider {
-  margin: 24px 0;
+  margin: var(--space-4) 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.4);
+  gap: var(--space-3);
+  color: var(--text-color3);
   font-size: 12px;
 }
 
@@ -292,16 +292,16 @@ const handleLogin = async () => {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--line-color);
 }
 
 .admin-btn {
   width: 100%;
-  padding: 12px 20px;
+  padding: var(--control-y) var(--control-x);
   background: transparent;
   color: var(--accent-color);
   border: 1.5px solid var(--accent-color);
-  border-radius: 8px;
+  border-radius: var(--round-full);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
