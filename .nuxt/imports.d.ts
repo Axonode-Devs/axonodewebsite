@@ -41,6 +41,7 @@ export { useAppNotifications } from '../layers/app/composables/useAppNotificatio
 export { useLocalizedText } from '../layers/app/composables/useLocalizedText';
 export { useRelativeTime } from '../layers/app/composables/useRelativeTime';
 export { POST_KINDS, STAGES, LocalizedText, PostKind, Stage, Startup, FeedPost } from '../layers/app/types/feed';
+export { AppNotification } from '../layers/app/types/notification';
 export { useAuthStore } from '../stores/auth';
 export { useI18n } from 'vue-i18n';
 export { defineStore, acceptHMRUpdate, usePinia, storeToRefs } from '../node_modules/.pnpm/@pinia+nuxt@1.0.3_@nuxt+sch_026de9878009aa0887405701d1b7dfcd/node_modules/@pinia/nuxt/dist/runtime/composables';

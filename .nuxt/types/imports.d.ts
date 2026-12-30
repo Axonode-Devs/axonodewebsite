@@ -488,6 +488,9 @@ declare global {
   // @ts-ignore
   export type { LocalizedText, PostKind, Stage, Startup, FeedPost } from '../../layers/app/types/feed'
   import('../../layers/app/types/feed')
+  // @ts-ignore
+  export type { AppNotification } from '../../layers/app/types/notification'
+  import('../../layers/app/types/notification')
 }
 // for vue template auto import
 import { UnwrapRef } from 'vue'
