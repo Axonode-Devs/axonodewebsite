@@ -1,1 +1,0 @@
-import{c as e,o as t}from"./DH28Btge.js";import{n}from"#entry";var r=t(()=>{if(!n().isAuthenticated)return e(`/login`)});export{r as default};

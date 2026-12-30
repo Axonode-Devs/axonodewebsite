@@ -2,7 +2,9 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
 
-  ssr: true,
+  // cPanel serves plain files and sends unknown paths to index.html, so the
+  // published build is a static app. Set by .github/workflows/main.yml.
+  ssr: process.env.STATIC_SPA !== 'true',
 
   nitro: {
     preset: 'node-server',
@@ -53,8 +55,11 @@ export default defineNuxtConfig({
     strategy: 'no_prefix',
   },
 
+  site: {
+    url: 'https://www.axonode.org',
+  },
+
   sitemap: {
-    hostname: 'https://www.axonode.org',
     exclude: ['/invited', '/profile', '/credentials', '/app/**'],
   },
 

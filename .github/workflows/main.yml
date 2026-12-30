@@ -5,6 +5,10 @@ on:
     branches: 
       - main
 
+# Never let two uploads run at the same time
+concurrency:
+  group: cpanel-deploy
+
 jobs:
   FTP-Deploy-Action: 
     name: Build and Deploy
@@ -16,16 +20,27 @@ jobs:
       with: 
         fetch-depth: 0 
 
+    - name: Set up pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        version: 11
+
     - name: Set up Node.js
       uses: actions/setup-node@v3
       with:
         node-version: '24'
 
     - name: Install dependencies
-      run: npm install
+      run: pnpm install --frozen-lockfile
 
     - name: Build Project
-      run: npm run build
+      run: pnpm run generate
+      env:
+        STATIC_SPA: 'true'
+
+    # An empty upload would wipe the live site
+    - name: Check the build
+      run: test -s .output/public/index.html && test -d .output/public/_nuxt
 
     - name: FTP Deploy
       uses: SamKirkland/FTP-Deploy-Action@v4.3.4
@@ -33,6 +48,9 @@ jobs:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        # Vue build sonrası dosyalar 'dist' klasörüne çıkar.
-        local-dir: ./dist/ 
-        
+        local-dir: ./.output/public/
+        exclude: |
+          **/.git*
+          **/.git*/**
+          **/*.aep
+          **/*.psd
